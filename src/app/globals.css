@@ -233,3 +233,72 @@
 @media(max-width:900px){.brx .brx-mini{left:14px;right:14px;bottom:76px;min-height:68px;padding:10px 13px}.brx .brx-footer{padding-bottom:165px}}
 @media(max-width:560px){.brx .brx-mini{left:10px;right:10px;bottom:72px;min-height:64px;border-radius:18px}.brx .brx-mini-icon{width:39px;height:39px}.brx .brx-mini>div b{font-size:11px}.brx .brx-mini>div small{font-size:9px}.brx .brx-mini-live{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.brx::before{transition:none}}
+
+
+/* Visual correction: visible photography, genuinely distinct themes, stronger section accents.
+   Keep the existing compact mini-player structure; only give it a restrained liquid-glass finish. */
+.brx{position:relative;isolation:isolate;background:transparent;color:#f7f3fb}
+.brx::before{z-index:0;opacity:.78;background-size:cover;background-position:center 42%;filter:saturate(1.08) contrast(1.04)}
+.brx::after{z-index:0;background:linear-gradient(90deg,rgba(5,8,19,.56),rgba(7,10,24,.34) 52%,rgba(7,10,24,.48)),linear-gradient(0deg,rgba(5,8,18,.48),rgba(5,8,18,.08))}
+.brx>*{position:relative;z-index:1}
+.brx .brx-main{background:transparent}
+.brx .brx-content,.brx .brx-bible{background:transparent}
+.brx .brx-sidebar{z-index:15;background:rgba(9,12,27,.82);border-right-color:#ffffff35;backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+.brx .brx-header{background:rgba(9,12,27,.48);border-color:#ffffff30;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.brx .brx-card,.brx .brx-verse,.brx .brx-community,.brx .brx-mood{background-color:rgba(13,16,34,.70);border-color:#ffffff35;backdrop-filter:blur(15px) saturate(135%);-webkit-backdrop-filter:blur(15px) saturate(135%)}
+.brx .brx-welcome h1 em,.brx .brx-intro h1 em{color:var(--section-accent)!important}
+.brx .brx-eyebrow,.brx .phase-intro .brx-eyebrow{color:var(--section-accent)!important}
+.brx .brx-primary{background:var(--section-accent);color:#171322;box-shadow:0 8px 26px color-mix(in srgb,var(--section-accent) 40%,transparent)}
+.brx .brx-secondary{border-color:var(--section-accent);color:#fff;background:color-mix(in srgb,var(--section-accent) 15%,rgba(12,14,30,.75))}
+.brx .brx-nav button.active{color:#fff;background:color-mix(in srgb,var(--section-accent) 24%,rgba(16,18,38,.85));border-color:color-mix(in srgb,var(--section-accent) 72%,transparent);box-shadow:inset 3px 0 var(--section-accent),0 0 22px color-mix(in srgb,var(--section-accent) 15%,transparent)}
+.brx .brx-nav button.active svg,.brx .brx-nav button:hover svg{color:var(--section-accent)}
+.brx .brx-dot,.brx .brx-pill i{background:var(--section-accent);box-shadow:0 0 12px var(--section-accent)}
+.brx .brx-mini{left:calc(245px + 24px);right:24px;bottom:18px;min-height:62px;height:62px;padding:8px 13px;gap:11px;border:1px solid rgba(255,255,255,.30);border-radius:18px;background:rgba(28,25,47,.48);box-shadow:0 10px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.23);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);color:#fff}
+.brx .brx-mini::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.17),transparent 38%,rgba(255,255,255,.045) 75%,transparent)}
+.brx .brx-mini>*{position:relative;z-index:1}
+.brx .brx-mini-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:var(--section-accent)}
+.brx .brx-mini>div{min-width:0;display:grid;gap:3px}
+.brx .brx-mini>div b{font-size:11px;color:#fff}
+.brx .brx-mini>div small{font-size:9px;color:rgba(255,255,255,.74)}
+.brx .brx-mini-live{margin-left:auto;color:var(--section-accent);font-size:8px;letter-spacing:1px;white-space:nowrap}
+.brx .brx-mini button{width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(255,255,255,.34);border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
+.brx .brx-footer{padding-bottom:96px}
+.brx[data-theme=light]{color:#211c2d}
+.brx[data-theme=light]::after{background:linear-gradient(90deg,rgba(248,245,239,.70),rgba(248,245,239,.54) 52%,rgba(248,245,239,.66)),linear-gradient(0deg,rgba(248,245,239,.58),rgba(248,245,239,.12))}
+.brx[data-theme=light]::before{opacity:.72;filter:saturate(.95) contrast(.98)}
+.brx[data-theme=light] .brx-main{color:#211c2d}
+.brx[data-theme=light] .brx-header{background:rgba(250,247,241,.76);border-color:rgba(55,43,68,.18);color:#292235}
+.brx[data-theme=light] .brx-crumb,.brx[data-theme=light] .brx-header .brx-search,.brx[data-theme=light] .brx-header input{color:#393047}
+.brx[data-theme=light] .brx-card,.brx[data-theme=light] .brx-verse,.brx[data-theme=light] .brx-community,.brx[data-theme=light] .brx-mood{background:rgba(255,252,247,.78);border-color:rgba(55,43,68,.20);color:#292235;box-shadow:0 12px 35px rgba(45,35,55,.10)}
+.brx[data-theme=light] .brx-welcome h1,.brx[data-theme=light] .brx-heading h2,.brx[data-theme=light] .brx-verse blockquote,.brx[data-theme=light] .brx-card h2,.brx[data-theme=light] .brx-community b{color:#211c2d}
+.brx[data-theme=light] .brx-welcome p,.brx[data-theme=light] .brx-verse small,.brx[data-theme=light] .brx-card p,.brx[data-theme=light] .brx-mood small,.brx[data-theme=light] .brx-community p{color:#51485d}
+.brx[data-theme=light] .phase-page{color:#211c2d}
+.brx[data-theme=light] .phase-page p,.brx[data-theme=light] .phase-page .phase-source-note,.brx[data-theme=light] .phase-page .phase-empty p,.brx[data-theme=light] .phase-intro p{color:#51485d}
+.brx[data-theme=light] .phase-info-card,.brx[data-theme=light] .phase-giving-card,.brx[data-theme=light] .phase-empty,.brx[data-theme=light] .phase-founder-card{background:rgba(255,252,247,.80);border-color:rgba(55,43,68,.20);box-shadow:0 14px 36px rgba(45,35,55,.10)}
+.brx[data-theme=light] .phase-intro h1,.brx[data-theme=light] .phase-empty h3,.brx[data-theme=light] .phase-info-card>b,.brx[data-theme=light] .phase-founder-card h2,.brx[data-theme=light] .phase-giving-card h2{color:#211c2d}
+.brx[data-theme=light] .phase-quick-links button,.brx[data-theme=light] .phase-search{background:rgba(255,252,247,.82);border-color:rgba(55,43,68,.22);color:#292235}
+.brx[data-theme=light] .phase-quick-links button{color:#292235}
+.brx[data-theme=light] .phase-search input{color:#292235}
+.brx[data-theme=light] .phase-notice{background:rgba(255,252,247,.82);border-color:color-mix(in srgb,var(--section-accent) 55%,transparent)}
+.brx[data-theme=light] .phase-notice p{color:#51485d}
+.brx[data-theme=light] .brx-mini{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(35,27,48,.18),inset 0 1px rgba(255,255,255,.55);color:#211c2d}
+.brx[data-theme=light] .brx-mini>div b{color:#211c2d}
+.brx[data-theme=light] .brx-mini>div small{color:#51485d}
+.brx[data-theme=light] .brx-mini button{background:rgba(255,255,255,.48);color:#211c2d;border-color:rgba(55,43,68,.22)}
+.brx[data-theme=light] .brx-mobile-nav{background:rgba(250,247,241,.88);border-color:rgba(55,43,68,.18)}
+.brx[data-theme=light] .brx-mobile-nav button{color:#62586d}
+.brx[data-theme=light] .brx-mobile-nav button.active{color:#211c2d;background:color-mix(in srgb,var(--section-accent) 28%,white)}
+.brx[data-section=home]{--section-accent:#edc66d}
+.brx[data-section=radio]{--section-accent:#f09bc4}
+.brx[data-section=bible]{--section-accent:#83c7f2}
+.brx[data-section=sermons]{--section-accent:#c3a0ff}
+.brx[data-section=schedule]{--section-accent:#68d6bd}
+.brx[data-section=founder]{--section-accent:#f0b879}
+.brx[data-section=community]{--section-accent:#ff91ad}
+.brx[data-section=events]{--section-accent:#8eb4ff}
+.brx[data-section=giving]{--section-accent:#e8d17a}
+.brx[data-section=contact]{--section-accent:#91d5aa}
+.brx .phase-empty-icon{color:var(--section-accent);background:color-mix(in srgb,var(--section-accent) 22%,transparent);border-color:color-mix(in srgb,var(--section-accent) 70%,transparent)}
+.brx .phase-info-card>svg,.brx .phase-giving-card>svg,.brx .phase-search span,.brx .phase-quick-links button svg{color:var(--section-accent)}
+@media(max-width:900px){.brx .brx-mini{left:12px;right:12px;bottom:74px;min-height:58px;height:58px;padding:7px 10px}.brx .brx-footer{padding-bottom:145px}}
+@media(max-width:560px){.brx .brx-mini{left:9px;right:9px;bottom:72px;min-height:56px;height:56px;border-radius:16px}.brx .brx-mini-icon{width:37px;height:37px;flex-basis:37px}.brx .brx-mini>div b{font-size:10px}.brx .brx-mini>div small{font-size:8px}.brx .brx-mini-live{font-size:7px}}
