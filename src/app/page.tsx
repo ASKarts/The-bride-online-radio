@@ -14,7 +14,8 @@ export default function HomePage(){
  const toggleTheme=()=>setTheme(v=>{const n=v==='dark'?'light':'dark';localStorage.setItem('bride-theme',n);return n});
  const togglePlay=async()=>{if(!audio.current)return;if(playing){audio.current.pause();setPlaying(false);setStatus('Paused · Come back whenever you are ready');return}if(!streamUrl){setStatus('The live stream is not configured yet. Please check back soon.');return}try{audio.current.volume=volume;await audio.current.play();setPlaying(true)}catch{setPlaying(false);setStatus('The stream could not start. Please try again.')}};
  const vol=(v:number)=>{setVolume(v);if(audio.current)audio.current.volume=v};
- return <main className="brx" data-theme={theme}>
+ const sectionKey=section==='In His Presence'?'radio':section==='The Bible'?'bible':section.toLowerCase().replaceAll(' ','-');
+ return <main className="brx" data-theme={theme} data-section={sectionKey}>
  <audio ref={audio} src={streamUrl||undefined} preload="none" onPlaying={()=>{setPlaying(true);setStatus('Live now · In His Presence')}} onPause={()=>setPlaying(false)} onWaiting={()=>setStatus('Connecting to the live stream…')} onError={()=>{setPlaying(false);setStatus('Stream temporarily unavailable')}}/>
  <div className="brx-glow brx-glow-a"/><div className="brx-glow brx-glow-b"/>
  <aside id="brx-nav" className={'brx-sidebar '+(menuOpen?'is-open':'')}>
