@@ -19,7 +19,7 @@ export default function PhosPage() {
     const prompt = input.trim();
     if (!prompt || busy) return;
 
-    const nextMessages: Message[] = [...messages, { role: 'user', content: prompt }].slice(-20);
+    const nextMessages: Message[] = [...messages, { role: 'user' as const, content: prompt }].slice(-20);
     setMessages(nextMessages);
     setInput('');
     setBusy(true);
