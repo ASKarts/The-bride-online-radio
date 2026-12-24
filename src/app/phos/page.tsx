@@ -34,7 +34,7 @@ export default function PhosPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'PHOS could not respond just now.');
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('PHOS returned an empty response. Please try again.');
-      setMessages(current => [...current, { role: 'assistant', content: data.answer }].slice(-20));
+      setMessages(current => [...current, { role: 'assistant' as const, content: data.answer }].slice(-20));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Something went wrong. Please try again.');
     } finally {
