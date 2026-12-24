@@ -21,4 +21,24 @@ export default async function AdminPage() {
   ]);
   const cards = [
     { label: 'Events', value: events.count ?? '‚Äî', note: 'Manage ministry programmes', icon: CalendarDays },
-    { label: 'New prayer requests', value: praye∂ªßq´^
+    { label: 'New prayer requests', value: prayers.count ?? '‚Äî', note: 'Prayer team follow-up', icon: HeartHandshake },
+    { label: 'Posts awaiting review', value: posts.count ?? '‚Äî', note: 'Community moderation', icon: MessageSquare },
+    { label: 'Registered profiles', value: profile.role === 'admin' ? (profiles.count ?? '‚Äî') : '‚Äî', note: 'Admin access only', icon: Users },
+  ];
+  const sections = [
+    { title: 'Broadcast & streaming', description: 'Manage the In His Presence stream status and broadcast details.', icon: Radio, href: '#broadcast' },
+    { title: 'Bible & sermon library', description: 'Organize Scripture resources, sermons and featured collections.', icon: BookOpen, href: '#content' },
+    { title: 'Events', description: 'Prepare, publish and update ministry events.', icon: CalendarDays, href: '#events' },
+    { title: 'Prayer & care', description: 'Review requests according to the prayer-team access policy.', icon: HeartHandshake, href: '#prayer' },
+    { title: 'Community moderation', description: 'Review member submissions before publication.', icon: MessageSquare, href: '#community' },
+    { title: 'Platform settings', description: 'Review platform roles and administrative configuration.', icon: Settings, href: '#settings' },
+  ];
+  return <main className="admin-shell"><div className="admin-container">
+    <header className="admin-header"><div><div className="admin-kicker"><ShieldCheck size={15}/> MINISTRY CONTROL ROOM</div><h1 className="admin-title">Administration</h1><p className="admin-subtitle">Welcome, {profile.display_name || user.email}. Role: {profile.role}.</p></div><Link href="/" className="admin-back">‚Üê Return to app</Link></header>
+    <section className="admin-stats">{cards.map(card => { const Icon=card.icon; return <article key={card.label} className="admin-stat"><Icon className="admin-icon" size={21}/><div className="admin-number">{card.value}</div><div className="admin-label">{card.label}</div><p className="admin-note">{card.note}</p></article>})}</section>
+    <div className="admin-section-heading"><h2 className="admin-section-title">Ministry management</h2><span className="admin-status">Role-gated access</span></div>
+    {profile.role === 'admin' && <BroadcastSettings />}
+    <section className="admin-modules">{sections.map(section => {const Icon=section.icon;return <a href={section.href} key={section.title} className="admin-module"><div className="admin-module-top"><Icon className="admin-icon" size={22}/><span className="admin-arrow">‚Üó</span></div><h3 className="admin-module-title">{section.title}</h3><p className="admin-module-description">{section.description}</p></a>})}</section>
+    <section className="admin-warning"><h3 className="admin-warning-title">Configuration note</h3><p className="admin-warning-copy">This dashboard is the administrative foundation. Other create, edit, delete and moderation workflows require the Milestone 7 SQL migration to be applied and authorized staff roles assigned. No admin role is granted automatically.</p></section>
+  </div></main>;
+}

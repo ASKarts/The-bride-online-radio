@@ -26,4 +26,14 @@ export async function POST(request: NextRequest) {
     const streamUrl = typeof body.streamUrl === 'string' ? body.streamUrl.trim() : '';
     if (streamUrl) {
       let parsed: URL;
-      try { parsed = ne¶»§q«^
+      try { parsed = new URL(streamUrl); } catch { return NextResponse.json({ error: 'Enter a valid stream URL.' }, { status: 400 }); }
+      if (parsed.protocol !== 'https:') return NextResponse.json({ error: 'For security, the stream URL must use HTTPS.' }, { status: 400 });
+      if (streamUrl.length > 2000) return NextResponse.json({ error: 'The stream URL is too long.' }, { status: 400 });
+    }
+    const { error } = await supabase.from('broadcast_settings').upsert({ id: true, display_name: 'In His Presence', stream_url: streamUrl || null, updated_at: new Date().toISOString(), updated_by: user.id }, { onConflict: 'id' });
+    if (error) return NextResponse.json({ error: 'Could not save the stream settings. Check that the broadcast settings migration has been applied.' }, { status: 500 });
+    return NextResponse.json({ ok: true, streamUrl });
+  } catch {
+    return NextResponse.json({ error: 'Unable to save the broadcast settings.' }, { status: 500 });
+  }
+}
