@@ -17,4 +17,5 @@ export default function BroadcastSettings() {
     } catch (error) { setStatus(error instanceof Error ? error.message : 'Could not save settings.'); }
     finally { setBusy(false); }
   }
-  return <section className="broadcast-settings" id="broadcast"><div className="broadcast-settings-heading"><Radio size={21}/><div><h2>In His Presence â€” Live audio</h2><p>Paste the HTTPS audio str¶»§q«^
+  return <section className="broadcast-settings" id="broadcast"><div className="broadcast-settings-heading"><Radio size={21}/><div><h2>In His Presence â€” Live audio</h2><p>Paste the HTTPS audio stream URL supplied by your radio streaming provider.</p></div></div><form onSubmit={save}><label htmlFor="radio-stream-url">Radio stream URL</label><input id="radio-stream-url" type="url" inputMode="url" placeholder="https://stream.example.com/live.mp3" value={url} onChange={e=>setUrl(e.target.value)} autoComplete="url"/><div className="broadcast-settings-actions"><button type="submit" disabled={busy}><Save size={15}/>{busy?'Savingâ€¦':'Save stream URL'}</button>{url&&<a href={url} target="_blank" rel="noreferrer"><ExternalLink size={14}/> Open stream</a>}</div><p role="status">{status}</p><small>Only administrators can save this setting. Use a direct HTTPS audio stream URL (for example MP3 or AAC), not a webpage link.</small></form></section>;
+}
