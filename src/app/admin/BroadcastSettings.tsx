@@ -64,7 +64,7 @@ export default function BroadcastSettings() {
     <div className="broadcast-settings-heading"><Radio size={21}/><div><h2>In His Presence — Live audio</h2><p>Enter the direct HTTPS audio stream URL from your radio streaming provider. Save it once; listeners will receive the updated stream automatically.</p></div></div>
     <form onSubmit={save}>
       <label htmlFor="radio-stream-url">Radio stream URL</label>
-      <input id="radio-stream-url" type="url" inputMode="url" placeholder="https://stream.example.com/live.mp3" value={url} onChange={e=>setUrl(e.target.value)} autoComplete="url" required/>
+      <input id="radio-stream-url" type="url" inputMode="url" placeholder="https://stream.example.com/live.mp3" value={url} onChange={e=>setUrl(e.target.value)} autoComplete="url"/>
       <label className="broadcast-live-toggle"><input type="checkbox" checked={isLive} onChange={e=>setIsLive(e.target.checked)} disabled={!url.trim()}/> Mark the station as ON AIR</label>
       <div className="broadcast-settings-actions">
         <button type="submit" disabled={busy}><Save size={15}/>{busy?'Saving…':'Save stream settings'}</button>
