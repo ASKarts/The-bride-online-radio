@@ -10,3 +10,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .login-brand{display:flex;align-items:center;gap:12px;color:#effcff!important;letter-spacing:.12em;font-size:12px}.login-brand>span{background:linear-gradient(140deg,#43c8eb,#1686b3)!important;color:#032237!important;border-radius:13px}.login-brand small{color:#86d8e2!important}
 .login-card input{width:100%;border:1px solid rgba(170,226,239,.2);border-radius:14px;padding:13px 15px;background:rgba(2,20,34,.55);color:#f2f9fc}.login-card button{border:0;border-radius:14px;padding:13px 18px;background:linear-gradient(110deg,#39b8e8,#1ed0c0);color:#032237;font-weight:700;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Phase 2 radio controls */
+.brx-radio-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted,#a7bfcc);font-size:.82rem}
+.brx-radio-tools label{display:flex;align-items:center;gap:10px}
+.brx-radio-tools select{min-height:40px;padding:8px 12px;border:1px solid rgba(177,224,242,.22);border-radius:12px;background:rgba(2,20,34,.72);color:inherit}
+.brx-radio-tools button{min-height:40px;padding:8px 14px;border:1px solid rgba(177,224,242,.24);border-radius:999px;background:rgba(57,184,232,.12);color:inherit}
+.brx-mini-live{white-space:nowrap}
+.broadcast-live-toggle{display:flex;align-items:center;gap:10px;margin:14px 0;color:inherit}
+.broadcast-live-toggle input{width:18px;height:18px;accent-color:#39b8e8}
+.broadcast-settings-actions button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){.brx-radio-tools{align-items:flex-start}.brx-radio-tools label{width:100%;justify-content:space-between}.brx-radio-tools select{max-width:65%}}
+@media(prefers-reduced-motion:reduce){.brx-radio-tools button{transition:none}}
