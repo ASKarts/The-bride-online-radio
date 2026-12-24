@@ -50,3 +50,47 @@ input,textarea,select{border:1px solid var(--line)!important;border-radius:12px!
 [data-theme=light] .login-card input{background:#fff!important;color:#29271f!important}
 @media(max-width:700px){.glass,.glass-panel,.glass-card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.app-shell,.brx{overflow-x:hidden}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Final no-purple pass for the active Bride (brx) experience. */
+.brx{
+ --fg:#f4f0e6!important;--muted:#b9b5a8!important;--line:rgba(224,205,157,.2)!important;
+ --glass:rgba(255,255,255,.055)!important;--accent:#e0c995!important;
+ background:radial-gradient(ellipse at 12% 5%,rgba(201,169,110,.13),transparent 38%),radial-gradient(ellipse at 88% 44%,rgba(83,105,75,.13),transparent 34%),linear-gradient(135deg,#111310,#1b1c17 58%,#10120f)!important;
+ color:var(--fg)!important;
+}
+.brx[data-theme=light]{--fg:#29271f!important;--muted:#716d61!important;--line:rgba(116,96,59,.2)!important;--glass:rgba(255,252,245,.7)!important;--accent:#8b7042!important;background:linear-gradient(135deg,#f5f1e8,#ece7db 58%,#f7f3ea)!important}
+.brx-glow-a{background:#b99459!important;opacity:.11!important}
+.brx-glow-b{background:#617c62!important;opacity:.12!important}
+.brx-sidebar,.brx-header,.brx-mobile-nav{background:rgba(17,19,16,.88)!important;border-color:var(--line)!important}
+.brx[data-theme=light] .brx-sidebar,.brx[data-theme=light] .brx-header,.brx[data-theme=light] .brx-mobile-nav{background:rgba(249,246,238,.92)!important}
+.brx-brand-mark,.brx-mini-icon{background:linear-gradient(140deg,#dfc995,#a9854e)!important;color:#211d14!important;box-shadow:0 8px 25px rgba(174,139,79,.2)!important}
+.brx-nav button.active{background:linear-gradient(110deg,rgba(201,169,110,.2),rgba(97,124,98,.09))!important;border-color:var(--line)!important}
+.brx-dot,.brx-onair i,.brx-mini-live i{background:#c56e58!important;box-shadow:0 0 10px rgba(197,110,88,.55)!important}
+.brx-primary{background:linear-gradient(110deg,#dfc995,#b99459)!important;color:#211d14!important;box-shadow:0 10px 28px rgba(174,139,79,.2)!important}
+.brx-primary:hover,.brx-secondary:hover{box-shadow:0 14px 32px rgba(174,139,79,.2)!important}
+.brx h1 em,.brx h2 em,.brx-card h2 em,.brx-listen-content h1 em{color:#e0c995!important}
+.brx-verse>span,.brx-sidebar-note>svg,.brx-community>svg:first-child,.brx-community>svg:last-child{color:#e0c995!important}
+.brx-verse,.brx-mood,.brx-community,.brx-quote{background:linear-gradient(145deg,rgba(55,55,45,.72),rgba(24,26,22,.8))!important;border-color:var(--line)!important}
+.brx-mood:hover{border-color:rgba(224,201,149,.55)!important;background:rgba(201,169,110,.1)!important}
+.brx-mood.lavender{--mood:#e0c995!important}
+.brx-mood.rose{--mood:#c58a72!important}
+.brx-mood.blue{--mood:#82aaa0!important}
+.brx-mood.gold{--mood:#e0c995!important}
+.brx-mood>span:first-child{background:rgba(201,169,110,.12)!important}
+.brx-listen{background-color:#24251f!important}
+.brx-listen-shade{background:linear-gradient(90deg,rgba(17,19,16,.96),rgba(23,25,20,.72) 55%,rgba(23,25,20,.18))!important}
+.brx-play,.brx-mini>button{background:linear-gradient(135deg,#dfc995,#b99459)!important;color:#211d14!important}
+.brx-volume input{accent-color:#dfc995!important}
+.brx-pill{border-color:#ffffff55!important;background:rgba(255,255,255,.14)!important}
+.brx-mini{background:rgba(28,30,25,.94)!important;border-color:rgba(224,205,157,.28)!important;box-shadow:0 18px 55px rgba(0,0,0,.42)!important}
+.brx[data-theme=light] .brx-mini{background:rgba(39,39,32,.94)!important;color:#f4f0e6!important}
+.brx-card{border-color:var(--line)!important}
+.brx-radio-card{background-image:linear-gradient(90deg,rgba(20,19,15,.94),rgba(24,22,17,.7) 57%,rgba(24,22,17,.18)),url('https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1500&q=85')!important}
+.brx-bible-card{background-image:linear-gradient(90deg,rgba(17,26,18,.94),rgba(24,31,22,.7)),url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=85')!important}
+.brx-search,.brx-icon{border-color:var(--line)!important}
+.brx[data-theme=light] .brx-search,.brx[data-theme=light] .brx-icon{color:#29271f!important}
+.brx-scrim{background:rgba(8,10,8,.72)!important}
+.brx-bible .bible-reader-panel,.brx-bible .bible-edition-picker,.brx-bible .bible-tools,.brx-bible .bible-selectors{background:rgba(31,33,28,.78)!important}
+.brx[data-theme=light] .brx-bible .bible-reader-panel,.brx[data-theme=light] .brx-bible .bible-edition-picker,.brx[data-theme=light] .brx-bible .bible-tools,.brx[data-theme=light] .brx-bible .bible-selectors{background:rgba(255,252,245,.82)!important}
+@media(prefers-reduced-motion:reduce){.brx *,.brx *::before,.brx *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
