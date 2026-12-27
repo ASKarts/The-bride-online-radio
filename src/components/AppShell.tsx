@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Sun, Moon, X, Home, Headphones, Radio, HeartHandshake, Menu } from 'lucide-react';
+import { Search, Sun, Moon, X, Home, Headphones, Radio, HeartHandshake, Menu, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { useRadio } from '@/components/RadioProvider';
 
 const primary = [
   { href: '/', label: 'Home', icon: Home },
@@ -27,6 +28,7 @@ const searchable = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const radio = useRadio();
   const [menuOpen,setMenuOpen]=useState(false);
   const [searchOpen,setSearchOpen]=useState(false);
   const [query,setQuery]=useState('');
@@ -55,6 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
   const results=useMemo(()=>searchable.filter(x=>x.label.toLowerCase().includes(query.toLowerCase())),[query]);
   const immersive=pathname==='/listen';
+  const showLivePlayer=radio.isLive && !hideNav && !immersive && ['/', '/schedule', '/sermons'].includes(pathname);
   return <div className={immersive?'br-app-shell redesign-shell is-player':'br-app-shell redesign-shell'}>
     {!hideNav&&!immersive&&<header className="redesign-header">
       <Link href="/" className="redesign-brand" aria-label="The Bride Online Radio home"><span className="brand-symbol"><Radio size={19}/></span><span><strong>THE BRIDE</strong><small>ONLINE RADIO</small></span></Link>
@@ -67,6 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {menuOpen&&<div className="search-panel mobile-menu-panel">{searchable.map(x=><Link key={x.href} href={x.href} onClick={()=>setMenuOpen(false)}>{x.label}</Link>)}</div>}
     </header>}
     <div className={hideNav?'br-page-content is-standalone':'br-page-content redesign-page-content'}>{children}</div>
+    {showLivePlayer&&<aside className="radio-mini-player" aria-label="Live radio player"><span className={radio.playing?'radio-mini-mark is-playing':'radio-mini-mark'}><Radio size={18}/></span><span className="radio-mini-copy"><strong>In His Presence · LIVE</strong><small>{radio.message}</small></span><button type="button" onClick={()=>radio.playing?radio.pause():void radio.play()} aria-label={radio.playing?'Pause radio':'Play live radio'}>{radio.playing?<Pause size={18}/>:<Play size={18}/>}</button><button type="button" className="radio-mini-volume" onClick={radio.toggleMute} aria-label={radio.muted?'Unmute radio':'Mute radio'}>{radio.muted?<VolumeX size={17}/>:<Volume2 size={17}/>}</button></aside>}
     {!hideNav&&!immersive&&<nav className="redesign-bottom-nav" aria-label="Primary navigation">{primary.map(item=>{const Icon=item.icon;return <Link key={item.href} href={item.href} className={active(item.href)?'active':''} aria-current={active(item.href)?'page':undefined}><Icon size={19}/><span>{item.label}</span></Link>})}</nav>}
   </div>;
 }
