@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { useRadio } from '@/components/RadioProvider';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -12,80 +13,28 @@ import {
   Play,
   Radio,
   Volume2,
+  VolumeX,
+  Share2,
+  Timer,
   X,
 } from 'lucide-react';
 
 export default function HomePage() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [streamUrl, setStreamUrl] = useState('');
-  const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.8);
-  const [status, setStatus] = useState(
-    'Loading the live stream…',
-  );
+  const radio = useRadio();
+  const { streamUrl, playing, volume, muted, status, message, play, pause, setVolume, toggleMute, setSleepTimer, share, retry } = radio;
   const [menuOpen, setMenuOpen] = useState(false);
 
   async function togglePlayback() {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (playing) {
-      audio.pause();
-      return;
-    }
-
-    if (!streamUrl) {
-      setStatus('The radio stream URL has not been added yet.');
-      return;
-    }
-
-    setStatus('Connecting to the live stream…');
-    audio.volume = volume;
-    try {
-      await audio.play();
-    } catch {
-      setPlaying(false);
-      setStatus('Playback could not start. Check the stream URL and try again.');
-    }
+    if (playing) pause();
+    else await play();
   }
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/broadcast', { cache: 'no-store' })
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Broadcast settings unavailable')))
-      .then((data: { streamUrl?: string; isLive?: boolean }) => {
-        if (!active) return;
-        const nextUrl = typeof data.streamUrl === 'string' ? data.streamUrl : '';
-        setStreamUrl(nextUrl);
-        setStatus(nextUrl ? (data.isLive ? 'Live stream is ready' : 'Stream is available') : 'The live stream is being configured');
-      })
-      .catch(() => { if (active) setStatus('Broadcast settings are temporarily unavailable.'); });
-    return () => { active = false; audioRef.current?.pause(); };
-  }, []);
 
   function changeVolume(value: number) {
     setVolume(value);
-    if (audioRef.current) audioRef.current.volume = value;
   }
 
   return (
     <main className="site-shell">
-      <audio
-        ref={audioRef}
-        src={streamUrl || undefined}
-        preload="none"
-        onPlaying={() => {
-          setPlaying(true);
-          setStatus('You are listening live');
-        }}
-        onPause={() => setPlaying(false)}
-        onWaiting={() => setStatus('Buffering the live stream…')}
-        onError={() => {
-          setPlaying(false);
-          setStatus('The stream is unavailable. Please try again later.');
-        }}
-      />
-
       <header className="site-header">
         <a className="brand" href="#top" aria-label="The Bride Online Radio home">
           <span className="brand-mark"><Radio size={21} strokeWidth={1.7} /></span>
@@ -158,7 +107,7 @@ export default function HomePage() {
           <div className="player-content">
             <div className="player-topline">
               <span className="player-kicker"><Headphones size={15} /> NOW LISTENING</span>
-              <span className="player-state">{playing ? 'ON AIR' : 'RADIO PLAYER'}</span>
+              <span className="player-state">{playing ? 'ON AIR' : status === 'buffering' || status === 'connecting' ? 'CONNECTING' : 'RADIO PLAYER'}</span>
             </div>
             <h3>Live radio</h3>
             <p className="player-description">
@@ -174,12 +123,12 @@ export default function HomePage() {
                 {playing ? <Pause size={23} fill="currentColor" /> : <Play size={23} fill="currentColor" />}
               </button>
               <div className="player-status" aria-live="polite">
-                <strong>{playing ? 'Streaming now' : 'In your own time'}</strong>
-                <span>{status}</span>
+                <strong>{playing ? 'Streaming now' : status === 'offline' ? 'Stream unavailable' : 'In your own time'}</strong>
+                <span>{message}</span>
               </div>
             </div>
             <div className="volume-control">
-              <Volume2 size={17} />
+              <button type="button" className="player-utility" onClick={toggleMute} aria-label={muted ? 'Unmute radio' : 'Mute radio'}>{muted ? <VolumeX size={17}/> : <Volume2 size={17}/>}</button>
               <input
                 type="range"
                 min="0"
@@ -190,6 +139,15 @@ export default function HomePage() {
                 aria-label="Radio volume"
               />
               <span>{Math.round(volume * 100)}%</span>
+            </div>
+            <div className="radio-utilities">
+              <label><Timer size={15}/> Sleep timer
+                <select aria-label="Sleep timer" defaultValue="" onChange={(event) => setSleepTimer(event.target.value ? Number(event.target.value) : null)}>
+                  <option value="">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option>
+                </select>
+              </label>
+              <button type="button" onClick={() => void share()}><Share2 size={15}/> Share radio</button>
+              {status === 'offline' && <button type="button" onClick={() => void retry()}>Retry stream</button>}
             </div>
             <p className="player-note">Streaming availability depends on the configured broadcast source.</p>
           </div>
