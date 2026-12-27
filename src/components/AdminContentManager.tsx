@@ -35,7 +35,7 @@ export default function AdminContentManager(){
   setStatus('');
   const isAudio=fieldName==='audio_url';
   const maxSize=isAudio?200*1024*1024:12*1024*1024;
-  const valid=isAudio?(file.type.startsWith('audio/')||/\\.(mp3|m4a|aac|wav|ogg|opus|flac|mp4)$/i.test(file.name)):(file.type.startsWith('image/'));
+  const valid=isAudio?(file.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|opus|flac|mp4)$/i.test(file.name)):(file.type.startsWith('image/'));
   if(!valid){setStatus(isAudio?'Choose an audio file (MP3, M4A, AAC, WAV, OGG or FLAC).':'Choose an image file.');return;}
   if(file.size>maxSize){setStatus(isAudio?'Audio files must be 200 MB or smaller.':'Images must be 12 MB or smaller.');return;}
   setUploading(fieldName);
