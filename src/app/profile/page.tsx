@@ -11,7 +11,7 @@ export default async function ProfilePage() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('display_name, bio, role, created_at')
+    .select('display_name, bio, role, avatar_url, created_at')
     .eq('id', user.id)
     .maybeSingle();
 
@@ -20,6 +20,7 @@ export default async function ProfilePage() {
     email={user.email ?? ''}
     displayName={profile?.display_name ?? String(user.user_metadata?.display_name ?? '')}
     bio={profile?.bio ?? ''}
+    avatarUrl={profile?.avatar_url ?? ''}
     role={profile?.role ?? 'member'}
     joinedAt={profile?.created_at ?? user.created_at}
   />;
