@@ -83,10 +83,10 @@ export default function AdminContentManager(){
 {f.label}
 {f.type==='textarea'?<textarea required={f.required} rows={4} value={form[f.name]||''} onChange={e=>setForm(v=>({...v,[f.name]:e.target.value}))}/>:
 f.type==='file-audio'||f.type==='file-image'?<div className="admin-media-picker">
-<label className="admin-media-pick">
-<input type="file" accept={f.type==='file-audio'?'audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac':'image/*'} onChange={e=>{void uploadMedia(f.name,e.target.files?.[0]);e.currentTarget.value=''}}/>
+<span className="admin-media-pick">
+<input type="file" aria-label={f.label} accept={f.type==='file-audio'?'audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac':'image/*'} onChange={e=>{void uploadMedia(f.name,e.target.files?.[0]);e.currentTarget.value=''}}/>
 <span>{f.type==='file-audio'?<FileAudio size={18}/>:<ImageIcon size={18}/>}<span><strong>{uploading===f.name?'Uploading…':form[f.name]?'Choose a different file':'Choose from Gallery or Files'}</strong><small>{f.type==='file-audio'?'MP3, M4A, AAC, WAV, OGG or FLAC · up to 200 MB':'JPG, PNG, WEBP or GIF · up to 12 MB'}</small></span><UploadCloud size={17}/></span>
-</label>
+</span>
 {form[f.name]&&<span className="admin-media-attached"><Check size={13}/> File attached</span>}
 <input className="admin-media-url" type="url" placeholder="Or paste an existing media URL" value={form[f.name]??''} onChange={e=>setForm(v=>({...v,[f.name]:e.target.value}))}/>
 </div>:
