@@ -4,6 +4,7 @@ import './globals.css';
 import './brand-overrides.css';
 import './modern-system.css';
 import './redesign.css';
+import './account.css';
 import { AppShell } from '@/components/AppShell';
 import { RadioProvider } from '@/components/RadioProvider';
 export const metadata: Metadata = {title:'The Bride Online Radio',description:'Worship, teaching and encouragement from The Bride Online Radio.',applicationName:'The Bride Online Radio'};
