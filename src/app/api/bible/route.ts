@@ -37,16 +37,12 @@ export async function GET(request: NextRequest) {
     }, { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } });
   }
 
-  const key = process.env.API_BIBLE_API_KEY;
-  if (!key) return NextResponse.json({
-    error: 'API.Bible is not configured. Add API_BIBLE_API_KEY to the server environment.',
-    setupRequired: true,
-  }, { status: 503 });
-
   const country = request.headers.get('x-vercel-ip-country') || '';
   const restrictedKJVCountries = new Set(['GB','IM','JE','GG','AI','BM','IO','VG','KY','FK','GI','MS','PN','SH','GS','TC']);
-  if (translation === 'KJV' && restrictedKJVCountries.has(country)) return NextResponse.json({ error: 'The King James Version is not available in this territory under the current API.Bible terms.' }, { status: 451 });
-  const bibleId = translation === 'KJV' ? (process.env.API_BIBLE_KJV_ID || 'de4e12af7f28f599-01') : (process.env.API_BIBLE_ID || DEFAULT_BIBLE_ID);
+  if (translation === 'KJV' && restrictedKJVCountries.has(country)) {
+    return NextResponse.json({ error: 'The King James Version is not available in this territory under the current provider terms.' }, { status: 451 });
+  }
+  const publicTranslation = translation === 'KJV' ? 'kjv' : 'web';
 
   if (resource === 'chapter') {
     const chapterId = (params.get('chapterId') || '').trim();
@@ -58,40 +54,53 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'That chapter does not exist.' }, { status: 404 });
     }
     try {
-      const url = new URL('https://rest.api.bible/v1/bibles/' + encodeURIComponent(bibleId) + '/chapters/' + encodeURIComponent(chapterId));
-      url.searchParams.set('content-type', 'html');
-      url.searchParams.set('include-verse-numbers', 'true');
-      url.searchParams.set('include-notes', 'false');
-      url.searchParams.set('include-titles', 'true');
-      const upstream = await fetch(url, {
-        headers: apiHeaders(key),
-        signal: AbortSignal.timeout(12000),
-        next: { revalidate: 86400 },
-      });
+      const url = new URL('https://bible-api.com/data/' + publicTranslation + '/' + encodeURIComponent(match[1]) + '/' + chapterNumber);
+      const upstream = await fetch(url, { signal: AbortSignal.timeout(12000), next: { revalidate: 86400 } });
       const payload = await upstream.json();
-      if (!upstream.ok) {
-        return NextResponse.json({ error: 'API.Bible could not return this chapter. Check the configured Bible ID and API access.' }, { status: upstream.status === 404 ? 404 : 502 });
+      if (!upstream.ok || !Array.isArray(payload?.verses) || payload.verses.length === 0) {
+        return NextResponse.json({ error: 'The Scripture provider could not return this chapter. Please retry shortly.' }, { status: upstream.status === 404 ? 404 : 502 });
       }
-      const data = payload?.data;
-      if (typeof data?.content !== 'string' || data.content.length < 20) {
-        return NextResponse.json({ error: 'API.Bible returned incomplete chapter content.' }, { status: 502 });
-      }
+      const content = payload.verses.map((verse: { verse?: number; text?: string }) => {
+        const number = Number.isFinite(verse.verse) ? verse.verse : '';
+        return String(number) + ' ' + String(verse.text || '').replace(/\s+/g, ' ').trim();
+      }).join('\n');
       return NextResponse.json({
         data: {
-          reference: data.reference || book.name + ' ' + chapterNumber,
-          content: data.content,
-          copyright: data.copyright || edition.label + ' · Text supplied by API.Bible.',
+          reference: payload.reference || book.name + ' ' + chapterNumber,
+          content,
+          copyright: (payload.translation_name || edition.label) + ' · ' + (payload.translation_note || 'Text served by bible-api.com.'),
+          verseCount: payload.verses.length,
         },
         translation,
       }, { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } });
     } catch {
-      return NextResponse.json({ error: 'Could not reach API.Bible. Please try again.' }, { status: 502 });
+      return NextResponse.json({ error: 'Could not reach the Scripture provider. Please try again.' }, { status: 502 });
     }
   }
 
   if (resource === 'search') {
     const query = (params.get('query') || '').trim();
     if (query.length < 2 || query.length > 100) return NextResponse.json({ error: 'Search must be between 2 and 100 characters.' }, { status: 400 });
+    const key = process.env.API_BIBLE_API_KEY;
+    const bibleId = translation === 'KJV' ? (process.env.API_BIBLE_KJV_ID || 'de4e12af7f28f599-01') : (process.env.API_BIBLE_ID || DEFAULT_BIBLE_ID);
+    if (!key) {
+      try {
+        const url = new URL('https://bible-api.com/' + encodeURIComponent(query));
+        url.searchParams.set('translation', publicTranslation);
+        const upstream = await fetch(url, { signal: AbortSignal.timeout(12000), next: { revalidate: 3600 } });
+        const payload = await upstream.json();
+        if (!upstream.ok || !Array.isArray(payload?.verses)) {
+          return NextResponse.json({ error: 'Reference lookup is available without a key. Full-text phrase search needs an API.Bible key.' }, { status: 422 });
+        }
+        return NextResponse.json({ data: { verses: payload.verses.map((verse: { book_name?: string; chapter?: number; verse?: number; text?: string }) => ({
+          id: [verse.book_name, verse.chapter, verse.verse].filter(Boolean).join(' '),
+          reference: [verse.book_name, verse.chapter].filter(Boolean).join(' ') + ':' + String(verse.verse || ''),
+          text: verse.text || '',
+        })) } }, { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } });
+      } catch {
+        return NextResponse.json({ error: 'Could not reach the Scripture provider. Please try again.' }, { status: 502 });
+      }
+    }
     try {
       const url = new URL('https://rest.api.bible/v1/bibles/' + encodeURIComponent(bibleId) + '/search');
       url.searchParams.set('query', query);
