@@ -39,6 +39,6 @@ export default async function AdminPage() {
     <div className="admin-section-heading"><h2 className="admin-section-title">Ministry management</h2><span className="admin-status">Role-gated access</span></div>
     {profile.role === 'admin' && <BroadcastSettings />}
     <section className="admin-modules">{sections.map(section => {const Icon=section.icon;return <Link href={section.href} key={section.title} className="admin-module"><div className="admin-module-top"><Icon className="admin-icon" size={22}/><span className="admin-arrow">↗</span></div><h3 className="admin-module-title">{section.title}</h3><p className="admin-module-description">{section.description}</p></Link>})}</section>
-    <section className="admin-warning"><h3 className="admin-warning-title">Configuration note</h3><p className="admin-warning-copy">This dashboard is the administrative foundation. Other create, edit, delete and moderation workflows require the Milestone 7 SQL migration to be applied and authorized staff roles assigned. No admin role is granted automatically.</p></section>
+    <section className="admin-warning"><h3 className="admin-warning-title">Configuration note</h3><p className="admin-warning-copy">Content, schedule, events, announcements and moderation tools are connected to the ministry database. New accounts start as members; an existing trusted administrator must grant staff roles before team access is available.</p></section>
   </div></main>;
 }
