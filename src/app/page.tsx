@@ -1,29 +1,38 @@
-'use client';
-
 import Link from 'next/link';
-import { CalendarDays, Headphones, Radio, HeartHandshake, ArrowRight, Play, Pause, Share2, Clock3, Users, Gift } from 'lucide-react';
-import { useRadio } from '@/components/RadioProvider';
+import { createClient } from '@/lib/supabase/server';
+import { CalendarDays, Headphones, Radio, HeartHandshake, ArrowRight, Play, Share2, Clock3, Users, Gift } from 'lucide-react';
 
 const heroPhoto='https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1800&q=88';
-const sermonPhotos=[
- 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=85',
- 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85',
- 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85'
-];
 const actions=[{href:'/listen',label:'Radio',Icon:Headphones},{href:'/sermons',label:'Sermons',Icon:Radio},{href:'/prayer',label:'Prayer',Icon:HeartHandshake},{href:'/events',label:'Events',Icon:CalendarDays}];
-export default function HomePage(){
- const radio=useRadio();
- const shareVerse=async()=>{const text='“Be still, and know that I am God.” — Psalm 46:10';if(navigator.share)await navigator.share({title:'Verse of the day',text,url:location.href});else if(navigator.clipboard)await navigator.clipboard.writeText(text)};
+const fallbackPhotos=['https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85'];
+function formatTime(value:string){return new Date('1970-01-01T'+value+'Z').toLocaleTimeString('en-GH',{hour:'numeric',minute:'2-digit',timeZone:'UTC'});}
+export const dynamic='force-dynamic';
+export default async function HomePage(){
+ let sermons:any[]=[];let schedule:any[]=[];
+ try{const db=await createClient();const [sermonResult,scheduleResult]=await Promise.all([
+  db.from('sermons').select('id,title,description,speaker,series,image_url,published_at').eq('is_published',true).order('published_at',{ascending:false}).limit(6),
+  db.from('programme_schedule').select('id,title,description,day_of_week,start_time,end_time,host').eq('is_published',true).order('start_time')
+ ]);sermons=sermonResult.data||[];schedule=scheduleResult.data||[]}catch{}
+ const dayLabel=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Africa/Accra'}).format(new Date());
+ const dayMap:Record<string,number>={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+ const ghDay=dayMap[dayLabel]??0;
+ const todays=schedule.filter(row=>Number(row.day_of_week)===ghDay);
+ const ghTime=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Africa/Accra'}).format(new Date());
+ const current=todays.find(row=>String(row.start_time).slice(0,5)<=ghTime&&String(row.end_time).slice(0,5)>ghTime);
  return <main className="home-redesign">
-  <section className="home-hero" style={{backgroundImage:`linear-gradient(0deg,rgba(11,8,20,.94) 0%,rgba(11,8,20,.42) 46%,rgba(11,8,20,.08) 100%),url("${heroPhoto}")`}}>
+  <section className="home-hero" style={{backgroundImage:'linear-gradient(0deg,rgba(11,8,20,.94) 0%,rgba(11,8,20,.42) 46%,rgba(11,8,20,.08) 100%),url("'+heroPhoto+'")'}}>
    <div className="hero-content"><div className="live-label"><i/> LIVE RADIO <span>·</span> THE BRIDE ONLINE</div><h1>In His<br/><em>Presence.</em></h1><p>Worship that draws you closer. Teaching that stays with you.</p><Link href="/listen" className="primary-pill"><Play size={17} fill="currentColor"/> Listen Live <ArrowRight size={17}/></Link></div>
-   <div className="hero-caption"><span>WORSHIP · THE WORD · COMMUNITY</span><span>GHANA · BROADCASTING ONLINE</span></div>
+   <div className="hero-caption"><span>WORSHIP · TEACHING · COMMUNITY</span><span>GHANA · BROADCASTING ONLINE</span></div>
   </section>
   <section className="quick-actions" aria-label="Explore"><div className="quick-actions-grid">{actions.map(({href,label,Icon})=><Link href={href} key={href} className="quick-action"><span><Icon size={21}/></span><small>{label}</small></Link>)}</div></section>
-  <section className="daily-verse"><div className="verse-kicker">A MOMENT IN THE WORD</div><blockquote>“Be still, and know that I am God.”</blockquote><div className="verse-foot"><span>PSALM 46:10</span><button onClick={()=>void shareVerse()} aria-label="Share verse"><Share2 size={17}/> Share</button></div></section>
-  <section className="home-section sermons-section"><div className="section-top"><div><span className="section-kicker">LISTEN & GROW</span><h2>Latest sermons</h2></div><Link href="/sermons">View all <ArrowRight size={16}/></Link></div><div className="sermon-rail">{sermonPhotos.map((src,i)=><Link href="/sermons" className="sermon-card" key={src}><img src={src} alt="" loading="lazy"/><span className="sermon-card-play"><Play size={16} fill="currentColor"/></span><div><small>{['FEATURED MESSAGE','RECENT TEACHING','FROM THE ARCHIVE'][i]}</small><h3>{['Messages for the journey','Faith for everyday life','Worship and the Word'][i]}</h3><span>Explore the sermon library <ArrowRight size={14}/></span></div></Link>)}</div></section>
-  <section className="home-section schedule-section"><div className="section-top"><div><span className="section-kicker">ON AIR</span><h2>Today’s schedule</h2></div><Link href="/schedule">Full schedule <ArrowRight size={16}/></Link></div><div className="schedule-empty"><Clock3 size={20}/><div><strong>Today’s programme timetable</strong><p>Published broadcast times will appear here when added by the ministry team.</p></div><Link href="/schedule" aria-label="Open schedule"><ArrowRight size={18}/></Link></div></section>
-  <section className="founder-banner"><div className="founder-image" role="img" aria-label="Church worship gathering"/><div><span className="section-kicker">THE VISION BEHIND THE VOICE</span><h2>A ministry with a message.</h2><p>Discover the heart, leadership and mission of The Bride of Christ.</p><Link href="/about">Meet the ministry <ArrowRight size={16}/></Link></div></section>
+  <section className="daily-verse"><div className="verse-kicker">A MOMENT IN THE WORD</div><blockquote>“Be still, and know that I am God.”</blockquote><div className="verse-foot"><span>PSALM 46:10</span><a href="https://www.biblegateway.com/passage/?search=Psalm%2046%3A10" target="_blank" rel="noreferrer"><Share2 size={17}/> Share</a></div></section>
+  <section className="home-section sermons-section"><div className="section-top"><div><span className="section-kicker">LISTEN & GROW</span><h2>Latest sermons</h2></div><Link href="/sermons">View all <ArrowRight size={16}/></Link></div>
+   {sermons.length?<div className="sermon-rail">{sermons.map((sermon:any,i:number)=><Link href="/sermons" className="sermon-card" key={sermon.id}><img src={sermon.image_url||fallbackPhotos[i%fallbackPhotos.length]} alt="" loading="lazy"/><span className="sermon-card-play"><Play size={16} fill="currentColor"/></span><div><small>{sermon.speaker||sermon.series||'SERMON LIBRARY'}</small><h3>{sermon.title}</h3><span>Open message library <ArrowRight size={14}/></span></div></Link>)}</div>:<div className="schedule-empty"><Radio size={20}/><div><strong>The sermon library is being prepared</strong><p>Published messages will appear here as soon as they are added by the ministry team.</p></div><Link href="/sermons" aria-label="Open sermon library"><ArrowRight size={18}/></Link></div>}
+  </section>
+  <section className="home-section schedule-section"><div className="section-top"><div><span className="section-kicker">ON AIR · GHANA TIME</span><h2>Today’s schedule</h2></div><Link href="/schedule">Full schedule <ArrowRight size={16}/></Link></div>
+   {todays.length?<div className="schedule-timeline">{todays.map((item:any)=><article key={item.id} className={current?.id===item.id?'schedule-row current':'schedule-row'}><span className="schedule-time">{formatTime(item.start_time)}</span><span className="schedule-track"><i/></span><div><strong>{item.title}</strong><p>{item.host?'With '+item.host:(item.description||'The Bride Online Radio')}</p></div>{current?.id===item.id&&<span className="schedule-live">NOW</span>}</article>)}</div>:<div className="schedule-empty"><Clock3 size={20}/><div><strong>No programmes listed for today</strong><p>The ministry’s published broadcast timetable will appear here.</p></div><Link href="/schedule" aria-label="Open schedule"><ArrowRight size={18}/></Link></div>}
+  </section>
+  <section className="founder-banner"><div className="founder-image" role="img" aria-label="Worship gathering"/><div><span className="section-kicker">THE VISION BEHIND THE VOICE</span><h2>A ministry with a message.</h2><p>Discover the heart, leadership and mission of The Bride of Christ.</p><Link href="/about">Meet the ministry <ArrowRight size={16}/></Link></div></section>
   <section className="home-bottom-cards"><Link href="/giving" className="bottom-feature give-feature"><span><Gift size={22}/></span><div><small>PARTNER WITH THE MINISTRY</small><h3>Give</h3><p>Support the work and its mission.</p></div><ArrowRight size={18}/></Link><Link href="/events" className="bottom-feature events-feature"><span><Users size={22}/></span><div><small>COME TOGETHER</small><h3>Events</h3><p>Find upcoming gatherings.</p></div><ArrowRight size={18}/></Link></section>
   <footer className="redesign-footer"><strong>THE BRIDE <span>ONLINE RADIO</span></strong><small>In His Presence · A digital ministry</small></footer>
  </main>
