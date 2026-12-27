@@ -4,9 +4,10 @@ import { BIBLE_BOOKS, DEFAULT_BIBLE_ID } from '@/lib/bible-books';
 export const runtime = 'nodejs';
 export const revalidate = 3600;
 
-type Translation = 'WEB' | 'TWI_AKUAPEM' | 'NIV' | 'NKJV';
+type Translation = 'WEB' | 'KJV' | 'TWI_AKUAPEM' | 'NIV' | 'NKJV';
 const TRANSLATIONS: Record<Translation, { label: string; available: boolean; note?: string }> = {
   WEB: { label: 'World English Bible (WEB)', available: true },
+  KJV: { label: 'King James Version (KJV)', available: true },
   TWI_AKUAPEM: { label: 'Akuapem Twi Bible', available: false, note: 'This edition is not connected to the configured API.Bible edition yet.' },
   NIV: { label: 'New International Version (NIV)', available: false, note: 'NIV requires a translation-specific licence and authorized provider access.' },
   NKJV: { label: 'New King James Version (NKJV)', available: false, note: 'NKJV requires a translation-specific licence and authorized provider access.' },
@@ -42,7 +43,10 @@ export async function GET(request: NextRequest) {
     setupRequired: true,
   }, { status: 503 });
 
-  const bibleId = process.env.API_BIBLE_ID || DEFAULT_BIBLE_ID;
+  const country = request.headers.get('x-vercel-ip-country') || '';
+  const restrictedKJVCountries = new Set(['GB','IM','JE','GG','AI','BM','IO','VG','KY','FK','GI','MS','PN','SH','GS','TC']);
+  if (translation === 'KJV' && restrictedKJVCountries.has(country)) return NextResponse.json({ error: 'The King James Version is not available in this territory under the current API.Bible terms.' }, { status: 451 });
+  const bibleId = translation === 'KJV' ? (process.env.API_BIBLE_KJV_ID || 'de4e12af7f28f599-01') : (process.env.API_BIBLE_ID || DEFAULT_BIBLE_ID);
 
   if (resource === 'chapter') {
     const chapterId = (params.get('chapterId') || '').trim();

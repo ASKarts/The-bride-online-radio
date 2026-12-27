@@ -118,6 +118,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   const retry = useCallback(async () => {
     const audio = audioRef.current;
+    wantsPlayback.current = true;
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
     if (!audio || !streamUrl) return;
     clearRetry();
@@ -145,6 +146,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     setDurationLeft(minutes === null ? null : Math.max(1, minutes) * 60);
     if (minutes !== null) {
       sleepTimer.current = setTimeout(() => {
+        wantsPlayback.current = false;
         audioRef.current?.pause();
         setStatus('idle');
         setDurationLeft(null);
@@ -182,6 +184,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   }, [play, pause]);
 
   const handleError = useCallback(() => {
+    if (!wantsPlayback.current) { setStatus('offline'); return; }
     if (retryCount.current < 3) {
       retryCount.current += 1;
       const delay = Math.min(8000, 1500 * (2 ** (retryCount.current - 1)));
