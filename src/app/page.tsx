@@ -1,43 +1,230 @@
 'use client';
-import { useEffect,useRef,useState } from 'react';
-import { AudioLines,BookOpen,Headphones,Heart,Home,Menu,Moon,Pause,Play,Radio,Search,Sun,Volume2,Waves,X,ChevronRight,Sparkles } from 'lucide-react';
-import BibleReader from '@/components/BibleReader';
-type Section='Home'|'In His Presence'|'The Bible';
-const moods=[['Quiet worship','Rest in His presence','✧','lavender'],['Praise & celebration','Lift your voice','♫','rose'],['Prayer & reflection','Make room for stillness','☼','blue'],['Word & devotion','Grow deeper every day','✦','gold']];
-export default function HomePage(){
- const [section,setSection]=useState<Section>('Home'),[theme,setTheme]=useState<'dark'|'light'>('dark'),[menuOpen,setMenuOpen]=useState(false),[streamUrl,setStreamUrl]=useState(''),[isLive,setIsLive]=useState(false),[playing,setPlaying]=useState(false),[status,setStatus]=useState('Your moment of worship starts here'),[volume,setVolume]=useState(.8),[query,setQuery]=useState(''),[sleepMinutes,setSleepMinutes]=useState('0');
- const audio=useRef<HTMLAudioElement>(null);
- useEffect(()=>{const saved=localStorage.getItem('bride-theme');if(saved==='light'||saved==='dark')setTheme(saved);let alive=true;const load=()=>fetch('/api/broadcast',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!alive)return;if(typeof d?.streamUrl==='string')setStreamUrl(d.streamUrl);setIsLive(Boolean(d?.isLive));}).catch(()=>{if(alive)setStatus('Could not load radio settings. Check your connection.');});void load();const refresh=window.setInterval(()=>{if(!playing)void load()},60000);return()=>{alive=false;window.clearInterval(refresh)}},[playing]);
- useEffect(()=>{if(!menuOpen)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenuOpen(false)};const resize=()=>{if(window.innerWidth>900)setMenuOpen(false)};window.addEventListener('keydown',key);window.addEventListener('resize',resize);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',key);window.removeEventListener('resize',resize)}},[menuOpen]);
- const choose=(s:Section)=>{setSection(s);setMenuOpen(false);window.scrollTo({top:0,behavior:'smooth'})};
- const toggleTheme=()=>setTheme(v=>{const n=v==='dark'?'light':'dark';localStorage.setItem('bride-theme',n);return n});
- const togglePlay=async()=>{const player=audio.current;if(!player)return;if(!playing){if(!streamUrl){setStatus('The radio stream has not been configured yet.');return}setStatus('Connecting to In His Presence…');try{player.volume=volume;await player.play();}catch{setPlaying(false);setStatus('Could not start the stream. Check your connection and try again.')}}else{player.pause();setStatus('Paused');}};
- const retry=async()=>{const player=audio.current;if(!player||!streamUrl)return;setStatus('Reconnecting to the radio stream…');try{player.pause();player.src=streamUrl;player.load();await player.play()}catch{setPlaying(false);setStatus('Reconnection failed. Please try again.')}};
- useEffect(()=>{const player=audio.current;if(!player)return;const media=navigator.mediaSession;if(!media)return;if(typeof MediaMetadata!=='undefined')media.metadata=new MediaMetadata({title:'In His Presence',artist:'The Bride Online Radio',album:'Live worship'});media.setActionHandler('play',()=>{if(!streamUrl)return;void player.play().catch(()=>setStatus('Tap Play to resume the radio stream.'))});media.setActionHandler('pause',()=>{player.pause()});media.setActionHandler('stop',()=>{player.pause();player.currentTime=0});return()=>{try{media.setActionHandler('play',null);media.setActionHandler('pause',null);media.setActionHandler('stop',null)}catch{}}},[streamUrl,playing,volume]);
- useEffect(()=>{if(sleepMinutes==='0')return;const id=window.setTimeout(()=>{audio.current?.pause();setStatus('Sleep timer finished · Playback paused');setSleepMinutes('0')},Number(sleepMinutes)*60000);return()=>window.clearTimeout(id)},[sleepMinutes]);
- useEffect(()=>{const online=()=>{if(audio.current?.error)setStatus('Connection restored. Tap retry to resume the stream.')};const offline=()=>setStatus('You are offline. The radio will reconnect when your connection returns.');window.addEventListener('online',online);window.addEventListener('offline',offline);return()=>{window.removeEventListener('online',online);window.removeEventListener('offline',offline)}},[]);
- const vol=(v:number)=>{setVolume(v);if(audio.current)audio.current.volume=v};
- return <main className="brx" data-theme={theme}>
- <audio ref={audio} src={streamUrl||undefined} preload="none" playsInline onPlaying={()=>{setPlaying(true);setStatus('You are listening to In His Presence');if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing'}} onPause={()=>{setPlaying(false);if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused'}} onWaiting={()=>setStatus('Buffering the radio stream…')} onStalled={()=>setStatus('The stream has stalled. Waiting for the connection…')} onCanPlay={()=>setStatus('Stream ready · Press play to listen')} onError={()=>{setPlaying(false);setStatus('Stream unavailable. Check your connection or retry.');if('mediaSession' in navigator)navigator.mediaSession.playbackState='none'}}/>
- <div className="brx-glow brx-glow-a"/><div className="brx-glow brx-glow-b"/>
- <aside id="brx-nav" className={'brx-sidebar '+(menuOpen?'is-open':'')}>
- <button className="brx-brand" onClick={()=>choose('Home')}><span className="brx-brand-mark"><Waves size={22}/></span><span><b>THE BRIDE</b><small>ONLINE RADIO</small></span><X className="brx-close" size={19}/></button>
- <div className="brx-nav-label">YOUR SANCTUARY</div><nav className="brx-nav">
- <button className={section==='Home'?'active':''} onClick={()=>choose('Home')}><Home size={18}/>Home</button>
- <button className={section==='In His Presence'?'active':''} onClick={()=>choose('In His Presence')}><Headphones size={18}/>In His Presence <i className="brx-dot"/></button>
- <button className={section==='The Bible'?'active':''} onClick={()=>choose('The Bible')}><BookOpen size={18}/>The Bible</button></nav>
- <div className="brx-sidebar-note"><Sparkles size={20}/><p>A quiet place for your faith to breathe.</p><small>LISTEN · READ · REFLECT</small></div></aside>
- {menuOpen&&<button className="brx-scrim" onClick={()=>setMenuOpen(false)} aria-label="Close navigation"/>}
- <div className="brx-main"><header className="brx-header"><button className="brx-icon brx-menu" onClick={()=>setMenuOpen(true)} aria-label="Open menu" aria-controls="brx-nav"><Menu size={20}/></button><div className="brx-crumb">THE BRIDE <span>/</span> {section.toUpperCase()}</div><div className="brx-actions"><label className="brx-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a moment..." aria-label="Search"/></label><button className="brx-icon" onClick={toggleTheme} aria-label="Toggle colour theme">{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button></div></header>
- {section==='The Bible'?<div className="brx-bible"><div className="brx-intro"><span className="brx-eyebrow">SCRIPTURE · WISDOM · LIFE</span><h1>Open the Word.<br/><em>Find your way.</em></h1><p>Read, search, bookmark, and spend time in Scripture.</p></div><BibleReader/></div>:
- section==='In His Presence'?<div className="brx-content"><section className="brx-listen"><div className="brx-listen-shade"/><div className="brx-listen-content"><span className="brx-eyebrow"><i className="brx-dot"/> THE BRIDE ONLINE RADIO PRESENTS</span><h1>In His<br/><em>Presence.</em></h1><p>Let the noise fade. Let your heart settle. Stay a little while in worship.</p><div className="brx-player"><button className="brx-play" onClick={()=>void togglePlay()} aria-label={playing?'Pause':'Play'}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button><div><b>{playing?'Now playing live':'Listen live'}</b><small>{status}</small></div><span className="brx-onair"><i/> {playing?'PLAYING':isLive?'STATION ON AIR':'OFFLINE'}</span></div><label className="brx-volume"><Volume2 size={15}/><span>VOLUME</span><input type="range" min="0" max="1" step=".01" value={volume} onChange={e=>vol(Number(e.target.value))}/></label><div className="brx-radio-tools"><label>Sleep timer <select value={sleepMinutes} onChange={e=>setSleepMinutes(e.target.value)}><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">90 minutes</option></select></label>{!playing&&streamUrl&&<button type="button" onClick={()=>void retry()}>Retry connection</button>}</div></div></section><div className="brx-quote"><span>A MOMENT FOR YOUR SOUL</span><blockquote>“Be still, and know that I am God.”</blockquote><small>PSALM 46:10</small></div></div>:
- <div className="brx-content">
- <section className="brx-welcome"><div><span className="brx-eyebrow">✦ A PLACE TO PAUSE</span><h1>Come as you are.<br/><em>Stay in His presence.</em></h1><p>A home for worship, the Word, and moments that bring you closer to God.</p><div className="brx-buttons"><button className="brx-primary" onClick={()=>choose('In His Presence')}><Play size={15} fill="currentColor"/> Listen live <ChevronRight size={15}/></button><button className="brx-secondary" onClick={()=>choose('The Bible')}><BookOpen size={16}/> Open the Bible</button></div></div><div className="brx-verse"><span>✦ TODAY'S SCRIPTURE</span><blockquote>“The Lord is my strength and my shield; my heart trusts in him.”</blockquote><small>PSALM 28:7</small></div></section>
- <section className="brx-cards"><article className="brx-card brx-radio-card"><span className="brx-pill"><i className="brx-dot"/> LIVE WORSHIP</span><small>THE STREAMING EXPERIENCE</small><h2>In His<br/><em>Presence.</em></h2><p>Continuous worship, encouragement, and a little space to breathe.</p><button onClick={()=>choose('In His Presence')}>Enter the listening room <ChevronRight size={16}/></button><AudioLines className="brx-wave" size={55}/></article><article className="brx-card brx-bible-card"><span className="brx-pill">THE WORD OF GOD</span><small>READ · SEARCH · REFLECT</small><h2>Rooted in<br/><em>the Word.</em></h2><p>Explore Scripture and carry its wisdom into every day.</p><button onClick={()=>choose('The Bible')}>Explore the Bible <ChevronRight size={16}/></button></article></section>
- <section className="brx-moments"><div className="brx-heading"><div><span className="brx-eyebrow">FIND YOUR MOMENT</span><h2>What does your soul <em>need today?</em></h2></div><span>01 — 04</span></div><div className="brx-moods">{moods.filter(m=>(m[0]+' '+m[1]).toLowerCase().includes(query.toLowerCase())).map(m=><button className={'brx-mood '+m[3]} key={m[0]} onClick={()=>choose('In His Presence')}><span>{m[2]}</span><b>{m[0]}</b><small>{m[1]}</small><ChevronRight size={16}/></button>)}</div></section>
- <section className="brx-community"><Heart size={19}/><div><b>More than a radio. A place to belong.</b><p>Listen with us. Grow in the Word. Keep your heart close to what matters.</p></div><Sparkles size={22}/></section></div>}
- <footer className="brx-footer"><span>© {new Date().getFullYear()} THE BRIDE ONLINE RADIO</span><span>MADE FOR MOMENTS THAT MATTER ✦</span></footer></div>
- <div className="brx-mini"><span className="brx-mini-icon"><Waves size={18}/></span><div><b>In His Presence</b><small>The Bride Online Radio</small></div><span className="brx-mini-live"><i/> {playing?'PLAYING':isLive?'ON AIR':'OFFLINE'}</span><button onClick={()=>void togglePlay()} aria-label={playing?'Pause radio':'Play radio'}>{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</button></div>
- <nav className="brx-mobile-nav"><button className={section==='Home'?'active':''} onClick={()=>choose('Home')}><Home size={18}/>Home</button><button className={section==='In His Presence'?'active':''} onClick={()=>choose('In His Presence')}><Radio size={18}/>Listen</button><button className={section==='The Bible'?'active':''} onClick={()=>choose('The Bible')}><BookOpen size={18}/>Bible</button></nav>
- </main>
+
+import { useRef, useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  BookOpen,
+  Headphones,
+  Heart,
+  Menu,
+  Pause,
+  Play,
+  Radio,
+  Volume2,
+  X,
+} from 'lucide-react';
+
+const streamUrl = process.env.NEXT_PUBLIC_RADIO_STREAM_URL ?? '';
+
+export default function HomePage() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.8);
+  const [status, setStatus] = useState(
+    streamUrl ? 'Ready when you are' : 'The live stream is being configured',
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  async function togglePlayback() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (playing) {
+      audio.pause();
+      return;
+    }
+
+    if (!streamUrl) {
+      setStatus('The radio stream URL has not been added yet.');
+      return;
+    }
+
+    setStatus('Connecting to the live stream…');
+    audio.volume = volume;
+    try {
+      await audio.play();
+    } catch {
+      setPlaying(false);
+      setStatus('Playback could not start. Check the stream URL and try again.');
+    }
+  }
+
+  function changeVolume(value: number) {
+    setVolume(value);
+    if (audioRef.current) audioRef.current.volume = value;
+  }
+
+  return (
+    <main className="site-shell">
+      <audio
+        ref={audioRef}
+        src={streamUrl || undefined}
+        preload="none"
+        onPlaying={() => {
+          setPlaying(true);
+          setStatus('You are listening live');
+        }}
+        onPause={() => setPlaying(false)}
+        onWaiting={() => setStatus('Buffering the live stream…')}
+        onError={() => {
+          setPlaying(false);
+          setStatus('The stream is unavailable. Please try again later.');
+        }}
+      />
+
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="The Bride Online Radio home">
+          <span className="brand-mark"><Radio size={21} strokeWidth={1.7} /></span>
+          <span className="brand-copy">
+            <strong>THE BRIDE</strong>
+            <small>ONLINE RADIO</small>
+          </span>
+        </a>
+
+        <button
+          className="mobile-menu-button"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+
+        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+          <a href="#listen" onClick={() => setMenuOpen(false)}>Listen</a>
+          <a href="#ministry" onClick={() => setMenuOpen(false)}>Our ministry</a>
+          <a href="#discover" onClick={() => setMenuOpen(false)}>Discover</a>
+          <a className="nav-cta" href="#listen" onClick={() => setMenuOpen(false)}>
+            Tune in <ArrowUpRight size={15} />
+          </a>
+        </nav>
+      </header>
+
+      <section className="hero" id="top">
+        <div className="hero-image" role="img" aria-label="Warmly lit worship space" />
+        <div className="hero-shade" />
+        <div className="hero-content">
+          <p className="eyebrow"><span className="eyebrow-line" /> FAITH. WORSHIP. COMMUNITY.</p>
+          <h1>A space to pause.<br />A place to <em>draw closer.</em></h1>
+          <p className="hero-description">
+            Sound that lifts the heart, words that renew the mind, and a ministry
+            that points every moment back to Christ.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#listen">
+              Explore the radio <ArrowUpRight size={17} />
+            </a>
+            <a className="text-link" href="#ministry">Discover our ministry <ArrowDownRight size={16} /></a>
+          </div>
+        </div>
+        <div className="hero-caption">
+          <span>01 / A MOMENT OF STILLNESS</span>
+          <span>LISTEN WITH PURPOSE</span>
+        </div>
+      </section>
+
+      <section className="listen-section section-wrap" id="listen">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">YOUR SOUNDTRACK OF FAITH</p>
+            <h2>Make room for <em>His presence.</em></h2>
+          </div>
+          <p className="section-intro">
+            Wherever the day takes you, take a moment to listen, reflect and reconnect.
+          </p>
+        </div>
+
+        <div className="radio-panel">
+          <div className="radio-art">
+            <div className="radio-art-overlay" />
+            <div className="radio-art-label"><span className="live-indicator" /> THE BRIDE RADIO</div>
+            <div className="radio-art-title">A sound<br /><em>that brings<br />you closer.</em></div>
+            <span className="radio-art-index">LIVE AUDIO · 24/7 WHEN SCHEDULED</span>
+          </div>
+          <div className="player-content">
+            <div className="player-topline">
+              <span className="player-kicker"><Headphones size={15} /> NOW LISTENING</span>
+              <span className="player-state">{playing ? 'ON AIR' : 'RADIO PLAYER'}</span>
+            </div>
+            <h3>Live radio</h3>
+            <p className="player-description">
+              Worship, teaching and encouragement for the everyday journey of faith.
+            </p>
+            <div className="player-controls">
+              <button
+                className="play-button"
+                type="button"
+                onClick={togglePlayback}
+                aria-label={playing ? 'Pause live radio' : 'Play live radio'}
+              >
+                {playing ? <Pause size={23} fill="currentColor" /> : <Play size={23} fill="currentColor" />}
+              </button>
+              <div className="player-status" aria-live="polite">
+                <strong>{playing ? 'Streaming now' : 'In your own time'}</strong>
+                <span>{status}</span>
+              </div>
+            </div>
+            <div className="volume-control">
+              <Volume2 size={17} />
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={volume}
+                onChange={(event) => changeVolume(Number(event.target.value))}
+                aria-label="Radio volume"
+              />
+              <span>{Math.round(volume * 100)}%</span>
+            </div>
+            <p className="player-note">Streaming availability depends on the configured broadcast source.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ministry-section" id="ministry">
+        <div className="section-wrap ministry-grid">
+          <div className="ministry-copy">
+            <p className="eyebrow">MORE THAN A RADIO</p>
+            <h2>Faith for the<br /><em>whole journey.</em></h2>
+            <p>
+              The Bride is a digital ministry created to make Christian audio,
+              biblical encouragement and meaningful connection easier to access.
+            </p>
+            <a className="text-link" href="#discover">Explore the experience <ArrowUpRight size={16} /></a>
+          </div>
+          <div className="ministry-cards" id="discover">
+            <article className="ministry-card">
+              <span className="card-icon"><Headphones size={20} /></span>
+              <span className="card-number">01</span>
+              <h3>Listen</h3>
+              <p>Make space for worship, teaching and uplifting audio.</p>
+            </article>
+            <article className="ministry-card">
+              <span className="card-icon"><BookOpen size={20} /></span>
+              <span className="card-number">02</span>
+              <h3>Grow</h3>
+              <p>Build a deeper, more consistent walk through the Word.</p>
+            </article>
+            <article className="ministry-card">
+              <span className="card-icon"><Heart size={20} /></span>
+              <span className="card-number">03</span>
+              <h3>Connect</h3>
+              <p>Stay close to ministry updates and opportunities to take part.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <a className="brand footer-brand" href="#top">
+          <span className="brand-mark"><Radio size={20} /></span>
+          <span className="brand-copy"><strong>THE BRIDE</strong><small>ONLINE RADIO</small></span>
+        </a>
+        <p>Rooted in Christ. Shared with the world.</p>
+        <span className="footer-credit">© {new Date().getFullYear()} The Bride Online Radio</span>
+      </footer>
+    </main>
+  );
 }
