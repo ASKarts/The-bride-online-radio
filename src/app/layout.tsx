@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './brand-overrides.css';
-import './home-real.css';
+import './modern-system.css';
 import { AppShell } from '@/components/AppShell';
 import { RadioProvider } from '@/components/RadioProvider';
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#172124',
+  themeColor: '#111b1b',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
