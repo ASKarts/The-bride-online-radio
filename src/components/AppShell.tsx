@@ -2,56 +2,51 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { ArrowUpRight, BookOpen, CalendarDays, Headphones, Home, Menu, Radio, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Search, Sun, Moon, X, Home, Headphones, Radio, CalendarDays, HeartHandshake, Users, Menu } from 'lucide-react';
 
 const primary = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/listen', label: 'Listen', icon: Headphones },
-  { href: '/bible', label: 'Bible', icon: BookOpen },
   { href: '/sermons', label: 'Sermons', icon: Radio },
-  { href: '/more', label: 'Explore', icon: CalendarDays },
+  { href: '/prayer', label: 'Prayer', icon: HeartHandshake },
+  { href: '/more', label: 'More', icon: Menu },
 ];
-const extra = [
-  { href: '/schedule', label: 'Schedule' },
-  { href: '/events', label: 'Events' },
-  { href: '/prayer', label: 'Prayer' },
-  { href: '/announcements', label: 'Announcements' },
-  { href: '/community', label: 'Community' },
-  { href: '/about', label: 'About' },
+const searchable = [
+  {href:'/listen',label:'Radio / In His Presence'},
+  {href:'/sermons',label:'Latest sermons'},
+  {href:'/prayer',label:'Prayer requests'},
+  {href:'/schedule',label:'Today’s schedule'},
+  {href:'/events',label:'Events'},
+  {href:'/community',label:'Community'},
+  {href:'/announcements',label:'Announcements'},
+  {href:'/about',label:'Founder and ministry'},
+  {href:'/giving',label:'Give'},
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const hideNav = pathname.startsWith('/admin') || pathname.startsWith('/login') || pathname.startsWith('/phos');
-  const active = (href: string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
-
-  return (
-    <div className="br-app-shell modern-shell">
-      {!hideNav && <header className="modern-header">
-        <Link href="/" className="modern-brand" aria-label="The Bride Online Radio home" onClick={() => setMenuOpen(false)}>
-          <span className="modern-brand-mark"><Radio size={19}/></span>
-          <span><strong>THE BRIDE</strong><small>ONLINE RADIO</small></span>
-        </Link>
-        <nav className="modern-desktop-nav" aria-label="Main navigation">
-          {primary.map(item => <Link key={item.href} href={item.href} className={active(item.href) ? 'active' : ''}>{item.label}</Link>)}
-        </nav>
-        <div className="modern-header-actions">
-          <Link href="/listen" className="modern-header-cta"><span className="header-live-dot"/> Listen live <ArrowUpRight size={15}/></Link>
-          <button type="button" className="modern-menu-toggle" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
-        </div>
-        {menuOpen && <div className="modern-menu-panel">
-          <div className="menu-panel-heading"><span>EXPLORE THE MINISTRY</span><small>Choose a section</small></div>
-          <div className="menu-panel-grid">
-            {[...primary, ...extra.filter(item => !primary.some(p => p.href === item.href))].map(item => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className={active(item.href) ? 'active' : ''}>{item.label}<ArrowUpRight size={15}/></Link>)}
-          </div>
-        </div>}
-      </header>}
-      <div className={hideNav ? 'br-page-content is-standalone' : 'br-page-content modern-page-content'}>{children}</div>
-      {!hideNav && <nav className="modern-mobile-nav" aria-label="Primary navigation">
-        {primary.map(item => { const Icon = item.icon; return <Link key={item.href} href={item.href} className={active(item.href) ? 'active' : ''} aria-current={active(item.href) ? 'page' : undefined}><Icon size={19}/><span>{item.label}</span></Link>; })}
-      </nav>}
-    </div>
-  );
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [searchOpen,setSearchOpen]=useState(false);
+  const [query,setQuery]=useState('');
+  const [theme,setTheme]=useState<'dark'|'light'>('dark');
+  const hideNav=pathname.startsWith('/admin')||pathname.startsWith('/login')||pathname.startsWith('/phos');
+  const active=(href:string)=>href==='/'?pathname==='/':pathname===href||pathname.startsWith(href+'/');
+  useEffect(()=>{const saved=localStorage.getItem('bride-theme');const next=saved==='light'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;},[]);
+  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('bride-theme',next);};
+  const results=useMemo(()=>searchable.filter(x=>x.label.toLowerCase().includes(query.toLowerCase())),[query]);
+  return <div className="br-app-shell redesign-shell">
+    {!hideNav&&<header className="redesign-header">
+      <Link href="/" className="redesign-brand" aria-label="The Bride Online Radio home"><span className="brand-symbol"><Radio size={19}/></span><span><strong>THE BRIDE</strong><small>ONLINE RADIO</small></span></Link>
+      <div className="redesign-header-actions">
+        <button className="icon-action" aria-label="Search" onClick={()=>setSearchOpen(v=>!v)}>{searchOpen?<X size={19}/>:<Search size={19}/>}</button>
+        <button className="icon-action" aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'} onClick={toggleTheme}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button>
+        <button className="icon-action mobile-menu-button" aria-label="Open menu" onClick={()=>setMenuOpen(v=>!v)}><Menu size={19}/></button>
+      </div>
+      {searchOpen&&<div className="search-panel"><label htmlFor="site-search">Search the ministry</label><div className="search-field"><Search size={17}/><input id="site-search" autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search radio, sermons, events…"/><button onClick={()=>{setQuery('');setSearchOpen(false)}} aria-label="Close search"><X size={17}/></button></div><div className="search-results">{results.map(x=><Link key={x.href} href={x.href} onClick={()=>setSearchOpen(false)}>{x.label}</Link>)}{!results.length&&<p>No matching sections.</p>}</div></div>}
+      {menuOpen&&<div className="search-panel mobile-menu-panel">{searchable.map(x=><Link key={x.href} href={x.href} onClick={()=>setMenuOpen(false)}>{x.label}</Link>)}</div>}
+    </header>}
+    <div className={hideNav?'br-page-content is-standalone':'br-page-content redesign-page-content'}>{children}</div>
+    {!hideNav&&<nav className="redesign-bottom-nav" aria-label="Primary navigation">{primary.map(item=>{const Icon=item.icon;return <Link key={item.href} href={item.href} className={active(item.href)?'active':''} aria-current={active(item.href)?'page':undefined}><Icon size={19}/><span>{item.label}</span></Link>})}</nav>}
+  </div>;
 }
