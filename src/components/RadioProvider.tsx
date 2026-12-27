@@ -65,18 +65,38 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/broadcast', { cache: 'no-store' })
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Settings unavailable')))
-      .then((data: { streamUrl?: string; displayName?: string; isLive?: boolean }) => {
+    let refreshTimer: ReturnType<typeof setInterval> | null = null;
+
+    const refreshBroadcast = async () => {
+      try {
+        const response = await fetch('/api/broadcast', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Broadcast settings unavailable');
+        const data: { streamUrl?: string; displayName?: string; isLive?: boolean } = await response.json();
         if (!active) return;
-        setStreamUrl(typeof data.streamUrl === 'string' ? data.streamUrl : '');
+        const nextStreamUrl = typeof data.streamUrl === 'string' ? data.streamUrl : '';
+        setStreamUrl(nextStreamUrl);
         setDisplayName(typeof data.displayName === 'string' ? data.displayName : 'In His Presence');
-        setIsLive(Boolean(data.isLive));
-        setStatus(data.streamUrl ? 'idle' : 'offline');
-      })
-      .catch(() => { if (active) setStatus('offline'); });
+        setIsLive(Boolean(data.isLive && nextStreamUrl));
+        setStatus((current) => current === 'loading' || current === 'offline' ? (nextStreamUrl ? 'idle' : 'offline') : current);
+      } catch {
+        if (active) {
+          setIsLive(false);
+          setStatus((current) => current === 'loading' ? 'offline' : current);
+        }
+      }
+    };
+
+    void refreshBroadcast();
+    refreshTimer = setInterval(() => { void refreshBroadcast(); }, 60_000);
+    const refreshOnFocus = () => { if (document.visibilityState === 'visible') void refreshBroadcast(); };
+    window.addEventListener('focus', refreshOnFocus);
+    document.addEventListener('visibilitychange', refreshOnFocus);
+
     return () => {
       active = false;
+      if (refreshTimer) clearInterval(refreshTimer);
+      window.removeEventListener('focus', refreshOnFocus);
+      document.removeEventListener('visibilitychange', refreshOnFocus);
       clearRetry();
       if (sleepTimer.current) clearTimeout(sleepTimer.current);
       audioRef.current?.pause();
@@ -234,7 +254,6 @@ export function RadioProvider({ children }: { children: ReactNode }) {
         onError={handleError}
       />
       {children}
-
     </RadioContext.Provider>
   );
 }
