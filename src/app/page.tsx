@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -15,14 +15,13 @@ import {
   X,
 } from 'lucide-react';
 
-const streamUrl = process.env.NEXT_PUBLIC_RADIO_STREAM_URL ?? '';
-
 export default function HomePage() {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [streamUrl, setStreamUrl] = useState('');
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.8);
   const [status, setStatus] = useState(
-    streamUrl ? 'Ready when you are' : 'The live stream is being configured',
+    'Loading the live stream…',
   );
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -49,6 +48,20 @@ export default function HomePage() {
       setStatus('Playback could not start. Check the stream URL and try again.');
     }
   }
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/broadcast', { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Broadcast settings unavailable')))
+      .then((data: { streamUrl?: string; isLive?: boolean }) => {
+        if (!active) return;
+        const nextUrl = typeof data.streamUrl === 'string' ? data.streamUrl : '';
+        setStreamUrl(nextUrl);
+        setStatus(nextUrl ? (data.isLive ? 'Live stream is ready' : 'Stream is available') : 'The live stream is being configured');
+      })
+      .catch(() => { if (active) setStatus('Broadcast settings are temporarily unavailable.'); });
+    return () => { active = false; audioRef.current?.pause(); };
+  }, []);
 
   function changeVolume(value: number) {
     setVolume(value);
