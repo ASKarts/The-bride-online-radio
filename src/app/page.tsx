@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { CalendarDays, Headphones, Radio, HeartHandshake, ArrowRight, Play, Share2, Clock3, Users, Gift } from 'lucide-react';
+import { CalendarDays, Headphones, Radio, HeartHandshake, ArrowRight, Play, Clock3, Users, Gift } from 'lucide-react';
+import ShareVerseButton from '@/components/ShareVerseButton';
 
 const heroPhoto='https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1800&q=88';
 const actions=[{href:'/listen',label:'Radio',Icon:Headphones},{href:'/sermons',label:'Sermons',Icon:Radio},{href:'/prayer',label:'Prayer',Icon:HeartHandshake},{href:'/events',label:'Events',Icon:CalendarDays}];
@@ -25,7 +26,7 @@ export default async function HomePage(){
    <div className="hero-caption"><span>WORSHIP · TEACHING · COMMUNITY</span><span>GHANA · BROADCASTING ONLINE</span></div>
   </section>
   <section className="quick-actions" aria-label="Explore"><div className="quick-actions-grid">{actions.map(({href,label,Icon})=><Link href={href} key={href} className="quick-action"><span><Icon size={21}/></span><small>{label}</small></Link>)}</div></section>
-  <section className="daily-verse"><div className="verse-kicker">A MOMENT IN THE WORD</div><blockquote>“Be still, and know that I am God.”</blockquote><div className="verse-foot"><span>PSALM 46:10</span><a href="https://www.biblegateway.com/passage/?search=Psalm%2046%3A10" target="_blank" rel="noreferrer"><Share2 size={17}/> Share</a></div></section>
+  <section className="daily-verse"><div className="verse-kicker">A MOMENT IN THE WORD</div><blockquote>“Be still, and know that I am God.”</blockquote><div className="verse-foot"><span>PSALM 46:10</span><ShareVerseButton/></div></section>
   <section className="home-section sermons-section"><div className="section-top"><div><span className="section-kicker">LISTEN & GROW</span><h2>Latest sermons</h2></div><Link href="/sermons">View all <ArrowRight size={16}/></Link></div>
    {sermons.length?<div className="sermon-rail">{sermons.map((sermon:any,i:number)=><Link href="/sermons" className="sermon-card" key={sermon.id}><img src={sermon.image_url||fallbackPhotos[i%fallbackPhotos.length]} alt="" loading="lazy"/><span className="sermon-card-play"><Play size={16} fill="currentColor"/></span><div><small>{sermon.speaker||sermon.series||'SERMON LIBRARY'}</small><h3>{sermon.title}</h3><span>Open message library <ArrowRight size={14}/></span></div></Link>)}</div>:<div className="schedule-empty"><Radio size={20}/><div><strong>The sermon library is being prepared</strong><p>Published messages will appear here as soon as they are added by the ministry team.</p></div><Link href="/sermons" aria-label="Open sermon library"><ArrowRight size={18}/></Link></div>}
   </section>
