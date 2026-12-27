@@ -1,12 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import './redesign.css';
-import './brand-overrides.css';
-export const metadata:Metadata={
- title:'The Bride Online Radio',
- description:'Listen, reflect and grow through worship, Scripture and ministry resources.',
- applicationName:'The Bride Online Radio',
- appleWebApp:{capable:true,title:'The Bride Radio',statusBarStyle:'black-translucent'},
+
+export const metadata: Metadata = {
+  title: 'The Bride Online Radio',
+  description: 'A Christian online radio and digital ministry for worship, biblical encouragement and connection.',
+  applicationName: 'The Bride Online Radio',
 };
-export const viewport:Viewport={themeColor:'#071d31',width:'device-width',initialScale:1,viewportFit:'cover'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>;}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#10140f',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
