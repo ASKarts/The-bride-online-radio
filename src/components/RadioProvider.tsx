@@ -176,12 +176,21 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     navigator.mediaSession.setActionHandler('play', () => { void play(); });
     navigator.mediaSession.setActionHandler('pause', pause);
     navigator.mediaSession.setActionHandler('stop', pause);
+    navigator.mediaSession.setActionHandler('seekbackward', () => { const audio = document.querySelector('audio'); if (audio) audio.currentTime = Math.max(0, audio.currentTime - 15); });
+    navigator.mediaSession.setActionHandler('seekforward', () => { const audio = document.querySelector('audio'); if (audio && Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 15); });
     return () => {
       navigator.mediaSession.setActionHandler('play', null);
       navigator.mediaSession.setActionHandler('pause', null);
       navigator.mediaSession.setActionHandler('stop', null);
+      navigator.mediaSession.setActionHandler('seekbackward', null);
+      navigator.mediaSession.setActionHandler('seekforward', null);
     };
   }, [play, pause]);
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return;
+    navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  }, [playing]);
 
   const handleError = useCallback(() => {
     if (!wantsPlayback.current) { setStatus('offline'); return; }

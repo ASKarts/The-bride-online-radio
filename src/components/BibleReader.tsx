@@ -11,6 +11,7 @@ type SearchItem = { id?: string; reference?: string; text?: string };
 type Edition = 'WEB' | 'KJV' | 'TWI_AKUAPEM' | 'NIV' | 'NKJV';
 const EDITIONS: { id: Edition; label: string; language: string; note: string }[] = [
   { id: 'WEB', label: 'World English Bible (WEB)', language: 'English', note: 'Public domain' },
+  { id: 'KJV', label: 'King James Version (KJV)', language: 'English', note: 'API.Bible edition; territorial usage restrictions may apply.' },
   { id: 'TWI_AKUAPEM', label: 'Akuapem Twi Bible', language: 'Twi', note: 'CC BY-SA 4.0; attribution required' },
   { id: 'NIV', label: 'New International Version (NIV)', language: 'English', note: 'Unavailable — publisher licence required' },
   { id: 'NKJV', label: 'New King James Version (NKJV)', language: 'English', note: 'Unavailable — publisher licence required' },
@@ -40,6 +41,9 @@ export default function BibleReader() {
   const [setupRequired, setSetupRequired] = useState(false);
   const [fontScale, setFontScale] = useState(1);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [highlights, setHighlights] = useState<string[]>([]);
+  const [notes, setNotes] = useState<Record<string,string>>({});
+  const [noteDraft, setNoteDraft] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
   const [tab, setTab] = useState<'books'|'search'>('books');
@@ -53,6 +57,8 @@ export default function BibleReader() {
     try {
       setBookmarks(JSON.parse(localStorage.getItem('bride-bible-bookmarks') || '[]'));
       setHistory(JSON.parse(localStorage.getItem('bride-bible-history') || '[]'));
+      setHighlights(JSON.parse(localStorage.getItem('bride-bible-highlights') || '[]'));
+      setNotes(JSON.parse(localStorage.getItem('bride-bible-notes') || '{}'));
     } catch { /* Ignore invalid local browser storage and start with an empty shelf. */ }
     setStorageReady(true);
   }, []);
@@ -64,6 +70,9 @@ export default function BibleReader() {
   useEffect(() => {
     if (storageReady) localStorage.setItem('bride-bible-history', JSON.stringify(history));
   }, [history, storageReady]);
+  useEffect(() => { if (storageReady) localStorage.setItem('bride-bible-highlights', JSON.stringify(highlights)); }, [highlights, storageReady]);
+  useEffect(() => { if (storageReady) localStorage.setItem('bride-bible-notes', JSON.stringify(notes)); }, [notes, storageReady]);
+  useEffect(() => { setNoteDraft(notes[edition + ':' + selectedChapter] || ''); }, [edition, selectedChapter, notes]);
 
   useEffect(() => {
     if (chapterData?.content) {
@@ -103,9 +112,22 @@ export default function BibleReader() {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not load this chapter.');
       setChapterData(payload.data as VerseContent);
+      try {
+        const cacheKey = 'bride-bible-cache-' + edition;
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || '{}') as Record<string,VerseContent>;
+        cached[chapterId] = payload.data as VerseContent;
+        const recent = Object.entries(cached).slice(-15);
+        localStorage.setItem(cacheKey, JSON.stringify(Object.fromEntries(recent)));
+      } catch { /* Storage can be unavailable or full; online reading still works. */ }
       setSelectedBook(bookId); setSelectedChapter(chapterId);
-    } catch (err) { setError(err instanceof Error ? err.message : 'Could not load this chapter.'); }
-    finally { setLoading(false); }
+    } catch (err) {
+      try {
+        const cached = JSON.parse(localStorage.getItem('bride-bible-cache-' + edition) || '{}') as Record<string,VerseContent>;
+        if (!cached[chapterId]) throw err;
+        setChapterData(cached[chapterId]); setSelectedBook(bookId); setSelectedChapter(chapterId);
+        setError('Offline mode: showing a chapter saved on this device.');
+      } catch { setError(err instanceof Error ? err.message : 'Could not load this chapter.'); }
+    } finally { setLoading(false); }
   }
 
   async function runSearch(event: FormEvent) {
@@ -155,9 +177,9 @@ export default function BibleReader() {
       <div className="bible-reader-panel"><div className="bible-reader-heading"><div><span className="feature-tag">{EDITIONS.find(item=>item.id===edition)?.label.toUpperCase()}</span><h2>{currentBook?.name || BIBLE_BOOKS.find(book=>book.id===selectedBook)?.name} {selectedChapter.split('.')[1]}</h2></div><button className="round-btn" onClick={()=>setBookmarks(items=>items.includes(selectedChapter)?items.filter(item=>item!==selectedChapter):[...items,selectedChapter])} aria-label="Bookmark chapter"><Bookmark size={17} fill={bookmarks.includes(selectedChapter)?'currentColor':'none'}/></button></div>
         {loading?<p className="bible-loading">Loading Scripture…</p>:canRead?<div className="bible-chapter-text" style={{fontSize:`${18*fontScale}px`}}>{chapterText.split('\n').filter(Boolean).map((line,index)=>{const key=selectedChapter+':'+index;return <p key={key} className={highlights.includes(key)?'bible-highlighted':''} onClick={()=>setHighlights(items=>items.includes(key)?items.filter(item=>item!==key):[...items,key])} title="Tap to highlight or remove highlight">{line}</p>})}<small className="bible-copyright">{chapterData?.copyright}</small></div>:<div className="bible-empty"><BookOpen size={25}/><p>Choose a book and chapter to read the Scripture text.</p><small>Chapter text is retrieved securely from the selected Scripture source.</small></div>}
         <div className="bible-chapter-nav"><button onClick={()=>changeChapter(-1)} disabled={!chapters.length || chapters.findIndex(chapter=>chapter.id===selectedChapter)<=0}><ChevronLeft size={16}/> Previous</button><span>{selectedChapter}</span><button onClick={()=>changeChapter(1)} disabled={!chapters.length || chapters.findIndex(chapter=>chapter.id===selectedChapter)>=chapters.length-1}>Next <ChevronRight size={16}/></button></div>
-        <div className="bible-personal-shelf"><div><b>Bookmarked chapters</b><small>{bookmarks.length ? bookmarks.join(' · ') : 'Your saved chapters will appear here.'}</small></div><div><b>Recently read</b><small>{history.length ? history.slice(0,5).join(' · ') : 'Your reading history will appear here.'}</small></div></div>
+        <div className="bible-note-editor"><label htmlFor="bible-note">Personal note · {selectedChapter}</label><textarea id="bible-note" rows={3} maxLength={3000} value={noteDraft} onChange={event=>setNoteDraft(event.target.value)} placeholder="Write a private reflection on this chapter…"/><div><button type="button" onClick={()=>setNotes(items=>({...items,[edition+':'+selectedChapter]:noteDraft}))}>Save note</button><button type="button" onClick={()=>{if(navigator.clipboard)void navigator.clipboard.writeText(chapterText)}}>Copy chapter text</button><button type="button" onClick={()=>{const text=chapterText+' — '+selectedChapter+' ('+edition+')';if(navigator.share)void navigator.share({title:selectedChapter,text});else if(navigator.clipboard)void navigator.clipboard.writeText(text)}}>Share</button></div></div><div className="bible-personal-shelf"><div><b>Bookmarked chapters</b><small>{bookmarks.length ? bookmarks.join(' · ') : 'Your saved chapters will appear here.'}</small></div><div><b>Recently read</b><small>{history.length ? history.slice(0,5).join(' · ') : 'Your reading history will appear here.'}</small></div></div>
       </div>
     </> : <div className="bible-search-results">{loading?<p>Searching Scripture…</p>:results.length?results.map((item,index)=><article key={item.id||index}><b>{item.reference || item.id}</b><p>{plainText(item.text||'')}</p></article>):<p>Search for a word, phrase or Bible reference to find matching verses.</p>}</div>}
-    <p className="bible-attribution">{edition==='TWI_AKUAPEM' ? <>Akuapem Twi Bible: Biblica® Wonhia ɛho kwamma nhoma Akuapem Twi Nkwa Asɛm™. Copyright © 1996, 2020 Biblica, Inc. Licensed under CC BY-SA 4.0. <a href="https://ebible.org/find/show.php?id=twi" target="_blank" rel="noreferrer">License and source details</a>. Redistribution must retain attribution and the same license.</> : edition==='NIV' ? <>New International Version®. Copyrighted translation. Not enabled until the required license and provider access are configured.</> : edition==='NKJV' ? <>New King James Version®. Copyrighted translation. Not enabled until the required license and provider access are configured.</> : <>World English Bible Updated (WEBP), Protestant 66-book edition. Public domain. <a href="https://www.ebible.org/engwebp/copyright.htm" target="_blank" rel="noreferrer">Text and usage information</a>.</>}</p>
+    <p className="bible-attribution">{edition==='TWI_AKUAPEM' ? <>Akuapem Twi Bible: Biblica® Wonhia ɛho kwamma nhoma Akuapem Twi Nkwa Asɛm™. Copyright © 1996, 2020 Biblica, Inc. Licensed under CC BY-SA 4.0. <a href="https://ebible.org/find/show.php?id=twi" target="_blank" rel="noreferrer">License and source details</a>. Redistribution must retain attribution and the same license.</> : edition==='NIV' ? <>New International Version®. Copyrighted translation. Not enabled until the required license and provider access are configured.</> : edition==='NKJV' ? <>New King James Version®. Copyrighted translation. Not enabled until the required license and provider access are configured.</>  : edition==='KJV' ? <>King James Version (KJV), accessed through API.Bible. Usage can vary by territory; <a href="https://api.bible/terms-and-conditions" target="_blank" rel="noreferrer">review provider terms</a>.</> : <>World English Bible Updated (WEBP), Protestant 66-book edition. Public domain. <a href="https://www.ebible.org/engwebp/copyright.htm" target="_blank" rel="noreferrer">Text and usage information</a>.</>}</p>
   </section>;
 }
