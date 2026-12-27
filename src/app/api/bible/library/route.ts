@@ -17,7 +17,7 @@ export async function GET(){
 export async function POST(request:NextRequest){
  try{const body=await request.json();const {db,user}=await session();if(!user)return NextResponse.json({error:'Sign in to sync your Bible library.'},{status:401});
   const kind=String(body.kind||''),verseRef=String(body.verseRef||''),translation=String(body.translation||'WEB');
-  if(!['bookmark','note','highlight'].includes(kind)||!/^([A-Z0-9]{3}\\.[0-9]{1,3})(?::[0-9]{1,3})?$/.test(verseRef)||!translations.includes(translation))return NextResponse.json({error:'Invalid Bible library entry.'},{status:400});
+  if(!['bookmark','note','highlight'].includes(kind)||!/^([A-Z0-9]{3}\.[0-9]{1,3})(?::[0-9]{1,3})?$/.test(verseRef)||!translations.includes(translation))return NextResponse.json({error:'Invalid Bible library entry.'},{status:400});
   let result;
   if(kind==='bookmark')result=await db.from('bible_bookmarks').upsert({user_id:user.id,verse_ref:verseRef,translation},{onConflict:'user_id,verse_ref,translation'});
   else if(kind==='note'){const note=String(body.value||'').trim();if(!note)return NextResponse.json({error:'A note cannot be empty.'},{status:400});if(note.length>3000)return NextResponse.json({error:'Note is too long.'},{status:400});result=await db.from('bible_notes').upsert({user_id:user.id,verse_ref:verseRef,translation,note_text:note},{onConflict:'user_id,verse_ref,translation'});}
@@ -29,7 +29,7 @@ export async function POST(request:NextRequest){
 export async function DELETE(request:NextRequest){
  try{const body=await request.json();const {db,user}=await session();if(!user)return NextResponse.json({error:'Sign in to sync your Bible library.'},{status:401});
   const kind=String(body.kind||''),verseRef=String(body.verseRef||''),translation=String(body.translation||'WEB');
-  if(!['bookmark','highlight','note'].includes(kind)||!/^([A-Z0-9]{3}\\.[0-9]{1,3})(?::[0-9]{1,3})?$/.test(verseRef)||!translations.includes(translation))return NextResponse.json({error:'Invalid Bible library entry.'},{status:400});
+  if(!['bookmark','highlight','note'].includes(kind)||!/^([A-Z0-9]{3}\.[0-9]{1,3})(?::[0-9]{1,3})?$/.test(verseRef)||!translations.includes(translation))return NextResponse.json({error:'Invalid Bible library entry.'},{status:400});
   const table=kind==='bookmark'?'bible_bookmarks':kind==='highlight'?'bible_highlights':'bible_notes';
   const {error}=await db.from(table).delete().eq('user_id',user.id).eq('verse_ref',verseRef).eq('translation',translation);
   if(error)return NextResponse.json({error:'Could not remove this Bible library item.'},{status:503});
