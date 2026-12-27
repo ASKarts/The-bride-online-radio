@@ -6,7 +6,6 @@ const config={
  schedule:{table:'programme_schedule',roles:['admin','editor'],fields:['title','description','day_of_week','start_time','end_time','timezone','host','is_published']},
  events:{table:'ministry_events',roles:['admin','editor'],fields:['title','description','starts_at','ends_at','location','image_url','registration_url','is_published']},
  announcements:{table:'announcements',roles:['admin','editor'],fields:['title','body','image_url','is_published']},
- daily_verses:{table:'daily_verses',roles:['admin','editor'],fields:['verse_date','reference','translation','verse_text','attribution','is_published']},
  prayer_requests:{table:'prayer_requests',roles:['admin','prayer_team'],fields:[]},
  community_posts:{table:'community_posts',roles:['admin','moderator'],fields:[]}
 } as const;
