@@ -35,8 +35,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(()=>{const saved=localStorage.getItem('bride-theme');const next=saved==='light'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;},[]);
   const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('bride-theme',next);};
   const results=useMemo(()=>searchable.filter(x=>x.label.toLowerCase().includes(query.toLowerCase())),[query]);
-  return <div className="br-app-shell redesign-shell">
-    {!hideNav&&<header className="redesign-header">
+  const immersive=pathname==='/listen';
+  return <div className={immersive?'br-app-shell redesign-shell is-player':'br-app-shell redesign-shell'}>
+    {!hideNav&&!immersive&&<header className="redesign-header">
       <Link href="/" className="redesign-brand" aria-label="The Bride Online Radio home"><span className="brand-symbol"><Radio size={19}/></span><span><strong>THE BRIDE</strong><small>ONLINE RADIO</small></span></Link>
       <div className="redesign-header-actions">
         <button className="icon-action" aria-label="Search" onClick={()=>setSearchOpen(v=>!v)}>{searchOpen?<X size={19}/>:<Search size={19}/>}</button>
@@ -47,6 +48,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {menuOpen&&<div className="search-panel mobile-menu-panel">{searchable.map(x=><Link key={x.href} href={x.href} onClick={()=>setMenuOpen(false)}>{x.label}</Link>)}</div>}
     </header>}
     <div className={hideNav?'br-page-content is-standalone':'br-page-content redesign-page-content'}>{children}</div>
-    {!hideNav&&<nav className="redesign-bottom-nav" aria-label="Primary navigation">{primary.map(item=>{const Icon=item.icon;return <Link key={item.href} href={item.href} className={active(item.href)?'active':''} aria-current={active(item.href)?'page':undefined}><Icon size={19}/><span>{item.label}</span></Link>})}</nav>}
+    {!hideNav&&!immersive&&<nav className="redesign-bottom-nav" aria-label="Primary navigation">{primary.map(item=>{const Icon=item.icon;return <Link key={item.href} href={item.href} className={active(item.href)?'active':''} aria-current={active(item.href)?'page':undefined}><Icon size={19}/><span>{item.label}</span></Link>})}</nav>}
   </div>;
 }
