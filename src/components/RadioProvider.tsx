@@ -1,0 +1,223 @@
+'use client';
+
+import {
+  createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
+  type ReactNode,
+} from 'react';
+import { Pause, Play, Radio, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+
+type RadioStatus = 'loading' | 'idle' | 'connecting' | 'playing' | 'buffering' | 'offline';
+type RadioContextValue = {
+  streamUrl: string;
+  displayName: string;
+  status: RadioStatus;
+  message: string;
+  playing: boolean;
+  volume: number;
+  muted: boolean;
+  durationLeft: number | null;
+  play: () => Promise<void>;
+  pause: () => void;
+  retry: () => Promise<void>;
+  setVolume: (value: number) => void;
+  toggleMute: () => void;
+  setSleepTimer: (minutes: number | null) => void;
+  share: () => Promise<void>;
+};
+
+const RadioContext = createContext<RadioContextValue | null>(null);
+
+export function useRadio() {
+  const value = useContext(RadioContext);
+  if (!value) throw new Error('useRadio must be used inside RadioProvider');
+  return value;
+}
+
+export function RadioProvider({ children }: { children: ReactNode }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const retryCount = useRef(0);
+  const sleepTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [streamUrl, setStreamUrl] = useState('');
+  const [displayName, setDisplayName] = useState('In His Presence');
+  const [status, setStatus] = useState<RadioStatus>('loading');
+  const [volume, setVolumeState] = useState(0.8);
+  const [muted, setMuted] = useState(false);
+  const [durationLeft, setDurationLeft] = useState<number | null>(null);
+
+  const playing = status === 'playing';
+  const message = ({
+    loading: 'Loading broadcast settings…',
+    idle: 'Ready when you are. Press play to listen.',
+    connecting: 'Connecting to the radio stream…',
+    playing: 'You are listening to In His Presence.',
+    buffering: 'The stream is buffering. Please wait…',
+    offline: 'The stream is unavailable. You can retry.',
+  } satisfies Record<RadioStatus, string>)[status];
+
+  const clearRetry = useCallback(() => {
+    if (retryTimer.current) clearTimeout(retryTimer.current);
+    retryTimer.current = null;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/broadcast', { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Settings unavailable')))
+      .then((data: { streamUrl?: string; displayName?: string }) => {
+        if (!active) return;
+        setStreamUrl(typeof data.streamUrl === 'string' ? data.streamUrl : '');
+        setDisplayName(typeof data.displayName === 'string' ? data.displayName : 'In His Presence');
+        setStatus(data.streamUrl ? 'idle' : 'offline');
+      })
+      .catch(() => { if (active) setStatus('offline'); });
+    return () => {
+      active = false;
+      clearRetry();
+      if (sleepTimer.current) clearTimeout(sleepTimer.current);
+      audioRef.current?.pause();
+    };
+  }, [clearRetry]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = volume;
+    audio.muted = muted;
+  }, [volume, muted]);
+
+  const play = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || !streamUrl) {
+      setStatus('offline');
+      return;
+    }
+    clearRetry();
+    retryCount.current = 0;
+    setStatus('connecting');
+    try {
+      if (audio.src !== streamUrl) audio.src = streamUrl;
+      await audio.play();
+    } catch {
+      setStatus('offline');
+    }
+  }, [streamUrl, clearRetry]);
+
+  const pause = useCallback(() => {
+    clearRetry();
+    audioRef.current?.pause();
+    setStatus('idle');
+  }, [clearRetry]);
+
+  const retry = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || !streamUrl) return;
+    clearRetry();
+    setStatus('connecting');
+    try {
+      audio.src = streamUrl;
+      audio.load();
+      await audio.play();
+    } catch {
+      setStatus('offline');
+    }
+  }, [streamUrl, clearRetry]);
+
+  const setVolume = useCallback((value: number) => {
+    const next = Math.min(1, Math.max(0, value));
+    setVolumeState(next);
+    if (next > 0) setMuted(false);
+  }, []);
+
+  const toggleMute = useCallback(() => setMuted((current) => !current), []);
+
+  const setSleepTimer = useCallback((minutes: number | null) => {
+    if (sleepTimer.current) clearTimeout(sleepTimer.current);
+    sleepTimer.current = null;
+    setDurationLeft(minutes === null ? null : Math.max(1, minutes) * 60);
+    if (minutes !== null) {
+      sleepTimer.current = setTimeout(() => {
+        audioRef.current?.pause();
+        setStatus('idle');
+        setDurationLeft(null);
+      }, Math.max(1, minutes) * 60_000);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (durationLeft === null) return;
+    const tick = setInterval(() => setDurationLeft((value) => value === null || value <= 1 ? null : value - 1), 1000);
+    return () => clearInterval(tick);
+  }, [durationLeft !== null]);
+
+  const share = useCallback(async () => {
+    const shareData = { title: 'The Bride Online Radio', text: 'Listen to In His Presence — The Bride Online Radio.', url: window.location.origin };
+    if (navigator.share) await navigator.share(shareData);
+    else if (navigator.clipboard) await navigator.clipboard.writeText(shareData.url);
+  }, []);
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'In His Presence',
+      artist: 'The Bride Online Radio',
+      album: 'Live Christian Radio',
+    });
+    navigator.mediaSession.setActionHandler('play', () => { void play(); });
+    navigator.mediaSession.setActionHandler('pause', pause);
+    navigator.mediaSession.setActionHandler('stop', pause);
+    return () => {
+      navigator.mediaSession.setActionHandler('play', null);
+      navigator.mediaSession.setActionHandler('pause', null);
+      navigator.mediaSession.setActionHandler('stop', null);
+    };
+  }, [play, pause]);
+
+  const handleError = useCallback(() => {
+    if (retryCount.current < 3) {
+      retryCount.current += 1;
+      const delay = Math.min(8000, 1500 * (2 ** (retryCount.current - 1)));
+      setStatus('buffering');
+      retryTimer.current = setTimeout(() => { void retry(); }, delay);
+    } else {
+      setStatus('offline');
+    }
+  }, [retry]);
+
+  const value = useMemo(() => ({
+    streamUrl, displayName, status, message, playing, volume, muted, durationLeft,
+    play, pause, retry, setVolume, toggleMute, setSleepTimer, share,
+  }), [streamUrl, displayName, status, message, playing, volume, muted, durationLeft, play, pause, retry, setVolume, toggleMute, setSleepTimer, share]);
+
+  return (
+    <RadioContext.Provider value={value}>
+      <audio
+        ref={audioRef}
+        preload="none"
+        playsInline
+        onPlaying={() => { retryCount.current = 0; clearRetry(); setStatus('playing'); }}
+        onPause={() => setStatus((current) => current === 'offline' ? current : 'idle')}
+        onWaiting={() => setStatus('buffering')}
+        onStalled={() => setStatus('buffering')}
+        onError={handleError}
+      />
+      {children}
+      {streamUrl && (
+        <aside className="radio-mini-player" aria-label="Persistent radio player">
+          <span className={playing ? 'radio-mini-mark is-playing' : 'radio-mini-mark'}><Radio size={18}/></span>
+          <span className="radio-mini-copy"><strong>In His Presence</strong><small>{message}</small></span>
+          {status === 'offline' ? (
+            <button type="button" onClick={() => void retry()} aria-label="Retry radio stream"><RotateCcw size={18}/></button>
+          ) : (
+            <button type="button" onClick={() => playing ? pause() : void play()} aria-label={playing ? 'Pause radio' : 'Play radio'}>
+              {playing ? <Pause size={18}/> : <Play size={18}/>}
+            </button>
+          )}
+          <button type="button" className="radio-mini-volume" onClick={toggleMute} aria-label={muted ? 'Unmute radio' : 'Mute radio'}>
+            {muted ? <VolumeX size={17}/> : <Volume2 size={17}/>}
+          </button>
+        </aside>
+      )}
+    </RadioContext.Provider>
+  );
+}
