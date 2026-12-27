@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Sun, Moon, X, Home, Headphones, Radio, CalendarDays, HeartHandshake, Users, Menu } from 'lucide-react';
+import { Search, Sun, Moon, X, Home, Headphones, Radio, HeartHandshake, Menu } from 'lucide-react';
 
 const primary = [
   { href: '/', label: 'Home', icon: Home },
@@ -16,12 +16,13 @@ const searchable = [
   {href:'/listen',label:'Radio / In His Presence'},
   {href:'/sermons',label:'Latest sermons'},
   {href:'/prayer',label:'Prayer requests'},
-  {href:'/schedule',label:'Today’s schedule'},
-  {href:'/events',label:'Events'},
-  {href:'/community',label:'Community'},
-  {href:'/announcements',label:'Announcements'},
-  {href:'/about',label:'Founder and ministry'},
-  {href:'/giving',label:'Give'},
+  {href:'/schedule',label:'Programme schedule'},
+  {href:'/events',label:'Ministry events'},
+  {href:'/community',label:'Community and testimonies'},
+  {href:'/announcements',label:'News and announcements'},
+  {href:'/about',label:'About the ministry'},
+  {href:'/giving',label:'Giving'},
+  {href:'/login',label:'Sign in'},
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -32,8 +33,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [theme,setTheme]=useState<'dark'|'light'>('dark');
   const hideNav=pathname.startsWith('/admin')||pathname.startsWith('/login')||pathname.startsWith('/phos');
   const active=(href:string)=>href==='/'?pathname==='/':pathname===href||pathname.startsWith(href+'/');
-  useEffect(()=>{const saved=localStorage.getItem('bride-theme');const next=saved==='light'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;},[]);
-  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('bride-theme',next);};
+  useEffect(()=>{
+    try {
+      const saved=localStorage.getItem('bride-theme');
+      const next=saved==='light'?'light':'dark';
+      setTheme(next);
+      document.documentElement.dataset.theme=next;
+      document.documentElement.style.colorScheme=next;
+    } catch {
+      document.documentElement.dataset.theme='dark';
+      document.documentElement.style.colorScheme='dark';
+    }
+  },[]);
+  const toggleTheme=()=>{
+    const next=theme==='dark'?'light':'dark';
+    setTheme(next);
+    document.documentElement.dataset.theme=next;
+    document.documentElement.style.colorScheme=next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',next==='dark'?'#0B0814':'#FAF8F4');
+    try { localStorage.setItem('bride-theme',next); } catch {}
+  };
   const results=useMemo(()=>searchable.filter(x=>x.label.toLowerCase().includes(query.toLowerCase())),[query]);
   const immersive=pathname==='/listen';
   return <div className={immersive?'br-app-shell redesign-shell is-player':'br-app-shell redesign-shell'}>
