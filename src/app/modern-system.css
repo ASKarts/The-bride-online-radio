@@ -59,7 +59,7 @@ body{font-family:Arial,Helvetica,sans-serif}
 .now-playing-control small{font-size:10px;line-height:1.4;color:#aab6ae}
 .circle-arrow{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center;color:#e0c99d}
 .modern-explore{background:#e8e6dd;padding:82px 28px 92px;color:#202a27}
-.modern-section-heading{width:min(1120px,100%);margin:0 auto 28px;display:flex;align-items:end;justify-content:space-between;gap:30px}
+.modern-section-heading{width:min(1120px,100%);margin:0 auto 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
 .modern-section-heading .section-eyebrow{color:#8b7652}
 .modern-section-heading h2{font:400 clamp(35px,4.5vw,52px)/1.08 Georgia,serif;margin:12px 0 0;letter-spacing:-.03em}
 .modern-section-heading>p{max-width:310px;color:#69736c;font-size:12px;line-height:1.8;margin:0 0 4px}
