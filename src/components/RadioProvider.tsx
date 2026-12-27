@@ -55,7 +55,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     connecting: 'Connecting to the radio stream…',
     playing: 'You are listening to In His Presence.',
     buffering: 'The stream is buffering. Please wait…',
-    offline: 'The stream is unavailable. You can retry.',
+    offline: 'The station is off air or the stream is unavailable. Please check back later.',
   } satisfies Record<RadioStatus, string>)[status];
 
   const clearRetry = useCallback(() => {
@@ -76,12 +76,29 @@ export function RadioProvider({ children }: { children: ReactNode }) {
         const nextStreamUrl = typeof data.streamUrl === 'string' ? data.streamUrl : '';
         setStreamUrl(nextStreamUrl);
         setDisplayName(typeof data.displayName === 'string' ? data.displayName : 'In His Presence');
-        setIsLive(Boolean(data.isLive && nextStreamUrl));
-        setStatus((current) => current === 'loading' || current === 'offline' ? (nextStreamUrl ? 'idle' : 'offline') : current);
+        const nextIsLive = Boolean(data.isLive && nextStreamUrl);
+        setIsLive(nextIsLive);
+        if (!nextIsLive) {
+          wantsPlayback.current = false;
+          clearRetry();
+          const audio = audioRef.current;
+          audio?.pause();
+          audio?.removeAttribute('src');
+          audio?.load();
+          setStatus('offline');
+          return;
+        }
+        setStatus((current) => current === 'loading' || current === 'offline' ? 'idle' : current);
       } catch {
         if (active) {
+          wantsPlayback.current = false;
+          clearRetry();
+          const audio = audioRef.current;
+          audio?.pause();
+          audio?.removeAttribute('src');
+          audio?.load();
           setIsLive(false);
-          setStatus((current) => current === 'loading' ? 'offline' : current);
+          setStatus('offline');
         }
       }
     };
@@ -112,12 +129,13 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   const play = useCallback(async () => {
     const audio = audioRef.current;
-    wantsPlayback.current = true;
-    if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
-    if (!audio || !streamUrl) {
+    if (!audio || !streamUrl || !isLive) {
+      wantsPlayback.current = false;
       setStatus('offline');
       return;
     }
+    wantsPlayback.current = true;
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
     clearRetry();
     retryCount.current = 0;
     setStatus('connecting');
@@ -127,7 +145,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     } catch {
       setStatus('offline');
     }
-  }, [streamUrl, clearRetry]);
+  }, [streamUrl, isLive, clearRetry]);
 
   const pause = useCallback(() => {
     wantsPlayback.current = false;
@@ -138,9 +156,13 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   const retry = useCallback(async () => {
     const audio = audioRef.current;
+    if (!audio || !streamUrl || !isLive) {
+      wantsPlayback.current = false;
+      setStatus('offline');
+      return;
+    }
     wantsPlayback.current = true;
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
-    if (!audio || !streamUrl) return;
     clearRetry();
     setStatus('connecting');
     try {
@@ -150,7 +172,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     } catch {
       setStatus('offline');
     }
-  }, [streamUrl, clearRetry]);
+  }, [streamUrl, isLive, clearRetry]);
 
   const setVolume = useCallback((value: number) => {
     const next = Math.min(1, Math.max(0, value));
@@ -213,7 +235,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   }, [playing]);
 
   const handleError = useCallback(() => {
-    if (!wantsPlayback.current) { setStatus('offline'); return; }
+    if (!isLive || !wantsPlayback.current) { setStatus('offline'); return; }
     if (retryCount.current < 3) {
       retryCount.current += 1;
       const delay = Math.min(8000, 1500 * (2 ** (retryCount.current - 1)));
@@ -222,7 +244,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     } else {
       setStatus('offline');
     }
-  }, [retry]);
+  }, [retry, isLive]);
 
   useEffect(() => {
     const saved = Number(localStorage.getItem('bride-radio-volume'));
