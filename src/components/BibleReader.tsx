@@ -72,7 +72,7 @@ export default function BibleReader() {
         acc[row.translation + ':' + row.verse_ref] = row.note_text; return acc;
       }, {}));
     }).catch(() => { /* Device storage remains available when signed out or offline. */ });
-  }, []);
+  }, [edition]);
 
   useEffect(() => {
     if (storageReady) localStorage.setItem('bride-bible-bookmarks', JSON.stringify(bookmarks));
