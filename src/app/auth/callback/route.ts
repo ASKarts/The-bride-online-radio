@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   // PKCE confirmation links return a one-time code.
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL('/?auth=success', origin));
+    if (!error) return NextResponse.redirect(new URL('/auth/continue', origin));
   }
 
   // Supabase email templates may instead return token_hash + type.
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
       token_hash: tokenHash,
       type,
     });
-    if (!error) return NextResponse.redirect(new URL('/?auth=success', origin));
+    if (!error) return NextResponse.redirect(new URL('/auth/continue', origin));
   }
 
   return NextResponse.redirect(new URL('/login?error=confirmation', origin));
