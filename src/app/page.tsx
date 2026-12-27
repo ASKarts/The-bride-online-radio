@@ -21,7 +21,7 @@ import {
 
 export default function HomePage() {
   const radio = useRadio();
-  const { streamUrl, playing, volume, muted, status, message, play, pause, setVolume, toggleMute, setSleepTimer, share, retry } = radio;
+  const { playing, volume, muted, status, message, play, pause, setVolume, toggleMute, setSleepTimer, share, retry } = radio;
   const [menuOpen, setMenuOpen] = useState(false);
 
   async function togglePlayback() {
