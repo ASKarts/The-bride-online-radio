@@ -134,3 +134,17 @@ html[data-theme="dark"] .br-more-card:hover{border-color:rgba(139,92,246,.5)!imp
  .br-data-card img{width:82px;height:82px}
  .br-event-card img{height:180px}
 }
+
+/* Keep highlight text legible and consistent with the supplied palette. */
+html[data-theme="dark"] .br-page-heading .br-eyebrow,
+html[data-theme="dark"] .br-data-card small,
+html[data-theme="dark"] .br-event-card small{color:#E9B949!important}
+html[data-theme="light"] .br-page-heading .br-eyebrow,
+html[data-theme="light"] .br-data-card small,
+html[data-theme="light"] .br-event-card small{color:#8A6410!important}
+html[data-theme="light"] .br-more-icon,
+html[data-theme="light"] .br-data-icon,
+html[data-theme="light"] .br-form-icon{color:#5B21B6}
+html[data-theme="dark"] .br-more-icon,
+html[data-theme="dark"] .br-data-icon,
+html[data-theme="dark"] .br-form-icon{color:#8B5CF6}
