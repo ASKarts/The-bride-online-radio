@@ -234,22 +234,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
         onError={handleError}
       />
       {children}
-      {streamUrl && (
-        <aside className="radio-mini-player" aria-label="Persistent radio player">
-          <span className={playing ? 'radio-mini-mark is-playing' : 'radio-mini-mark'}><Radio size={18}/></span>
-          <span className="radio-mini-copy"><strong>In His Presence</strong><small>{message}</small></span>
-          {status === 'offline' ? (
-            <button type="button" onClick={() => void retry()} aria-label="Retry radio stream"><RotateCcw size={18}/></button>
-          ) : (
-            <button type="button" onClick={() => playing ? pause() : void play()} aria-label={playing ? 'Pause radio' : 'Play radio'}>
-              {playing ? <Pause size={18}/> : <Play size={18}/>}
-            </button>
-          )}
-          <button type="button" className="radio-mini-volume" onClick={toggleMute} aria-label={muted ? 'Unmute radio' : 'Mute radio'}>
-            {muted ? <VolumeX size={17}/> : <Volume2 size={17}/>}
-          </button>
-        </aside>
-      )}
+
     </RadioContext.Provider>
   );
 }
