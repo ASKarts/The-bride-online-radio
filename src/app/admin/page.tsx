@@ -1,44 +1,46 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { ShieldCheck, Radio, BookOpen, CalendarDays, HeartHandshake, MessageSquare, Users, Settings } from 'lucide-react';
+import {redirect} from 'next/navigation';
+import {createClient} from '@/lib/supabase/server';
+import {ShieldCheck,Radio,Mic2,CalendarDays,HeartHandshake,MessageSquare,Users,Settings,ArrowUpRight,Newspaper} from 'lucide-react';
 import BroadcastSettings from './BroadcastSettings';
+export const dynamic='force-dynamic';
 
-export const dynamic = 'force-dynamic';
-
-export default async function AdminPage() {
-  let supabase;
-  try { supabase = await createClient(); } catch { redirect('/login?next=/admin'); }
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/login?next=/admin');
-  const { data: profile } = await supabase.from('profiles').select('display_name,role').eq('id', user.id).maybeSingle();
-  if (!profile || !['admin','editor','prayer_team','moderator'].includes(profile.role || '')) redirect('/');
-  const [events, prayers, posts, profiles] = await Promise.all([
-    supabase.from('ministry_events').select('id', { count: 'exact', head: true }),
-    supabase.from('prayer_requests').select('id', { count: 'exact', head: true }).eq('status','new'),
-    supabase.from('community_posts').select('id', { count: 'exact', head: true }).eq('status','pending'),
-    profile.role === 'admin' ? supabase.from('profiles').select('id', { count: 'exact', head: true }) : Promise.resolve({count:null}),
-  ]);
-  const cards = [
-    { label: 'Events', value: events.count ?? '—', note: 'Manage ministry programmes', icon: CalendarDays },
-    { label: 'New prayer requests', value: prayers.count ?? '—', note: 'Prayer team follow-up', icon: HeartHandshake },
-    { label: 'Posts awaiting review', value: posts.count ?? '—', note: 'Community moderation', icon: MessageSquare },
-    { label: 'Registered profiles', value: profile.role === 'admin' ? (profiles.count ?? '—') : '—', note: 'Admin access only', icon: Users },
-  ];
-  const sections = [
-    { title: 'Broadcast & streaming', description: 'Manage the In His Presence stream status and broadcast details.', icon: Radio, href: '#broadcast' },
-    { title: 'Bible & sermon library', description: 'Organize Scripture resources, sermons and featured collections.', icon: BookOpen, href: '/admin/content' },
-    { title: 'Events', description: 'Prepare, publish and update ministry events.', icon: CalendarDays, href: '/admin/content' },
-    { title: 'Prayer & care', description: 'Review requests according to the prayer-team access policy.', icon: HeartHandshake, href: '/admin/content' },
-    { title: 'Community moderation', description: 'Review member submissions before publication.', icon: MessageSquare, href: '/admin/content' },
-    { title: 'Platform settings', description: 'Review platform roles and administrative configuration.', icon: Settings, href: '/admin/content' },
-  ];
-  return <main className="admin-shell"><div className="admin-container">
-    <header className="admin-header"><div><div className="admin-kicker"><ShieldCheck size={15}/> MINISTRY CONTROL ROOM</div><h1 className="admin-title">Administration</h1><p className="admin-subtitle">Welcome, {profile.display_name || user.email}. Role: {profile.role}.</p></div><div className="admin-header-actions"><Link href="/admin/content" className="admin-back">Open content manager →</Link><Link href="/" className="admin-back">← Return to app</Link></div></header>
-    <section className="admin-stats">{cards.map(card => { const Icon=card.icon; return <article key={card.label} className="admin-stat"><Icon className="admin-icon" size={21}/><div className="admin-number">{card.value}</div><div className="admin-label">{card.label}</div><p className="admin-note">{card.note}</p></article>})}</section>
-    <div className="admin-section-heading"><h2 className="admin-section-title">Ministry management</h2><span className="admin-status">Role-gated access</span></div>
-    {profile.role === 'admin' && <BroadcastSettings />}
-    <section className="admin-modules">{sections.map(section => {const Icon=section.icon;return <Link href={section.href} key={section.title} className="admin-module"><div className="admin-module-top"><Icon className="admin-icon" size={22}/><span className="admin-arrow">↗</span></div><h3 className="admin-module-title">{section.title}</h3><p className="admin-module-description">{section.description}</p></Link>})}</section>
-    <section className="admin-warning"><h3 className="admin-warning-title">Configuration note</h3><p className="admin-warning-copy">Content, schedule, events, announcements and moderation tools are connected to the ministry database. New accounts start as members; an existing trusted administrator must grant staff roles before team access is available.</p></section>
-  </div></main>;
+export default async function AdminPage(){
+ let supabase;try{supabase=await createClient()}catch{redirect('/login?next=/admin')}
+ const {data:{user}}=await supabase.auth.getUser();if(!user)redirect('/login?next=/admin');
+ const {data:profile}=await supabase.from('profiles').select('display_name,role').eq('id',user.id).maybeSingle();
+ if(!profile||!['admin','editor','prayer_team','moderator'].includes(profile.role||''))redirect('/');
+ const [events,prayers,posts,sermons,announcements,profiles]=await Promise.all([
+  supabase.from('ministry_events').select('id',{count:'exact',head:true}),
+  supabase.from('prayer_requests').select('id',{count:'exact',head:true}).eq('status','new'),
+  supabase.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending'),
+  supabase.from('sermons').select('id',{count:'exact',head:true}),
+  supabase.from('announcements').select('id',{count:'exact',head:true}),
+  profile.role==='admin'?supabase.from('profiles').select('id',{count:'exact',head:true}):Promise.resolve({count:null})
+ ]);
+ const cards=[
+  {label:'Sermon library',value:sermons.count??'—',note:'Messages in the library',icon:Mic2,href:'/admin/content'},
+  {label:'Upcoming & past events',value:events.count??'—',note:'Ministry events',icon:CalendarDays,href:'/admin/content'},
+  {label:'New prayer requests',value:prayers.count??'—',note:'Restricted prayer-team queue',icon:HeartHandshake,href:'/admin/content'},
+  {label:'Posts awaiting review',value:posts.count??'—',note:'Community moderation',icon:MessageSquare,href:'/admin/content'},
+  {label:'Announcements',value:announcements.count??'—',note:'Published and draft notices',icon:Newspaper,href:'/admin/content'},
+  {label:'Registered profiles',value:profile.role==='admin'?(profiles.count??'—'):'—',note:'Administrator visibility',icon:Users,href:'#access'}
+ ];
+ const modules=[
+  {title:'Sermons & audio',description:'Add recorded messages, update descriptions and control publication.',icon:Mic2,href:'/admin/content'},
+  {title:'Programmes & schedule',description:'Maintain the radio programme timetable and presenter details.',icon:Radio,href:'/admin/content'},
+  {title:'Events',description:'Publish ministry events, locations and registration information.',icon:CalendarDays,href:'/admin/content'},
+  {title:'Announcements',description:'Publish notices and ministry updates for listeners.',icon:Newspaper,href:'/admin/content'},
+  {title:'Prayer requests',description:'Handle private requests through the restricted prayer-team queue.',icon:HeartHandshake,href:'/admin/content'},
+  {title:'Community moderation',description:'Review submissions before they appear publicly.',icon:MessageSquare,href:'/admin/content'}
+ ];
+ return <main className="admin-dashboard"><div className="admin-page-wrap">
+  <header className="admin-welcome"><div><span className="admin-eyebrow"><ShieldCheck size={14}/> MINISTRY CONTROL ROOM</span><h1>Good to see you, {profile.display_name||'team member'}.</h1><p>Manage the station, ministry content and community from one workspace.</p></div><div className="admin-role-chip">{profile.role.replace('_',' ')} access</div></header>
+  <section className="admin-stat-grid" aria-label="Ministry overview">{cards.map(card=>{const Icon=card.icon;return <Link href={card.href} key={card.label} className="admin-stat-card"><span className="admin-stat-icon"><Icon size={19}/></span><strong>{card.value}</strong><span>{card.label}</span><small>{card.note}</small></Link>})}</section>
+  <div className="admin-section-title-row"><div><span className="admin-eyebrow">WORKSPACE</span><h2>Manage the ministry</h2></div><Link href="/admin/content" className="admin-text-link">Open content studio <ArrowUpRight size={15}/></Link></div>
+  <section className="admin-module-grid">{modules.map(module=>{const Icon=module.icon;return <Link href={module.href} key={module.title} className="admin-module-card"><span className="admin-module-icon"><Icon size={20}/></span><span className="admin-module-copy"><strong>{module.title}</strong><small>{module.description}</small></span><ArrowUpRight size={16}/></Link>})}</section>
+  {profile.role==='admin'&&<><div className="admin-section-title-row admin-broadcast-title"><div><span className="admin-eyebrow">ON AIR MANAGEMENT</span><h2>Broadcast control</h2></div></div><BroadcastSettings/></>}
+  <section className="admin-access-note" id="access"><div><Settings size={18}/><div><strong>Access and security</strong><p>New accounts begin as members. Only an existing trusted administrator should grant staff roles. Server-side permissions protect all management actions.</p></div></div><span>Signed in as {user.email}</span></section>
+  <footer className="admin-footer"><span>THE BRIDE ONLINE RADIO</span><Link href="/">Return to public app</Link></footer>
+ </div></main>
 }
