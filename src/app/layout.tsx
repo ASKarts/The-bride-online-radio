@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './brand-overrides.css';
+import { AppShell } from '@/components/AppShell';
 import { RadioProvider } from '@/components/RadioProvider';
 
 export const metadata: Metadata = {
@@ -11,13 +13,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#10140f',
+  themeColor: '#172124',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><RadioProvider>{children}</RadioProvider></body>
+      <body><RadioProvider><AppShell>{children}</AppShell></RadioProvider></body>
     </html>
   );
 }

@@ -10,6 +10,7 @@ type RadioStatus = 'loading' | 'idle' | 'connecting' | 'playing' | 'buffering' |
 type RadioContextValue = {
   streamUrl: string;
   displayName: string;
+  isLive: boolean;
   status: RadioStatus;
   message: string;
   playing: boolean;
@@ -37,9 +38,11 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const retryCount = useRef(0);
+  const wantsPlayback = useRef(false);
   const sleepTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [streamUrl, setStreamUrl] = useState('');
   const [displayName, setDisplayName] = useState('In His Presence');
+  const [isLive, setIsLive] = useState(false);
   const [status, setStatus] = useState<RadioStatus>('loading');
   const [volume, setVolumeState] = useState(0.8);
   const [muted, setMuted] = useState(false);
@@ -64,10 +67,11 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     let active = true;
     fetch('/api/broadcast', { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error('Settings unavailable')))
-      .then((data: { streamUrl?: string; displayName?: string }) => {
+      .then((data: { streamUrl?: string; displayName?: string; isLive?: boolean }) => {
         if (!active) return;
         setStreamUrl(typeof data.streamUrl === 'string' ? data.streamUrl : '');
         setDisplayName(typeof data.displayName === 'string' ? data.displayName : 'In His Presence');
+        setIsLive(Boolean(data.isLive));
         setStatus(data.streamUrl ? 'idle' : 'offline');
       })
       .catch(() => { if (active) setStatus('offline'); });
@@ -88,6 +92,8 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   const play = useCallback(async () => {
     const audio = audioRef.current;
+    wantsPlayback.current = true;
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
     if (!audio || !streamUrl) {
       setStatus('offline');
       return;
@@ -104,6 +110,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   }, [streamUrl, clearRetry]);
 
   const pause = useCallback(() => {
+    wantsPlayback.current = false;
     clearRetry();
     audioRef.current?.pause();
     setStatus('idle');
@@ -111,6 +118,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   const retry = useCallback(async () => {
     const audio = audioRef.current;
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
     if (!audio || !streamUrl) return;
     clearRetry();
     setStatus('connecting');
@@ -184,10 +192,22 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     }
   }, [retry]);
 
+  useEffect(() => {
+    const saved = Number(localStorage.getItem('bride-radio-volume'));
+    if (Number.isFinite(saved) && saved >= 0 && saved <= 1) setVolumeState(saved);
+  }, []);
+  useEffect(() => { localStorage.setItem('bride-radio-volume', String(volume)); }, [volume]);
+
+  useEffect(() => {
+    const resume = () => { if (wantsPlayback.current && status === 'offline') void retry(); };
+    window.addEventListener('online', resume);
+    return () => window.removeEventListener('online', resume);
+  }, [retry, status]);
+
   const value = useMemo(() => ({
-    streamUrl, displayName, status, message, playing, volume, muted, durationLeft,
+    streamUrl, displayName, isLive, status, message, playing, volume, muted, durationLeft,
     play, pause, retry, setVolume, toggleMute, setSleepTimer, share,
-  }), [streamUrl, displayName, status, message, playing, volume, muted, durationLeft, play, pause, retry, setVolume, toggleMute, setSleepTimer, share]);
+  }), [streamUrl, displayName, isLive, status, message, playing, volume, muted, durationLeft, play, pause, retry, setVolume, toggleMute, setSleepTimer, share]);
 
   return (
     <RadioContext.Provider value={value}>
