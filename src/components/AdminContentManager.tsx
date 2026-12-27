@@ -1,15 +1,16 @@
 'use client';
 import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import Link from 'next/link';
-import {Check,Plus,RefreshCw,Trash2} from 'lucide-react';
+import {Check,Plus,RefreshCw,Trash2,UploadCloud,FileAudio,Image as ImageIcon} from 'lucide-react';
+import {createClient} from '@/lib/supabase/client';
 
 type Kind='sermons'|'schedule'|'events'|'announcements'|'prayer_requests'|'community_posts';
 type Field={name:string;label:string;type?:string;required?:boolean;wide?:boolean};
 const kinds:{id:Kind;label:string;fields:Field[]}[]=[
-{id:'sermons',label:'Sermons',fields:[{name:'title',label:'Message title',required:true},{name:'speaker',label:'Speaker'},{name:'series',label:'Series'},{name:'scripture_reference',label:'Scripture reference'},{name:'audio_url',label:'Audio URL',type:'url',wide:true},{name:'image_url',label:'Cover image URL',type:'url',wide:true},{name:'duration_seconds',label:'Duration (seconds)',type:'number'},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
+{id:'sermons',label:'Sermons',fields:[{name:'title',label:'Message title',required:true},{name:'speaker',label:'Speaker'},{name:'series',label:'Series'},{name:'scripture_reference',label:'Scripture reference'},{name:'audio_url',label:'Sermon audio file',type:'file-audio',wide:true},{name:'image_url',label:'Sermon cover image',type:'file-image',wide:true},{name:'duration_seconds',label:'Duration (seconds)',type:'number'},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
 {id:'schedule',label:'Programme schedule',fields:[{name:'title',label:'Programme title',required:true},{name:'host',label:'Host'},{name:'day_of_week',label:'Day (0 Sunday – 6 Saturday)',type:'number',required:true},{name:'start_time',label:'Start time',type:'time',required:true},{name:'end_time',label:'End time',type:'time',required:true},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
-{id:'events',label:'Events',fields:[{name:'title',label:'Event title',required:true},{name:'starts_at',label:'Start date and time',type:'datetime-local',required:true},{name:'ends_at',label:'End date and time',type:'datetime-local'},{name:'location',label:'Location'},{name:'image_url',label:'Image URL',type:'url',wide:true},{name:'registration_url',label:'Registration URL',type:'url',wide:true},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
-{id:'announcements',label:'Announcements',fields:[{name:'title',label:'Title',required:true},{name:'image_url',label:'Image URL',type:'url',wide:true},{name:'body',label:'Announcement',type:'textarea',required:true,wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
+{id:'events',label:'Events',fields:[{name:'title',label:'Event title',required:true},{name:'starts_at',label:'Start date and time',type:'datetime-local',required:true},{name:'ends_at',label:'End date and time',type:'datetime-local'},{name:'location',label:'Location'},{name:'image_url',label:'Event image',type:'file-image',wide:true},{name:'registration_url',label:'Registration URL',type:'url',wide:true},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
+{id:'announcements',label:'Announcements',fields:[{name:'title',label:'Title',required:true},{name:'image_url',label:'Announcement image',type:'file-image',wide:true},{name:'body',label:'Announcement',type:'textarea',required:true,wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
 {id:'prayer_requests',label:'Prayer queue',fields:[]},
 {id:'community_posts',label:'Community moderation',fields:[]}
 ];
@@ -20,6 +21,7 @@ export default function AdminContentManager(){
  const [form,setForm]=useState<Record<string,any>>({is_published:false,timezone:'Africa/Accra'});
  const [status,setStatus]=useState('');
  const [busy,setBusy]=useState(false);
+ const [uploading,setUploading]=useState<string|null>(null);
  const active=kinds.find(k=>k.id===kind)!;
  const load=useCallback(async()=>{
   setBusy(true);setStatus('');
@@ -28,6 +30,31 @@ export default function AdminContentManager(){
   finally{setBusy(false)}
  },[kind]);
  useEffect(()=>{void load()},[load]);
+ async function uploadMedia(fieldName:string,file?:File){
+  if(!file)return;
+  setStatus('');
+  const isAudio=fieldName==='audio_url';
+  const maxSize=isAudio?200*1024*1024:12*1024*1024;
+  const valid=isAudio?(file.type.startsWith('audio/')||/\\.(mp3|m4a|aac|wav|ogg|opus|flac|mp4)$/i.test(file.name)):(file.type.startsWith('image/'));
+  if(!valid){setStatus(isAudio?'Choose an audio file (MP3, M4A, AAC, WAV, OGG or FLAC).':'Choose an image file.');return;}
+  if(file.size>maxSize){setStatus(isAudio?'Audio files must be 200 MB or smaller.':'Images must be 12 MB or smaller.');return;}
+  setUploading(fieldName);
+  try{
+   const supabase=createClient();
+   const {data:{user},error:userError}=await supabase.auth.getUser();
+   if(userError)throw userError;
+   if(!user)throw new Error('Sign in again before uploading.');
+   const bucket=isAudio?'sermon-audio':'ministry-media';
+   const safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-100)||'media-file';
+   const path=`${user.id}/${Date.now()}-${safeName}`;
+   const {error}=await supabase.storage.from(bucket).upload(path,file,{contentType:file.type|| (isAudio?'audio/mpeg':'image/jpeg'),cacheControl:'3600',upsert:false});
+   if(error)throw error;
+   const {data:{publicUrl}}=supabase.storage.from(bucket).getPublicUrl(path);
+   setForm(v=>({...v,[fieldName]:publicUrl}));
+   setStatus(`${file.name} uploaded and attached.`);
+  }catch(e){setStatus(e instanceof Error?e.message:'The file could not be uploaded.');}
+  finally{setUploading(null);}
+ }
  async function save(e:FormEvent){
   e.preventDefault();setBusy(true);setStatus('');const values={...form};
   if(kind==='events'){if(values.starts_at)values.starts_at=new Date(values.starts_at).toISOString();if(values.ends_at)values.ends_at=new Date(values.ends_at).toISOString();else delete values.ends_at}
