@@ -17,10 +17,10 @@ export default function LoginPage(){
     const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{display_name:name.trim()}}});
     if(error)throw error;
     if(!data.session){setAwaitingCode(true);setNotice('We sent a 6-digit verification code to your email. Enter it below to activate your account.');}
-    else window.location.href='/';
+    else window.location.href='/auth/continue';
    }else{
     const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
-    if(error)throw error;window.location.href='/';
+    if(error)throw error;window.location.href='/auth/continue';
    }
   }catch(e){setError(e instanceof Error?e.message:'Authentication could not be completed.');}
   finally{setBusy(false)}
@@ -29,7 +29,7 @@ export default function LoginPage(){
   event.preventDefault();setBusy(true);setError('');setNotice('');
   try{
    const {error}=await createClient().auth.verifyOtp({email:email.trim(),token:otp.trim(),type:'signup'});
-   if(error)throw error;window.location.href='/';
+   if(error)throw error;window.location.href='/auth/continue';
   }catch(e){setError(e instanceof Error?e.message:'That code could not be verified. Request a new code and try again.');}
   finally{setBusy(false)}
  }
