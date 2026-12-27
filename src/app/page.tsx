@@ -9,11 +9,12 @@ const fallbackPhotos=['https://images.unsplash.com/photo-1470225620780-dba8ba36b
 function formatTime(value:string){return new Date('1970-01-01T'+value+'Z').toLocaleTimeString('en-GH',{hour:'numeric',minute:'2-digit',timeZone:'UTC'});}
 export const dynamic='force-dynamic';
 export default async function HomePage(){
- let sermons:any[]=[];let schedule:any[]=[];
- try{const db=await createClient();const [sermonResult,scheduleResult]=await Promise.all([
+ let sermons:any[]=[];let schedule:any[]=[];let broadcastLive=false;
+ try{const db=await createClient();const [sermonResult,scheduleResult,broadcastResult]=await Promise.all([
   db.from('sermons').select('id,title,description,speaker,series,image_url,published_at').eq('is_published',true).order('published_at',{ascending:false}).limit(6),
-  db.from('programme_schedule').select('id,title,description,day_of_week,start_time,end_time,host').eq('is_published',true).order('start_time')
- ]);sermons=sermonResult.data||[];schedule=scheduleResult.data||[]}catch{}
+  db.from('programme_schedule').select('id,title,description,day_of_week,start_time,end_time,host').eq('is_published',true).order('start_time'),
+  db.from('broadcast_settings').select('is_live,stream_url').eq('id',true).maybeSingle()
+ ]);sermons=sermonResult.data||[];schedule=scheduleResult.data||[];broadcastLive=Boolean(broadcastResult.data?.is_live&&broadcastResult.data?.stream_url)}catch{}
  const dayLabel=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Africa/Accra'}).format(new Date());
  const dayMap:Record<string,number>={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
  const ghDay=dayMap[dayLabel]??0;
@@ -22,7 +23,7 @@ export default async function HomePage(){
  const current=todays.find(row=>String(row.start_time).slice(0,5)<=ghTime&&String(row.end_time).slice(0,5)>ghTime);
  return <main className="home-redesign">
   <section className="home-hero" style={{backgroundImage:'linear-gradient(0deg,rgba(11,8,20,.94) 0%,rgba(11,8,20,.42) 46%,rgba(11,8,20,.08) 100%),url("'+heroPhoto+'")'}}>
-   <div className="hero-content"><div className="live-label"><i/> LIVE RADIO <span>·</span> THE BRIDE ONLINE</div><h1>In His<br/><em>Presence.</em></h1><p>Worship that draws you closer. Teaching that stays with you.</p><Link href="/listen" className="primary-pill"><Play size={17} fill="currentColor"/> Listen Live <ArrowRight size={17}/></Link></div>
+   <div className="hero-content"><div className="live-label">{broadcastLive&&<i/>}{broadcastLive?'LIVE RADIO':'ONLINE RADIO'} <span>·</span> THE BRIDE ONLINE</div><h1>In His<br/><em>Presence.</em></h1><p>Worship that draws you closer. Teaching that stays with you.</p><Link href="/listen" className="primary-pill"><Play size={17} fill="currentColor"/> {broadcastLive?'Listen Live':'Listen to Radio'} <ArrowRight size={17}/></Link></div>
    <div className="hero-caption"><span>WORSHIP · TEACHING · COMMUNITY</span><span>GHANA · BROADCASTING ONLINE</span></div>
   </section>
   <section className="quick-actions" aria-label="Explore"><div className="quick-actions-grid">{actions.map(({href,label,Icon})=><Link href={href} key={href} className="quick-action"><span><Icon size={21}/></span><small>{label}</small></Link>)}</div></section>
