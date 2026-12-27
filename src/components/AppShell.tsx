@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Sun, Moon, X, Home, Headphones, Radio, HeartHandshake, Menu, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Search, Sun, Moon, X, Home, Headphones, Radio, HeartHandshake, Menu, Pause, Play, Volume2, VolumeX, UserRound } from 'lucide-react';
 import { useRadio } from '@/components/RadioProvider';
+import { createClient } from '@/lib/supabase/client';
 
 const primary = [
   { href: '/', label: 'Home', icon: Home },
@@ -33,8 +34,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchOpen,setSearchOpen]=useState(false);
   const [query,setQuery]=useState('');
   const [theme,setTheme]=useState<'dark'|'light'>('dark');
+  const [accountEmail,setAccountEmail]=useState<string|null>(null);
   const hideNav=pathname.startsWith('/admin')||pathname.startsWith('/login')||pathname.startsWith('/phos');
   const active=(href:string)=>href==='/'?pathname==='/':pathname===href||pathname.startsWith(href+'/');
+  useEffect(()=>{
+    let active=true;
+    const supabase=createClient();
+    supabase.auth.getUser().then(({data})=>{if(active)setAccountEmail(data.user?.email??null)});
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{if(active)setAccountEmail(session?.user?.email??null)});
+    return ()=>{active=false;subscription.unsubscribe()};
+  },[]);
   useEffect(()=>{
     try {
       const saved=localStorage.getItem('bride-theme');
@@ -64,6 +73,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="redesign-header-actions">
         <button className="icon-action" aria-label="Search" onClick={()=>setSearchOpen(v=>!v)}>{searchOpen?<X size={19}/>:<Search size={19}/>}</button>
         <button className="icon-action" aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'} onClick={toggleTheme}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button>
+        <Link className="icon-action account-action" href={accountEmail?'/profile':'/login'} aria-label={accountEmail?'My profile':'Sign in'} title={accountEmail?`Signed in: ${accountEmail}`:'Sign in'}><UserRound size={19}/></Link>
         <button className="icon-action mobile-menu-button" aria-label="Open menu" onClick={()=>setMenuOpen(v=>!v)}><Menu size={19}/></button>
       </div>
       {searchOpen&&<div className="search-panel"><label htmlFor="site-search">Search the ministry</label><div className="search-field"><Search size={17}/><input id="site-search" autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search radio, sermons, events…"/><button onClick={()=>{setQuery('');setSearchOpen(false)}} aria-label="Close search"><X size={17}/></button></div><div className="search-results">{results.map(x=><Link key={x.href} href={x.href} onClick={()=>setSearchOpen(false)}>{x.label}</Link>)}{!results.length&&<p>No matching sections.</p>}</div></div>}
