@@ -8,5 +8,5 @@ export const metadata:Metadata={
  applicationName:'The Bride Online Radio',
  appleWebApp:{capable:true,title:'The Bride Radio',statusBarStyle:'black-translucent'},
 };
-export const viewport:Viewport={themeColor:'#071d31',width:'device-width',initialScale:1,viewportFit:'cover'};
+export const viewport:Viewport={themeColor:'#101211',width:'device-width',initialScale:1,viewportFit:'cover'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>;}
