@@ -111,7 +111,8 @@ test('login screen follows the active theme', async ({ page }) => {
 
 test('unauthenticated admin access redirects to sign in', async ({ page }) => {
   await page.goto('/admin');
-  await expect(page).toHaveURL(/\\/login\\?next=\\/admin/);
+  await expect(page).toHaveURL(/login/);
+  expect(new URL(page.url()).searchParams.get('next')).toBe('/admin');
 });
 
 test('desktop navigation is positioned at the top below the header', async ({ page }) => {
