@@ -58,9 +58,9 @@ test('light mode uses a pure white canvas and matching browser chrome', async ({
   expect(themeColor).toBe('#ffffff');
 });
 
-test('home page publishes Revelation 22:17 with its translation identified', async ({ page }) => {
+test('home page publishes Revelation 22:7 with its translation identified', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Revelation 22:17')).toBeVisible();
+  await expect(page.getByText('Revelation 22:7')).toBeVisible();
   await expect(page.getByText(/And the Spirit and the bride say, Come\./)).toBeVisible();
   await expect(page.getByText('King James Version')).toBeVisible();
 });
@@ -125,4 +125,53 @@ test('login screen follows the active monochrome theme', async ({ page }) => {
 test('unauthenticated admin access is redirected to sign in', async ({ page }) => {
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/login\?next=\/admin/);
+});
+
+
+test('light mode contains no black structural backgrounds', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('bride-theme', 'light'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const backgrounds = await page.locator('body, .br-app-shell, .br-page-content, .home-redesign, .quick-actions, .home-section, .daily-verse, .founder-banner, .home-bottom-cards').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  expect(backgrounds.every(value => value === 'rgb(255, 255, 255)' || value === 'rgba(0, 0, 0, 0)' )).toBeTruthy();
+});
+
+test('desktop navigation is at the top below the header, not the bottom', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  const box = await nav.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.y).toBeLessThan(170);
+  expect(box!.y).toBeLessThan(300);
+  const position = await nav.evaluate(el => getComputedStyle(el).position);
+  expect(position).toBe('fixed');
+});
+
+test('more menu items are stacked one per row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/more');
+  const cards = page.locator('.br-more-card');
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(0);
+  const boxes = await cards.evaluateAll(nodes => nodes.map(node => {
+    const rect = node.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width };
+  }));
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].y).toBeGreaterThan(boxes[i - 1].y);
+  }
+});
+
+test('desktop home hero fills the available screen width', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  const hero = page.locator('.home-hero');
+  const box = await hero.boundingBox();
+  expect(box).not.toBeNull();
+  expect(Math.abs(box!.width - 1920)).toBeLessThanOrEqual(2);
+  expect(box!.height).toBeGreaterThan(800);
+  const fit = await page.locator('.sermon-card img').first().evaluate(el => getComputedStyle(el).objectFit);
+  expect(fit).toBe('cover');
 });
