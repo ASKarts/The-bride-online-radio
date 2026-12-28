@@ -209,3 +209,7 @@ html[data-theme="light"] .br-auth-bottom{color:#625A78}
 .br-inner-page .br-photo-heading{max-width:100%}
 @media(max-width:850px){.br-auth-page{grid-template-columns:1fr}.br-auth-visual{min-height:340px}.br-auth-visual-copy{min-height:340px;padding:22px 24px}.br-auth-visual-copy>div{padding:36px 0 24px}.br-auth-visual-copy h1{font-size:48px}.br-auth-foot{display:none}.br-auth-panel{min-height:auto;padding:24px}.br-auth-form-wrap{margin:28px auto 40px}}
 @media(max-width:480px){.br-auth-visual{min-height:270px}.br-auth-visual-copy{min-height:270px}.br-auth-visual-copy h1{font-size:40px}.br-auth-visual-copy>div{padding:24px 0 10px}.br-auth-visual-copy>div>p:last-child{font-size:12px}.br-auth-panel{padding:20px}.br-auth-form-wrap h2{font-size:30px}}
+
+
+/* Step 2: accessible live-stream retry control. */
+.player-retry-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 18px;padding:11px 17px;border:1px solid rgba(233,185,73,.45);border-radius:999px;background:rgba(233,185,73,.1);color:var(--text);font:600 12px/1.2 inherit;cursor:pointer}.player-retry-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
