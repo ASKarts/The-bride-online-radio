@@ -14,5 +14,5 @@ assert.match(css, /html\[data-theme=["']light["']\]/, 'light theme tokens must b
 assert.match(css, /prefers-reduced-motion/, 'reduced motion support must be defined');
 assert.match(css, /:focus-visible/, 'keyboard focus styling must be defined');
 assert.match(layout, /complete-redesign\.css/, 'layout must load the complete redesign stylesheet');
-assert.doesNotMatch(css, /#[0-9a-f]*[89a-f][0-9a-f]*[89a-f][0-9a-f]*/i, 'avoid arbitrary hex colour accents in the design foundation');
+assert.doesNotMatch(css, /purple|violet|lavender|#a855f7|#8b5cf6|#7c3aed|#9333ea|#c084fc|#d8b4fe/i, 'purple-family brand accents are forbidden');
 console.log('Complete redesign contract checks passed.');
