@@ -1,6 +1,6 @@
 # Playwright browser testing
 
-Playwright is installed as a project development dependency. The test suite runs in Chromium at desktop, phone, and tablet viewport sizes.
+Playwright is installed as a project development dependency. The test suite runs in Chromium at desktop, phone, tablet, and 1080p TV viewport sizes. It checks the public routes, horizontal overflow, light/dark canvas behavior, the theme-paired hero, the live-player canvas, the Revelation 22:17 citation, and the branded loading screen.
 
 ## First-time setup
 
@@ -36,3 +36,4 @@ Do not paste the OIDC token into source files, test configuration, or committed 
 - `npm run test:e2e:report` — open the HTML report from the last run.
 - `npx playwright test --project=chromium-mobile` — test phone layout only.
 - `npx playwright test --project=chromium-tablet` — test tablet layout only.
+- `npx playwright test --project=chromium-tv` — test 1080p TV layout only.
