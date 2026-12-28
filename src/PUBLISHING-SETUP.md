@@ -1,26 +1,27 @@
-# The Bride Online Radio — publishing setup
+# Publishing and environment setup
 
-## Server-side keys
+## Vercel environment variables
+Configure values in the Vercel project settings for the required deployment environments.
 
-Add these in Vercel → bride-audio → Settings → Environment Variables. Select Production and store credentials as Secret values.
+Browser-safe:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or Supabase publishable key)
 
-- OPENAI_API_KEY — enables Phos AI. Obtain it from the OpenAI API Platform.
-- OPENAI_MODEL — optional model override; the current project default is gpt-4.1-mini.
-- API_BIBLE_API_KEY — API.Bible access key.
-- API_BIBLE_ID — ID of the Bible edition selected in your API.Bible dashboard and licensed for this app.
+Server-only, only when the relevant feature is enabled:
+- `SUPABASE_SERVICE_ROLE_KEY` — never expose to browser code.
+- `OPENAI_API_KEY` — only if the PHOS server route is enabled.
+- Provider-specific keys — only when the corresponding integration is enabled and licensed.
 
-Keep the existing Supabase values:
-- NEXT_PUBLIC_SUPABASE_URL
-- NEXT_PUBLIC_SUPABASE_ANON_KEY
+Do not prefix secret credentials with `NEXT_PUBLIC_`. Do not commit `.env.local`.
 
-Do not put secret keys in NEXT_PUBLIC_ variables or client-side code.
+## Authentication URLs
+In Supabase Authentication URL Configuration, set the production Site URL and add the exact production auth callback URL. Add localhost callback URLs only for local development.
 
-## Bible translation licensing
+## Storage
+Keep public reads limited to intentionally public media buckets. Upload and delete policies must require the appropriate authenticated staff role. Profile avatars should be written only inside the signed-in user's folder.
 
-The Akuapem Twi and World English Bible options have been removed from the reader. The reader shows the 66-book canon and chapter selector, but it will not display Scripture until a translation is selected and authorized. Review the exact copyright and licence metadata for the chosen Bible in API.Bible. Commercial use includes ads, sponsorships, subscriptions, in-app promotions and other revenue. API.Bible requires the correct commercial agreement and translation rights for monetized use. Its web-app Fair Use Management System (FUMS) requirements must also be followed.
+## Bible translations
+Only show translations whose text source, access method and licence are verified. Copyrighted translations require the correct licence and attribution. Do not bundle protected text or claim that an edition is available until its provider and rights have been confirmed.
 
-## Images
-
-The interface currently uses Unsplash-hosted background photos. If you later integrate the Unsplash API, follow its hotlinking, photographer-attribution and download-trigger rules.
-
-## Launc���q�^
+## Church media
+Use church-supplied photos and confirm that the church has permission to publish them. Do not present stock photography as a photograph of the congregation or ministry.
