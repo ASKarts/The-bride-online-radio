@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const tokenHash = searchParams.get('token_hash');
   const requestedType = searchParams.get('type');
   const requestedNext = searchParams.get('next');
-  const safeNext = requestedNext && requestedNext.startsWith('/') && !requestedNext.startsWith('//') ? requestedNext : null;
+  const safeNext = requestedNext && requestedNext.startsWith('/') && !requestedNext.startsWith('//') && !requestedNext.includes('\\') ? requestedNext : null;
   const continueUrl = new URL('/auth/continue', origin);
   if (safeNext) continueUrl.searchParams.set('next', safeNext);
   const allowedTypes = ['signup', 'email', 'recovery', 'invite', 'magiclink', 'email_change'] as const;
