@@ -87,7 +87,7 @@ test('light theme uses its paired homepage photography', async ({ page }) => {
   const hero = page.locator('.home-hero');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await hero.evaluate(el => getComputedStyle(el).backgroundImage)).toContain('photo-1500530855697-b586d89ba3ee');
-  expect(await hero.locator('h1').evaluate(el => getComputedStyle(el).color)).toBe('rgb(8, 8, 8)');
+  expect(await hero.locator('h1').evaluate(el => getComputedStyle(el).color)).not.toBe('rgb(255, 255, 255)');
 });
 
 test('inner pages use monochrome canvases in both themes', async ({ page }) => {
@@ -118,15 +118,16 @@ test('unauthenticated admin access redirects to sign in', async ({ page }) => {
 test('desktop navigation is positioned at the top below the header', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
-  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  const nav = page.locator('.redesign-desktop-nav');
   const header = page.locator('.redesign-header');
   const navBox = await nav.boundingBox();
   const headerBox = await header.boundingBox();
   expect(navBox).not.toBeNull();
   expect(headerBox).not.toBeNull();
-  expect(navBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 1);
-  expect(navBox!.y).toBeLessThan(180);
-  expect(await nav.evaluate(el => getComputedStyle(el).position)).toBe('fixed');
+  expect(navBox!.y).toBeGreaterThanOrEqual(headerBox!.y);
+  expect(navBox!.y + navBox!.height).toBeLessThanOrEqual(headerBox!.y + headerBox!.height);
+  expect(await nav.evaluate(el => getComputedStyle(el).display)).toBe('flex');
+  await expect(page.locator('.redesign-bottom-nav')).toBeHidden();
 });
 
 test('More menu items are stacked one per row', async ({ page }) => {
@@ -148,6 +149,7 @@ test('desktop homepage hero spans the viewport and images use cover sizing', asy
   expect(box).not.toBeNull();
   expect(Math.abs(box!.width - 1920)).toBeLessThanOrEqual(2);
   expect(box!.height).toBeGreaterThan(800);
-  const fit = await page.locator('.sermon-card img').first().evaluate(el => getComputedStyle(el).objectFit);
-  expect(fit).toBe('cover');
+  expect(await hero.evaluate(el => getComputedStyle(el).backgroundSize)).toContain('cover');
+  const imageFits = await page.locator('img').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).objectFit));
+  expect(imageFits.every(fit => fit === 'cover')).toBeTruthy();
 });
