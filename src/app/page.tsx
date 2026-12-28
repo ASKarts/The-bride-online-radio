@@ -120,13 +120,6 @@ export default function HomePage() {
   };
 
   const openPlayer = () => setExpanded(true);
-  const onPlayerKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      openPlayer();
-    }
-  };
-
   return (
     <main className="brx" data-theme={theme}>
       <audio
