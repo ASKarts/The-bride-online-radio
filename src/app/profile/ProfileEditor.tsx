@@ -20,7 +20,7 @@ export default function ProfileEditor({userId,email,displayName,bio,role,joinedA
   async function uploadAvatar(file?:File) {
     if(!file)return;
     setMessage('');setError('');
-    if(!file.type.startsWith('image/')){setError('Choose an image file.');return;}
+    if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){setError('Choose a JPG, PNG, WEBP or GIF image.');return;}
     if(file.size>5*1024*1024){setError('Profile pictures must be 5 MB or smaller.');return;}
     setUploading(true);
     try {
@@ -76,7 +76,7 @@ export default function ProfileEditor({userId,email,displayName,bio,role,joinedA
           <label className="account-avatar-upload" title="Change profile picture">
             {avatar?<img src={avatar} alt="Your profile picture"/>:<UserRound size={28}/>}
             <span><Camera size={13}/></span>
-            <input type="file" accept="image/*" onChange={e=>{void uploadAvatar(e.target.files?.[0]);e.currentTarget.value=''}} aria-label="Upload profile picture"/>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" onChange={e=>{void uploadAvatar(e.target.files?.[0]);e.currentTarget.value=''}} aria-label="Upload profile picture"/>
           </label>
           <div><strong>{name.trim()||'Radio listener'}</strong><span>{email}</span></div>
           <span className="account-status"><i/> Signed in</span>
