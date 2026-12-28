@@ -1,7 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000';
-const deploymentOrigin = new URL(baseURL).origin;
 
 export default defineConfig({
   testDir: './tests',
