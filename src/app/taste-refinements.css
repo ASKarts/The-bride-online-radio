@@ -284,3 +284,32 @@ html[data-theme="dark"] .redesign-desktop-nav a.active{
 html[data-theme="light"] .redesign-desktop-nav a.active{
   background:rgba(24,26,23,.08)!important;
 }
+
+
+/* Search dropdown interaction fix: keep the dimming layer behind the panel.
+   The previous scrim z-index sat above the dialog and intercepted every tap. */
+.br-search-scrim{
+  z-index:180!important;
+  pointer-events:auto!important;
+}
+.br-top-search{
+  z-index:200!important;
+  pointer-events:auto!important;
+  isolation:isolate;
+}
+.br-top-search .br-search-field,
+.br-top-search .br-search-field input,
+.br-top-search .br-search-field button,
+.br-top-search .br-search-results,
+.br-top-search .br-search-results a,
+.br-top-search .br-search-title button{
+  pointer-events:auto!important;
+}
+.br-top-search .br-search-field input{
+  color:var(--text)!important;
+  caret-color:var(--text)!important;
+}
+.br-top-search .br-search-results a:focus-visible{
+  outline:2px solid var(--accent)!important;
+  outline-offset:2px!important;
+}
