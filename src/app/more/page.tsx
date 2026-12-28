@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,CalendarDays,HeartHandshake,Info,Megaphone,Radio,Settings,Users} from 'lucide-react';
+import {ArrowRight,CalendarDays,HeartHandshake,Info,Megaphone,Radio,Settings,Users,Sparkles} from 'lucide-react';
 
 const groups=[
   {title:'Listen & discover',description:'Stay connected to broadcasts and ministry updates.',items:[
@@ -15,6 +15,7 @@ const groups=[
     {href:'/about',title:'About the ministry',description:'Read about The Bride of Christ and its leadership.',Icon:Info},
     {href:'/giving',title:'Giving',description:'View official giving information when published.',Icon:HeartHandshake},
   ]},
+  ...(process.env.OPENAI_API_KEY?[{title:'Tools',description:'Explore available digital ministry tools.',items:[{href:'/phos',title:'PHOS',description:'A thoughtful AI companion for Christian questions.',Icon:Sparkles}]}]:[]),
   {title:'Your account',description:'Manage access to your personal account.',items:[
     {href:'/profile',title:'Your profile',description:'Manage your profile and account access.',Icon:Settings},
   ]},
