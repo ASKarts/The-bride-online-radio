@@ -221,15 +221,8 @@ export default function HomePage() {
                 <span className="brx-eyebrow"><i /> THE BRIDE ONLINE RADIO PRESENTS</span>
                 <h1>In His<br /><em>Presence.</em></h1>
                 <p>Let the noise fade. Take a moment to listen, reflect, and be still.</p>
-                <div
-                  className="brx-player"
-                  role="button"
-                  tabIndex={0}
-                  onClick={openPlayer}
-                  onKeyDown={onPlayerKeyDown}
-                  aria-label="Open expanded audio player"
-                >
-                  <button className="brx-play" onClick={event => { event.stopPropagation(); void togglePlay(); }} aria-label={playing ? 'Pause stream' : 'Play stream'}>
+                <div className="brx-player">
+                  <button className="brx-play" onClick={() => void togglePlay()} aria-label={playing ? 'Pause stream' : 'Play stream'}>
                     {playing ? <Pause fill="currentColor" size={19} /> : <Play fill="currentColor" size={19} />}
                   </button>
                   <div className="brx-player-copy">
@@ -237,7 +230,7 @@ export default function HomePage() {
                     <small role="status">{status}</small>
                   </div>
                   <span className={'brx-onair ' + (playing ? 'is-playing' : '')}><i />{playing ? 'PLAYING' : 'READY'}</span>
-                  <span className="brx-expand-hint">EXPAND</span>
+                  <button className="brx-expand-player" onClick={openPlayer} aria-label="Expand audio player">EXPAND</button>
                 </div>
                 <label className="brx-volume">
                   <Volume2 size={15} />
@@ -260,18 +253,13 @@ export default function HomePage() {
       </div>
 
       {playing && (
-        <div
-          className="brx-mini"
-          role="button"
-          tabIndex={0}
-          onClick={openPlayer}
-          onKeyDown={onPlayerKeyDown}
-          aria-label="Open expanded audio player"
-        >
-          <span className="brx-mini-icon"><AudioLines size={19} /></span>
-          <div className="brx-mini-copy"><b>In His Presence</b><small>THE BRIDE ONLINE RADIO</small></div>
-          <span className="brx-mini-live"><i /> PLAYING</span>
-          <button onClick={event => { event.stopPropagation(); void togglePlay(); }} aria-label="Pause radio"><Pause size={16} fill="currentColor" /></button>
+        <div className="brx-mini">
+          <button className="brx-mini-open" onClick={openPlayer} aria-label="Open expanded audio player">
+            <span className="brx-mini-icon"><AudioLines size={19} /></span>
+            <span className="brx-mini-copy"><b>In His Presence</b><small>THE BRIDE ONLINE RADIO</small></span>
+            <span className="brx-mini-live"><i /> PLAYING</span>
+          </button>
+          <button onClick={() => void togglePlay()} aria-label="Pause radio"><Pause size={16} fill="currentColor" /></button>
         </div>
       )}
 
