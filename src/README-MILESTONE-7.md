@@ -1,27 +1,25 @@
-# Milestone 7 â€” Administration dashboard
+# Milestone 7 â€” Administration
 
-## Included
-- Server-rendered `/admin` route with authentication and staff-role gate.
-- Dashboard overview counts for events, new prayer requests, pending community posts, and profiles (admin only).
-- Ministry management entry points for broadcast, content, events, prayer, community, and settings.
-- SQL migration adding staff roles, a non-recursive SECURITY DEFINER role-check helper, staff-only RLS policies, content catalogue, and broadcast settings.
-- No staff role is granted automatically; the first administrator must be assigned deliberately by a trusted project owner in Supabase.
+## Scope
+The admin workspace is protected by authenticated server-side role checks and Supabase RLS. Content managers cover sermons, programme schedule, events, announcements and daily verses. Broadcast settings are readable publicly and writable only by administrators.
 
-## Setup
-1. Apply `supabase/schema.sql` in the Supabase SQL editor (for an existing database, review it as a migration before applying).
-2. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-3. Create the first trusted administrator account, then assign its profile role using the Supabase SQL editor:
+## Roles
+Supported roles: member, admin, editor, moderator and prayer_team. Do not assign roles from client-side forms. A trusted project owner may assign the first administrator through the Supabase SQL editor after verifying the target auth user ID.
 
+Example trusted operation:
 ```sql
 update public.profiles
 set role = 'admin'
-where id = 'YOUR_AUTH_USER_UUID';
+where id = 'VERIFIED_AUTH_USER_UUID';
 ```
 
-4. Visit `/admin`. Unauthenticated visitors are sent to `/login`; signed-in users without an authorized staff role are returned to `/`.
+The authenticated member's browser session cannot update the role column. Column-level grants and a database trigger enforce this independently of UI visibility.
 
-## Security notes
-- The dashboard uses the authenticated Supabase server client and checks the user's profile role on the server.
-- RLS is the authorization boundary; hiding links in the UI is not treated as security.
-- Prayer request reads and updates are limited to `admin` and `prayer_team` roles.
-- Content an¶»§q«^
+## RLS
+- Admin/editor: ministry content management.
+- Admin: broadcast settings and audit log access.
+- Admin/prayer_team: prayer request queue.
+- Admin/moderator: community moderation.
+- Public: published sermons, events, schedule, announcements and daily verses only.
+
+Always test both allowed and denied actions using separate accounts.
