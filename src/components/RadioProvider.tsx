@@ -4,7 +4,6 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
   type ReactNode,
 } from 'react';
-import { Pause, Play, Radio, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 
 type RadioStatus = 'loading' | 'idle' | 'connecting' | 'playing' | 'buffering' | 'offline' | 'failed';
 type RadioContextValue = {
@@ -67,6 +66,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    const audioElement = audioRef.current;
     let refreshTimer: ReturnType<typeof setInterval> | null = null;
 
     const refreshBroadcast = async () => {
@@ -121,7 +121,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
       document.removeEventListener('visibilitychange', refreshOnFocus);
       clearRetry();
       if (sleepTimer.current) clearTimeout(sleepTimer.current);
-      audioRef.current?.pause();
+      audioElement?.pause();
     };
   }, [clearRetry]);
 
@@ -202,11 +202,12 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const durationActive = durationLeft !== null;
   useEffect(() => {
-    if (durationLeft === null) return;
+    if (!durationActive) return;
     const tick = setInterval(() => setDurationLeft((value) => value === null || value <= 1 ? null : value - 1), 1000);
     return () => clearInterval(tick);
-  }, [durationLeft !== null]);
+  }, [durationActive]);
 
   const share = useCallback(async () => {
     const shareData = { title: 'The Bride Online Radio', text: 'Listen to In His Presence — The Bride Online Radio.', url: window.location.origin };
