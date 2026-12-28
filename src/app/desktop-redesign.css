@@ -294,3 +294,15 @@ html[data-theme="light"] .radio-mini-player{border:1px solid rgba(25,32,28,.14)!
   .sermon-card img{height:clamp(220px,58vw,360px)!important}
 }
 @media(prefers-reduced-motion:reduce){.redesign-desktop-nav a,.redesign-desktop-nav button{transition:none!important}}
+
+
+/* Keep every white-theme surface, accent and loading indicator out of black. */
+html[data-theme="light"] .home-hero .primary-pill{
+  background:linear-gradient(115deg,#ead6aa,#bd965c)!important;
+  color:#211d15!important;border-color:rgba(145,111,61,.2)!important;
+}
+html[data-theme="light"] .home-hero .live-label i{
+  background:#b58d52!important;box-shadow:0 0 0 5px rgba(181,141,82,.14)!important;
+}
+html[data-theme="light"] .br-boot-progress{background:rgba(30,35,31,.12)!important}
+html[data-theme="light"] .br-boot-progress i{background:#b58d52!important}
