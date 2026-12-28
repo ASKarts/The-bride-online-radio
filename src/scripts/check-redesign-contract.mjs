@@ -20,7 +20,7 @@ assert.match(css, /prefers-reduced-motion/, 'reduced motion support must be defi
 assert.match(css, /:focus-visible/, 'keyboard focus styling must be defined');
 assert.match(layout, /complete-redesign\.css/, 'layout must load the complete redesign stylesheet');
 assert.doesNotMatch(css, /#a855f7|#8b5cf6|#7c3aed|#9333ea|#c084fc|#d8b4fe/i, 'purple-family brand accents are forbidden');
-assert.doesNotMatch(css, /(?:color|background(?:-color)?|border-color)\\s*:\\s*purple\\b/i, 'literal purple CSS colors are forbidden');
+assert.doesNotMatch(css, /(?:color|background(?:-color)?|border-color)\s*:\s*purple\\b/i, 'literal purple CSS colors are forbidden');
 assert.match(appShell, /radio-mini-visualizer/, 'the floating player must include its playback visualiser');
 assert.match(listenPage, /player-wave active/, 'the In His Presence player must expose its active visualiser state');
 for (const path of legacyCssPaths) {
