@@ -1,10 +1,9 @@
 'use client';
 import {useRadio} from '@/components/RadioProvider';
-import {Play,Pause,Volume2,VolumeX,Timer,Share2,ArrowLeft,Radio} from 'lucide-react';
-import Link from 'next/link';
+import {Play,Pause,Volume2,VolumeX,Timer,Share2,Radio} from 'lucide-react';
 import type {CSSProperties} from 'react';
 export default function ListenPage(){const r=useRadio();const bars=Array.from({length:42},(_,i)=>8+((i*19)%30));return <main className="player-screen">
- <div className="player-topbar"><Link href="/" aria-label="Back home"><ArrowLeft size={20}/></Link><span>THE BRIDE ONLINE RADIO</span><span className="player-live">{!r.isLive?'OFF AIR':r.status==='failed'?'STREAM ISSUE':'ON AIR'}</span></div>
+ 
  <div className="player-main"><div className="player-art-wrap"><div className="player-art" style={{backgroundImage:'url(https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1000&q=88)'}}><span><Radio size={22}/> THE BRIDE</span></div></div><div className="player-title"><span>NOW BROADCASTING</span><h1>In His Presence</h1><p aria-live="polite">{r.message}</p></div>
  <div className={r.playing?'player-wave active':'player-wave'} aria-hidden="true">{bars.map((h,i)=><i key={i} style={{'--h':h+'px'} as CSSProperties}/>)}</div>
  <button className="player-big-button" disabled={!r.isLive} onClick={()=>r.playing?r.pause():void r.play()} aria-label={!r.isLive?'Station currently off air':r.playing?'Pause':'Play'}>{r.playing?<Pause size={32} fill="currentColor"/>:<Play size={32} fill="currentColor"/>}</button>
