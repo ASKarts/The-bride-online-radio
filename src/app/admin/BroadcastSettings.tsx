@@ -32,7 +32,7 @@ export default function BroadcastSettings() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not save settings.');
       setIsLive(Boolean(data.isLive));
-      setStatus(url.trim() ? 'Saved. Listeners can now play the updated stream.' : 'Saved. The stream URL has been cleared.');
+      setStatus(!url.trim() ? 'Saved. The stream URL has been cleared; the station is OFF AIR.' : isLive ? 'Saved. The station is marked ON AIR.' : 'Saved. The station is OFF AIR.');
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Could not save settings.');
     } finally { setBusy(false); }
@@ -65,7 +65,7 @@ export default function BroadcastSettings() {
     <form onSubmit={save}>
       <label htmlFor="radio-stream-url">Radio stream URL</label>
       <input id="radio-stream-url" type="url" inputMode="url" placeholder="https://stream.example.com/live.mp3" value={url} onChange={e=>setUrl(e.target.value)} autoComplete="url"/>
-      <label className="broadcast-live-toggle"><input type="checkbox" checked={isLive} onChange={e=>setIsLive(e.target.checked)} disabled={!url.trim()}/> Mark the station as ON AIR</label>
+      <label className="broadcast-live-toggle"><input type="checkbox" checked={isLive} onChange={e=>setIsLive(e.target.checked)} disabled={!url.trim()}/> I confirm a live programme is currently broadcasting</label>
       <div className="broadcast-settings-actions">
         <button type="submit" disabled={busy}><Save size={15}/>{busy?'Saving…':'Save stream settings'}</button>
         {!previewing ? <button type="button" onClick={()=>void testStream()} disabled={!url.trim() || busy}><Play size={14}/> Test stream</button> : <button type="button" onClick={stopTest}><Pause size={14}/> Stop test</button>}
@@ -73,7 +73,7 @@ export default function BroadcastSettings() {
       </div>
       <audio ref={preview} preload="none" onPlaying={()=>setPreviewing(true)} onPause={()=>setPreviewing(false)} onError={()=>{setPreviewing(false);setStatus('The test stream could not be played.')}}/>
       <p role="status" aria-live="polite">{status}</p>
-      <small>Only administrators can save these settings. Use a direct HTTPS audio stream URL (for example MP3 or AAC), not a webpage link. Testing plays audio only after you press Test stream.</small>
+      <small>Only administrators can save these settings. Switch the confirmation on only while a live programme is actually being broadcast; switch it off when the programme ends. Listeners see OFF AIR when this is off. Use a direct HTTPS audio stream URL (for example MP3 or AAC), not a webpage link. Testing plays audio only after you press Test stream.</small>
     </form>
   </section>;
 }
