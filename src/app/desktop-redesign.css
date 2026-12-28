@@ -590,3 +590,45 @@ html[data-theme="light"] .radio-mini-player{background:rgba(255,255,255,.76)!imp
   .home-hero h1,.br-page-heading h1,.player-title h1,.section-top h2{animation:none!important}
   .br-top-search{animation:none!important}
 }
+
+
+/* Final responsive navigation and motion refinements. */
+@media(min-width:1024px){
+  .redesign-header{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}
+  .redesign-desktop-nav{
+    justify-self:center!important;display:flex!important;gap:clamp(10px,1.3vw,24px)!important;
+    padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+    box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .redesign-desktop-nav a{
+    min-height:42px!important;padding:8px 10px!important;border-radius:12px!important;
+    background:transparent!important;font-size:clamp(12px,.88vw,15px)!important;
+  }
+  .redesign-desktop-nav a.active{background:rgba(255,255,255,.09)!important}
+  .redesign-brand{gap:12px!important}
+  .redesign-header-actions{justify-self:end!important}
+}
+@media(max-width:1023px){
+  .redesign-bottom-nav{display:flex!important}
+  .redesign-bottom-nav .nav-search-button,.redesign-bottom-nav .nav-expand-button{display:none!important}
+  .redesign-header-actions .header-search-action{display:grid!important}
+}
+.redesign-header,.redesign-bottom-nav,.radio-mini-player,.br-top-search{
+  border-color:rgba(255,255,255,.2)!important;
+  box-shadow:0 18px 54px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.18)!important;
+}
+.daily-verse-feature blockquote strong{
+  display:block;
+  animation:br-verse-reveal 1.1s cubic-bezier(.2,.75,.2,1) both;
+}
+.daily-verse-feature .section-kicker,.daily-verse-feature .verse-foot{
+  animation:br-verse-reveal .8s .16s cubic-bezier(.2,.75,.2,1) both;
+}
+@keyframes br-verse-reveal{
+  from{opacity:0;transform:translateY(24px);filter:blur(7px);clip-path:inset(0 0 35% 0)}
+  to{opacity:1;transform:translateY(0);filter:blur(0);clip-path:inset(0 0 0 0)}
+}
+.daily-verse-feature{background-position:center 48%!important}
+@media(prefers-reduced-motion:reduce){
+ .daily-verse-feature blockquote strong,.daily-verse-feature .section-kicker,.daily-verse-feature .verse-foot{animation:none!important}
+}
