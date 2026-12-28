@@ -343,3 +343,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   ::view-transition-new(root){animation:none}
 }
+.brx-mini-open{min-width:0;flex:1;display:flex;align-items:center;gap:12px;padding:0;border:0;background:transparent;color:inherit;text-align:left}
+.brx-mini-open .brx-mini-live{margin-left:auto}
+.admin-access-note{margin-top:35px;padding:22px 0;border-top:1px solid rgba(243,241,235,.15);border-bottom:1px solid rgba(243,241,235,.15)}
+.admin-access-note h2{font:600 19px var(--brx-display);margin:0 0 8px}
+.admin-access-note p{color:#aaa99f;font-size:11px;line-height:1.7;margin:0}
+.admin-footer{display:flex;justify-content:space-between;gap:16px;margin-top:38px;padding-top:16px;border-top:1px solid rgba(243,241,235,.13);color:#96968d;font-size:8px;letter-spacing:1.5px}
+.brx-mini>button:last-child{flex:0 0 40px}
+@media(max-width:650px){.admin-footer{flex-direction:column;gap:8px}.brx-mini-open{gap:8px}.brx-mini-open .brx-mini-live{font-size:6px}}
