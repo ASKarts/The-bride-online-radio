@@ -86,7 +86,7 @@ test('light theme uses its paired homepage photography', async ({ page }) => {
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   const hero = page.locator('.home-hero');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  expect(await hero.evaluate(el => getComputedStyle(el).backgroundImage)).toContain('photo-1500530855697-b586d89ba3ee');
+  expect(await hero.evaluate(el => getComputedStyle(el).backgroundImage)).toContain('photo-1507692049790-de58290a4334');
   expect(await hero.locator('h1').evaluate(el => getComputedStyle(el).color)).not.toBe('rgb(255, 255, 255)');
 });
 
