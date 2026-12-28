@@ -339,3 +339,8 @@ html[data-theme-wipe=active]:after{content:'';position:fixed;z-index:9999;inset:
 .admin-toast-stack .admin-toast:nth-child(n+4){display:none}
 @media(max-width:640px){.home-hero .hero-content{margin-left:0;padding-right:0}.home-section,.quick-actions-grid,.home-bottom-cards{margin-left:16px;margin-right:16px}.quick-actions-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.admin-toast-stack{right:12px;bottom:78px;width:calc(100vw - 24px)}.admin-content-list article.is-swiped{transform:translateX(-68px)!important}}
 @media(prefers-reduced-motion:reduce){.admin-odometer,.admin-toast,.admin-toast-check circle,.admin-toast-check path,.home-hero,.home-hero .hero-content,.home-hero .hero-caption{animation:none!important}.admin-content-list article,.admin-toast,.sermon-card{transition:none!important}}
+
+@supports (animation-timeline:view(inline)){.sermon-card{animation:sermon-depth linear both;animation-timeline:view(inline);animation-range:entry 0% exit 100%}.sermon-card:hover,.sermon-card:focus-visible{animation:none}} 
+@keyframes sermon-depth{0%,100%{transform:scale(.9);filter:blur(1.5px);opacity:.62}45%,55%{transform:scale(1);filter:blur(0);opacity:1}}
+@media(max-width:640px){.admin-content-list article{flex-direction:row;align-items:center;gap:9px;min-width:0}.admin-record-copy{min-width:0;flex:1}.admin-content-actions{flex:0 0 136px;max-width:136px;gap:5px;justify-content:flex-end}.admin-content-actions button{padding:7px 8px;white-space:nowrap}.admin-content-list article.is-swiped{transform:translateX(-70px)!important}.admin-content-list article.is-swiped .admin-content-actions{flex-basis:150px;max-width:150px}}
+:root{--modern-accent:#8B5CF6}
