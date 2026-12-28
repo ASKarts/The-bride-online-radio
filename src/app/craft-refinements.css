@@ -400,6 +400,8 @@ html[data-theme=dark] .br-more-card:hover{border-color:rgba(195,163,110,.35)!imp
   --purple-deep:var(--text);
   --modern-accent:var(--text);
   --gold-text:var(--text);
+  --gold:var(--text);
+  --green:var(--text);
   --line:rgba(242,241,237,.14);
   --glass:rgba(24,25,27,.96);
   --shadow:0 12px 32px rgba(0,0,0,.24);
@@ -417,6 +419,8 @@ html[data-theme=light]{
   --purple-deep:var(--text);
   --modern-accent:var(--text);
   --gold-text:var(--text);
+  --gold:var(--text);
+  --green:var(--text);
   --line:rgba(36,37,34,.15);
   --glass:rgba(250,249,245,.97);
   --shadow:0 10px 28px rgba(30,31,28,.09);
