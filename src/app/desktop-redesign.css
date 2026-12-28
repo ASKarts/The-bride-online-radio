@@ -632,3 +632,34 @@ html[data-theme="light"] .radio-mini-player{background:rgba(255,255,255,.76)!imp
 @media(prefers-reduced-motion:reduce){
  .daily-verse-feature blockquote strong,.daily-verse-feature .section-kicker,.daily-verse-feature .verse-foot{animation:none!important}
 }
+
+
+/* Scripture image fallback: keep the stock photography visible despite generic surface resets. */
+.home-redesign .daily-verse-feature{
+  background-image:
+    linear-gradient(90deg,rgba(8,15,14,.88),rgba(8,15,14,.54) 58%,rgba(8,15,14,.16)),
+    url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=90') !important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  animation:scripture-background-drift 22s ease-in-out infinite alternate;
+}
+@keyframes scripture-background-drift{
+  from{background-position:center 45%}
+  to{background-position:center 53%}
+}
+html[data-theme="light"] .home-redesign .daily-verse-feature{
+  background-image:
+    linear-gradient(90deg,rgba(255,255,255,.84),rgba(255,255,255,.55) 58%,rgba(255,255,255,.18)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90') !important;
+  color:#111!important;
+}
+html[data-theme="light"] .home-redesign .daily-verse-feature .section-kicker,
+html[data-theme="light"] .home-redesign .daily-verse-feature blockquote,
+html[data-theme="light"] .home-redesign .daily-verse-feature blockquote strong,
+html[data-theme="light"] .home-redesign .daily-verse-feature .verse-foot strong,
+html[data-theme="light"] .home-redesign .daily-verse-feature .verse-foot span{
+  color:#111!important;text-shadow:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-redesign .daily-verse-feature{animation:none!important}
+}
