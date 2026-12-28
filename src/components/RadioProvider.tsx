@@ -169,8 +169,8 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     wantsPlayback.current = true;
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
     clearRetry();
+    if (status === 'failed') retryCount.current = 0;
     setStatus('connecting');
-    retryCount.current = 0;
     try {
       audio.src = streamUrl;
       audio.load();
@@ -178,7 +178,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     } catch {
       setStatus('failed');
     }
-  }, [streamUrl, isLive, clearRetry]);
+  }, [streamUrl, isLive, clearRetry, status]);
 
   const setVolume = useCallback((value: number) => {
     const next = Math.min(1, Math.max(0, value));
@@ -259,7 +259,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   useEffect(() => { localStorage.setItem('bride-radio-volume', String(volume)); }, [volume]);
 
   useEffect(() => {
-    const resume = () => { if (wantsPlayback.current && status === 'offline') void retry(); };
+    const resume = () => { if (wantsPlayback.current && (status === 'offline' || status === 'failed')) void retry(); };
     window.addEventListener('online', resume);
     return () => window.removeEventListener('online', resume);
   }, [retry, status]);
