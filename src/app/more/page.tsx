@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,CalendarDays,HeartHandshake,Info,Megaphone,Radio,Settings,Users,Sparkles} from 'lucide-react';
+import {ArrowRight,CalendarDays,HeartHandshake,Info,Megaphone,Settings,Users,Sparkles} from 'lucide-react';
 
 const groups=[
   {title:'Listen & discover',description:'Stay connected to broadcasts and ministry updates.',items:[
