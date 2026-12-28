@@ -66,7 +66,7 @@ export default function PhosChat() {
           </div>
           {error && <p role="alert" style={{ color: '#ffb8c0', margin: '8px 0 14px' }}>{error}</p>}
           <form onSubmit={submit} style={{ display: 'flex', alignItems: 'end', gap: 10, borderTop: '1px solid rgba(255,255,255,.1)', paddingTop: 18 }}>
-            <textarea aria-label="Message PHOS" value={input} onChange={event => setInput(event.target.value)} placeholder="What would you like to explore?" rows={2} maxLength={4000} disabled={busy} style={{ flex: 1, minWidth: 0, resize: 'vertical', border: '1px solid rgba(255,255,255,.14)', borderRadius: 14, padding: 14, color: '#f3eee3', background: 'rgba(8,7,16,.65)', font: 'inherit', lineHeight: 1.5 }} />
+            <textarea aria-label="Message PHOS" value={input} onChange={event => setInput(event.target.value)} placeholder="What would you like to explore?" rows={2} maxLength={2000} disabled={busy} style={{ flex: 1, minWidth: 0, resize: 'vertical', border: '1px solid rgba(255,255,255,.14)', borderRadius: 14, padding: 14, color: '#f3eee3', background: 'rgba(8,7,16,.65)', font: 'inherit', lineHeight: 1.5 }} />
             <button type="submit" disabled={busy || !input.trim()} aria-label="Send message" style={{ width: 48, height: 48, flex: '0 0 48px', border: 0, borderRadius: 14, background: busy || !input.trim() ? '#5e6356' : '#c9a96e', color: '#fff', display: 'grid', placeItems: 'center', cursor: busy || !input.trim() ? 'not-allowed' : 'pointer' }}><Send size={18} /></button>
           </form>
           <p style={{ color: '#8f879e', fontSize: 11, lineHeight: 1.5, margin: '12px 0 0' }}>Please do not share passwords, payment information, or other sensitive personal details.</p>
