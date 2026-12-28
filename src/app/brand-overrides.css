@@ -351,3 +351,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .admin-footer{display:flex;justify-content:space-between;gap:16px;margin-top:38px;padding-top:16px;border-top:1px solid rgba(243,241,235,.13);color:#96968d;font-size:8px;letter-spacing:1.5px}
 .brx-mini>button:last-child{flex:0 0 40px}
 @media(max-width:650px){.admin-footer{flex-direction:column;gap:8px}.brx-mini-open{gap:8px}.brx-mini-open .brx-mini-live{font-size:6px}}
+
+.phos-shell{min-height:100vh;padding:0 clamp(18px,5vw,70px) 70px;background:#101211;color:#f3f1eb}
+.phos-container{max-width:1040px;margin:0 auto}
+.phos-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(243,241,235,.14)}
+.phos-back,.phos-brand{display:inline-flex;align-items:center;gap:9px;color:#c6a46a;text-decoration:none;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.phos-brand{color:#f3f1eb}
+.phos-intro{padding:clamp(38px,7vw,76px) 0 38px}
+.phos-kicker{color:#c6a46a;font-size:9px;letter-spacing:2px;font-weight:700}
+.phos-intro h1{font:600 clamp(42px,7vw,76px)/.98 var(--brx-display);letter-spacing:-.07em;margin:17px 0}
+.phos-intro h1 em{font-family:var(--brx-serif);font-weight:500;color:#c6a46a}
+.phos-intro>p{max-width:520px;color:#aaa99f;font-size:13px;line-height:1.75}
+.phos-workspace{border-top:1px solid rgba(243,241,235,.16);border-bottom:1px solid rgba(243,241,235,.16)}
+.phos-conversation{display:grid;gap:0;max-height:54vh;overflow:auto;padding:6px 0}
+.phos-message{max-width:760px;padding:18px 0;border-bottom:1px solid rgba(243,241,235,.1)}
+.phos-message>span{font-size:8px;letter-spacing:1.8px;color:#c6a46a;font-weight:700}
+.phos-message p{margin:8px 0 0;color:#e3e1d9;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.phos-message.is-user{margin-left:auto;width:min(88%,650px);padding-left:20px;border-left:2px solid #c6a46a}
+.phos-message.is-assistant{margin-right:auto;width:min(100%,760px)}
+.phos-pending,.phos-error{font-size:11px;color:#c6a46a}
+.phos-form{padding:22px 0 0}
+.phos-input-label{display:block;margin-bottom:9px;font-size:8px;letter-spacing:1.7px;color:#aaa99f}
+.phos-input-row{display:flex;align-items:stretch;gap:10px}
+.phos-input-row textarea{flex:1;min-width:0;resize:vertical;min-height:62px;border:1px solid rgba(243,241,235,.2);border-radius:1px;padding:14px;background:#171a18;color:#f3f1eb;font:13px/1.6 var(--brx-font)}
+.phos-input-row textarea::placeholder{color:#77776f}
+.phos-input-row button{width:54px;flex:0 0 54px;border:1px solid #c6a46a;border-radius:1px;background:#c6a46a;color:#171812;display:grid;place-items:center}
+.phos-input-row button:disabled{opacity:.45;cursor:not-allowed}
+.phos-disclaimer{margin:12px 0 20px;color:#85857c;font-size:9px;line-height:1.6}
+@media(max-width:650px){.phos-shell{padding:0 18px 45px}.phos-header{height:64px}.phos-intro{padding:42px 0 25px}.phos-intro h1{font-size:48px}.phos-conversation{max-height:48vh}.phos-message p{font-size:12px}.phos-message.is-user{width:94%;padding-left:13px}.phos-input-row{gap:7px}.phos-input-row button{width:48px;flex-basis:48px}}
