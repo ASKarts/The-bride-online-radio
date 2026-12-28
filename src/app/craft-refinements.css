@@ -774,3 +774,205 @@ html[data-theme="light"] .br-form-card select,html[data-theme="dark"] .br-form-c
 .schedule-row.current .schedule-track i{background:var(--accent)!important}
 .schedule-live,.player-live{background:var(--accent)!important;color:var(--bg)!important}
 html[data-theme="light"] .home-hero{background-image:linear-gradient(90deg,rgba(255,255,255,.84),rgba(255,255,255,.18) 72%),linear-gradient(0deg,rgba(255,255,255,.88),transparent 62%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88')!important}
+
+
+/* 2026-12 desktop-first refinement: true desktop navigation, full-bleed imagery and a strict white theme. */
+@media (min-width: 1024px) {
+  .redesign-bottom-nav {
+    position: fixed !important;
+    top: 76px !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 62px !important;
+    height: 62px !important;
+    padding: 8px clamp(24px, 5vw, 96px) !important;
+    justify-content: center !important;
+    gap: clamp(22px, 3vw, 52px) !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+    background: var(--glass) !important;
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 12px 28px rgba(0,0,0,.08) !important;
+  }
+  .redesign-bottom-nav a,
+  .redesign-bottom-nav > button {
+    flex: 0 0 auto !important;
+    min-width: 76px !important;
+    min-height: 44px !important;
+    flex-direction: row !important;
+    gap: 9px !important;
+    font-size: clamp(12px, .9vw, 15px) !important;
+  }
+  .redesign-bottom-nav svg { width: 20px; height: 20px; }
+  .redesign-page-content { padding-top: 62px !important; padding-bottom: 110px !important; max-width: none !important; }
+  .home-redesign {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(360px, .7fr);
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 0 120px !important;
+    gap: clamp(28px, 3vw, 56px) 0;
+    overflow: clip;
+  }
+  .home-redesign > .home-hero,
+  .home-redesign > .quick-actions,
+  .home-redesign > .daily-verse,
+  .home-redesign > .founder-banner,
+  .home-redesign > .home-bottom-cards,
+  .home-redesign > .redesign-footer { grid-column: 1 / -1; }
+  .home-hero {
+    width: 100% !important;
+    height: min(78svh, 940px) !important;
+    min-height: 640px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background-size: cover !important;
+    background-position: center 44% !important;
+  }
+  .home-hero .hero-content {
+    width: min(100%, 1720px) !important;
+    max-width: 1720px !important;
+    margin: 0 auto !important;
+    padding: clamp(70px, 9vh, 120px) clamp(48px, 7vw, 132px) !important;
+  }
+  .home-hero h1 { font-size: clamp(76px, 8vw, 142px) !important; line-height: .92 !important; max-width: 8ch; }
+  .home-hero .hero-content > p { max-width: 620px !important; font-size: clamp(17px, 1.35vw, 23px) !important; line-height: 1.65 !important; }
+  .home-hero .live-label { font-size: clamp(11px, .9vw, 14px) !important; }
+  .home-hero .primary-pill { min-height: 58px; padding: 16px 24px; font-size: 15px; }
+  .home-hero .hero-caption { left: clamp(48px, 7vw, 132px) !important; right: clamp(48px, 7vw, 132px) !important; font-size: 11px !important; }
+  .quick-actions { width: min(1680px, calc(100% - 2 * clamp(40px, 6vw, 120px))); margin: 0 auto !important; }
+  .quick-actions-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 20px !important; }
+  .quick-action { min-height: 116px; }
+  .quick-action > span { width: 64px; height: 64px; }
+  .quick-action small { font-size: 14px !important; }
+  .home-section { width: 100%; max-width: 100%; min-width: 0; padding: 0 clamp(28px, 4vw, 76px) !important; margin: 0 !important; }
+  .home-section h2 { font-size: clamp(30px, 2.4vw, 46px) !important; }
+  .section-top { align-items: flex-end; gap: 24px; }
+  .section-top > a { font-size: 14px !important; }
+  .sermon-rail { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible !important; gap: 18px !important; }
+  .sermon-card { width: 100% !important; min-width: 0 !important; flex: initial !important; }
+  .sermon-card img { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover !important; }
+  .sermon-card h3 { font-size: clamp(18px, 1.4vw, 25px) !important; }
+  .sermon-card > div { padding: 22px !important; }
+  .schedule-row { min-height: 82px; }
+  .schedule-row strong { font-size: clamp(14px, 1.05vw, 18px) !important; }
+  .schedule-row p { font-size: clamp(12px, .9vw, 15px) !important; }
+  .daily-verse { width: min(1680px, calc(100% - 2 * clamp(40px, 6vw, 120px))); margin: 0 auto !important; }
+  .daily-verse blockquote { max-width: 1180px !important; font-size: clamp(27px, 3vw, 46px) !important; }
+  .founder-banner { width: min(1680px, calc(100% - 2 * clamp(40px, 6vw, 120px))); margin: 0 auto !important; }
+  .founder-image { min-height: clamp(320px, 32vw, 520px); background-size: cover !important; background-position: center !important; }
+  .home-bottom-cards { width: min(1680px, calc(100% - 2 * clamp(40px, 6vw, 120px))); margin: 0 auto !important; }
+  .bottom-feature { min-height: 150px; padding: 30px !important; }
+  .bottom-feature h3 { font-size: clamp(24px, 2vw, 34px) !important; }
+  .redesign-footer { width: min(1680px, calc(100% - 2 * clamp(40px, 6vw, 120px))); margin: 0 auto !important; }
+  .radio-mini-player { bottom: 24px !important; }
+}
+@media (min-width: 1600px) {
+  .redesign-header { height: 86px !important; }
+  .redesign-bottom-nav { top: 86px !important; min-height: 68px !important; height: 68px !important; }
+  .redesign-page-content { padding-top: 68px !important; }
+  .home-redesign { gap: 44px 0; }
+  .home-section { padding-inline: clamp(56px, 5vw, 110px) !important; }
+  .sermon-rail { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 1023px) {
+  .home-hero { width: 100% !important; background-size: cover !important; background-position: center center !important; }
+  .home-hero .hero-content { max-width: 100% !important; }
+}
+.br-page-content img,
+.br-inner-page img,
+.home-redesign img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+.br-event-card img { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover !important; }
+.br-more-grid { grid-template-columns: minmax(0, 1fr) !important; }
+.br-more-card { width: 100%; min-height: 92px; padding: clamp(16px, 2vw, 24px) !important; }
+.br-more-card h3 { font-size: clamp(17px, 1.2vw, 21px) !important; }
+.br-more-card p { font-size: clamp(12px, .9vw, 15px) !important; line-height: 1.55 !important; }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --surface-raised: #ffffff !important;
+  --glass: rgba(255,255,255,.94) !important;
+  --glass-edge: rgba(0,0,0,.10) !important;
+  --line: rgba(0,0,0,.12) !important;
+  --text: #111111 !important;
+  --muted: #5c5c5c !important;
+  --shadow: 0 12px 34px rgba(0,0,0,.07) !important;
+}
+html[data-theme="light"] body,
+html[data-theme="light"] .br-app-shell,
+html[data-theme="light"] .br-page-content,
+html[data-theme="light"] .redesign-shell,
+html[data-theme="light"] .redesign-page-content,
+html[data-theme="light"] .br-inner-page,
+html[data-theme="light"] .home-redesign,
+html[data-theme="light"] .quick-actions,
+html[data-theme="light"] .home-section,
+html[data-theme="light"] .daily-verse,
+html[data-theme="light"] .founder-banner,
+html[data-theme="light"] .home-bottom-cards,
+html[data-theme="light"] .schedule-empty,
+html[data-theme="light"] .sermon-card,
+html[data-theme="light"] .bottom-feature,
+html[data-theme="light"] .br-more-card {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+html[data-theme="light"] .redesign-header,
+html[data-theme="light"] .redesign-bottom-nav,
+html[data-theme="light"] .radio-mini-player {
+  background: rgba(255,255,255,.96) !important;
+  color: #111111 !important;
+  border-color: rgba(0,0,0,.12) !important;
+}
+html[data-theme="light"] .home-section h2,
+html[data-theme="light"] .home-section h3,
+html[data-theme="light"] .section-top,
+html[data-theme="light"] .daily-verse blockquote,
+html[data-theme="light"] .daily-verse .verse-foot,
+html[data-theme="light"] .br-more-card h3,
+html[data-theme="light"] .br-more-card p {
+  color: #111111 !important;
+}
+html[data-theme="light"] .radio-mini-player button,
+html[data-theme="light"] .redesign-bottom-nav a,
+html[data-theme="light"] .redesign-bottom-nav button {
+  color: #111111 !important;
+}
+html[data-theme="light"] .home-hero {
+  background-size: cover !important;
+  background-position: center center !important;
+}
+html[data-theme="light"] .home-hero:before {
+  background: linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.20) 72%),linear-gradient(0deg,rgba(255,255,255,.88),transparent 62%) !important;
+}
+html[data-theme="light"] .home-hero .hero-content,
+html[data-theme="light"] .home-hero .hero-caption,
+html[data-theme="light"] .home-hero h1,
+html[data-theme="light"] .home-hero p {
+  color: #111111 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .home-hero .primary-pill {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,.2) !important;
+  color: #111111 !important;
+}
+@media (min-width: 1024px) {
+  html[data-theme="light"] .redesign-bottom-nav { box-shadow: 0 8px 24px rgba(0,0,0,.07) !important; }
+  html[data-theme="light"] .home-hero:before {
+    background: linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.12) 78%),linear-gradient(0deg,rgba(255,255,255,.9),transparent 66%) !important;
+  }
+}
