@@ -6,7 +6,7 @@ import {
 } from 'react';
 import { Pause, Play, Radio, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 
-type RadioStatus = 'loading' | 'idle' | 'connecting' | 'playing' | 'buffering' | 'offline';
+type RadioStatus = 'loading' | 'idle' | 'connecting' | 'playing' | 'buffering' | 'offline' | 'failed';
 type RadioContextValue = {
   streamUrl: string;
   displayName: string;
@@ -38,6 +38,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const retryCount = useRef(0);
+  const wasLive = useRef(false);
   const wantsPlayback = useRef(false);
   const sleepTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [streamUrl, setStreamUrl] = useState('');
@@ -55,7 +56,8 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     connecting: 'Connecting to the radio stream…',
     playing: 'You are listening to In His Presence.',
     buffering: 'The stream is buffering. Please wait…',
-    offline: 'The station is off air or the stream is unavailable. Please check back later.',
+    offline: isLive ? 'The stream is unavailable. Check your connection or try again.' : 'The station is currently off air. Please check back later.',
+    failed: 'We could not connect to the live stream. Tap Retry to try again.',
   } satisfies Record<RadioStatus, string>)[status];
 
   const clearRetry = useCallback(() => {
@@ -79,6 +81,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
         const nextIsLive = Boolean(data.isLive && nextStreamUrl);
         setIsLive(nextIsLive);
         if (!nextIsLive) {
+          wasLive.current = false;
           wantsPlayback.current = false;
           clearRetry();
           const audio = audioRef.current;
@@ -88,7 +91,8 @@ export function RadioProvider({ children }: { children: ReactNode }) {
           setStatus('offline');
           return;
         }
-        setStatus((current) => current === 'loading' || current === 'offline' ? 'idle' : current);
+        if (!wasLive.current) setStatus('idle');
+        wasLive.current = true;
       } catch {
         if (active) {
           wantsPlayback.current = false;
@@ -97,6 +101,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
           audio?.pause();
           audio?.removeAttribute('src');
           audio?.load();
+          wasLive.current = false;
           setIsLive(false);
           setStatus('offline');
         }
@@ -143,7 +148,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
       if (audio.src !== streamUrl) audio.src = streamUrl;
       await audio.play();
     } catch {
-      setStatus('offline');
+      setStatus('failed');
     }
   }, [streamUrl, isLive, clearRetry]);
 
@@ -165,12 +170,13 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('bride:pause-sermon'));
     clearRetry();
     setStatus('connecting');
+    retryCount.current = 0;
     try {
       audio.src = streamUrl;
       audio.load();
       await audio.play();
     } catch {
-      setStatus('offline');
+      setStatus('failed');
     }
   }, [streamUrl, isLive, clearRetry]);
 
@@ -242,7 +248,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
       setStatus('buffering');
       retryTimer.current = setTimeout(() => { void retry(); }, delay);
     } else {
-      setStatus('offline');
+      setStatus('failed');
     }
   }, [retry, isLive]);
 
@@ -270,7 +276,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
         preload="none"
         playsInline
         onPlaying={() => { retryCount.current = 0; clearRetry(); setStatus('playing'); }}
-        onPause={() => setStatus((current) => current === 'offline' ? current : 'idle')}
+        onPause={() => setStatus((current) => current === 'offline' || current === 'failed' ? current : 'idle')}
         onWaiting={() => setStatus('buffering')}
         onStalled={() => setStatus('buffering')}
         onError={handleError}
