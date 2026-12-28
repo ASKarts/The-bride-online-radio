@@ -75,7 +75,7 @@ html,body,.redesign-shell{background:var(--bg);color:var(--text)}
 .home-hero:after{display:none}
 .home-hero .hero-content{max-width:620px;padding:clamp(28px,5vw,64px)}
 .home-hero h1{font-size:clamp(52px,7.5vw,88px);line-height:.98;letter-spacing:-.045em}
-.home-hero h1 em{color:#c7b7df}
+.home-hero h1 em{color:#ffffff}
 .home-hero .hero-content>p{max-width:390px;font-size:14px;line-height:1.75}
 .home-hero .live-label{font-size:9px;letter-spacing:.17em}
 .home-hero .live-label i{animation:none;box-shadow:none}
