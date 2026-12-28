@@ -243,3 +243,44 @@ html[data-theme="light"] .admin-v2-section-head h2{color:#242720!important}
 html[data-theme="light"] .home-redesign .home-hero:before{
   background:linear-gradient(90deg,rgba(16,18,15,.62),rgba(16,18,15,.12) 72%),linear-gradient(0deg,rgba(16,18,15,.55),transparent 64%)!important;
 }
+
+
+/* Monochrome accent system: light surfaces use ink; dark surfaces use ivory. */
+:root{
+  --accent:#f5f4ee!important;
+  --gold:#f5f4ee!important;
+  --gold-light:#ffffff!important;
+  --gold-text:#f5f4ee!important;
+  --purple:#f5f4ee!important;
+  --purple-deep:#d9d8d1!important;
+  --br-accent:#f5f4ee!important;
+}
+html[data-theme="light"]{
+  --accent:#181a17!important;
+  --gold:#181a17!important;
+  --gold-light:#30332e!important;
+  --gold-text:#181a17!important;
+  --purple:#181a17!important;
+  --purple-deep:#30332e!important;
+  --br-accent:#181a17!important;
+}
+html[data-theme="dark"] .home-redesign .primary-pill,
+html[data-theme="dark"] .home-redesign .sermon-card-play,
+html[data-theme="dark"] .player-big-button{
+  background:#f5f4ee!important;
+  color:#181a17!important;
+  border-color:#f5f4ee!important;
+}
+html[data-theme="light"] .home-redesign .primary-pill,
+html[data-theme="light"] .home-redesign .sermon-card-play,
+html[data-theme="light"] .player-big-button{
+  background:#181a17!important;
+  color:#fff!important;
+  border-color:#181a17!important;
+}
+html[data-theme="dark"] .redesign-desktop-nav a.active{
+  background:rgba(245,244,238,.1)!important;
+}
+html[data-theme="light"] .redesign-desktop-nav a.active{
+  background:rgba(24,26,23,.08)!important;
+}
