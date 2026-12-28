@@ -976,3 +976,12 @@ html[data-theme="light"] .home-hero .primary-pill {
     background: linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.12) 78%),linear-gradient(0deg,rgba(255,255,255,.9),transparent 66%) !important;
   }
 }
+
+@media (min-width: 1024px) {
+  .redesign-header.is-compact { height: 76px !important; }
+}
+@media (max-width: 1023px) {
+  .home-redesign { padding-inline: 0 !important; }
+  .home-hero { margin-inline: 0 !important; border-radius: 0 !important; }
+}
+html[data-theme="light"] .home-hero { background-color: #ffffff !important; }
