@@ -738,3 +738,50 @@ html[data-theme="light"] :is(.admin-tool-card,.br-more-card,.br-more-group,.br-d
 @media(prefers-reduced-motion:reduce){
   .radio-mini-player,.redesign-bottom-nav,.redesign-header{transition:none!important}
 }
+
+
+/* FINAL BRAND RULE: NO PURPLE / VIOLET / LAVENDER.
+   Monochrome black and white only; semantic success/warning/error colours remain functional. */
+html[data-theme="dark"]{
+  --accent:#000!important;--accent-strong:#000!important;--accent-ink:#fff!important;
+  --purple:#000!important;--purple-deep:#000!important;
+  --modern-accent:#fff!important;--br-accent:#fff!important;
+}
+html[data-theme="light"]{
+  --accent:#fff!important;--accent-strong:#fff!important;--accent-ink:#111!important;
+  --purple:#fff!important;--purple-deep:#fff!important;
+  --modern-accent:#111!important;--br-accent:#111!important;
+}
+/* Legacy purple-tinted page backgrounds and surfaces. */
+html[data-theme="dark"] :is(body,.br-inner-page,.br-auth-page,.br-auth-visual,.br-auth-panel,.br-auth-input,.br-auth-tabs,.player-screen,.br-more-card,.br-more-group,.br-data-card,.br-event-card,.br-form-card,.admin-v2-hero,.admin-tool-card){
+  background-color:#000!important;
+  color:#fff!important;
+}
+html[data-theme="light"] :is(body,.br-inner-page,.br-auth-page,.br-auth-visual,.br-auth-panel,.br-auth-input,.br-auth-tabs,.player-screen,.br-more-card,.br-more-group,.br-data-card,.br-event-card,.br-form-card,.admin-v2-hero,.admin-tool-card){
+  background-color:#fff!important;
+  color:#111!important;
+}
+html[data-theme="dark"] :is(.br-auth-visual,.br-auth-panel,.br-auth-input,.br-auth-tabs,.br-more-card,.br-more-group,.br-data-card,.br-event-card,.br-form-card,.admin-tool-card){border-color:rgba(255,255,255,.18)!important}
+html[data-theme="light"] :is(.br-auth-visual,.br-auth-panel,.br-auth-input,.br-auth-tabs,.br-more-card,.br-more-group,.br-data-card,.br-event-card,.br-form-card,.admin-tool-card){border-color:rgba(0,0,0,.16)!important}
+/* Replace lavender text, icon fills, and active states with accessible monochrome. */
+html[data-theme="dark"] :is(.br-page-heading .br-eyebrow,.br-data-card small,.br-event-card small,.br-data-icon,.br-form-icon,.br-event-card a,.br-more-icon,.redesign-bottom-nav a.active,.nav-search-button,.br-push-drawer>a svg,.br-search-results>a svg,.br-shortcuts-popover>a svg:first-child,.br-search-field,.admin-tool-icon,.admin-v2-live-chip,.admin-v2-account-icon,.radio-mini-open:focus-visible,.player-title>span,.player-volume input){color:#fff!important}
+html[data-theme="light"] :is(.br-page-heading .br-eyebrow,.br-data-card small,.br-event-card small,.br-data-icon,.br-form-icon,.br-event-card a,.br-more-icon,.redesign-bottom-nav a.active,.nav-search-button,.br-push-drawer>a svg,.br-search-results>a svg,.br-shortcuts-popover>a svg:first-child,.br-search-field,.admin-tool-icon,.admin-v2-live-chip,.admin-v2-account-icon,.radio-mini-open:focus-visible,.player-title>span,.player-volume input){color:#111!important}
+html[data-theme="dark"] :is(.br-auth-form-wrap h2,.br-auth-form>label,.br-auth-visual-copy h1,.br-auth-visual-copy h1 em,.br-auth-overline,.br-auth-back,.br-auth-intro,.br-auth-privacy,.br-auth-bottom,.br-auth-tabs button,.br-auth-input input,.br-auth-input button){color:#fff!important}
+html[data-theme="light"] :is(.br-auth-form-wrap h2,.br-auth-form>label,.br-auth-visual-copy h1,.br-auth-visual-copy h1 em,.br-auth-overline,.br-auth-back,.br-auth-intro,.br-auth-privacy,.br-auth-bottom,.br-auth-tabs button,.br-auth-input input,.br-auth-input button){color:#111!important}
+html[data-theme="dark"] .br-auth-tabs button.active{background:#fff!important;color:#000!important}
+html[data-theme="light"] .br-auth-tabs button.active{background:#000!important;color:#fff!important}
+html[data-theme="dark"] :is(.br-data-icon,.br-form-icon,.br-more-icon,.admin-tool-icon,.admin-v2-account-icon){background:#171717!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme="light"] :is(.br-data-icon,.br-form-icon,.br-more-icon,.admin-tool-icon,.admin-v2-account-icon){background:#f2f2f2!important;border-color:rgba(0,0,0,.14)!important}
+html[data-theme="dark"] .br-form-card :is(input,textarea,select){background:#111!important;color:#fff!important}
+html[data-theme="light"] .br-form-card :is(input,textarea,select){background:#fff!important;color:#111!important}
+html[data-theme="dark"] .br-form-card :is(input,textarea)::placeholder{color:#bdbdbd!important}
+html[data-theme="light"] .br-form-card :is(input,textarea)::placeholder{color:#666!important}
+html[data-theme="dark"] .br-form-card input[type=checkbox],html[data-theme="dark"] .player-volume input{accent-color:#fff!important}
+html[data-theme="light"] .br-form-card input[type=checkbox],html[data-theme="light"] .player-volume input{accent-color:#111!important}
+/* Eliminate old violet-tinted gradients and shadows in light theme. */
+html[data-theme="light"] :is(.admin-v2-hero,.player-screen,.br-auth-page,.br-auth-visual,.br-auth-panel,.br-auth-tabs){
+  background-image:none!important;box-shadow:none!important;
+}
+html[data-theme="dark"] :is(.admin-v2-hero,.player-screen,.br-auth-page,.br-auth-visual,.br-auth-panel,.br-auth-tabs){
+  background-image:none!important;
+}
