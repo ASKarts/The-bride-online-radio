@@ -24,6 +24,7 @@ export async function POST(request:NextRequest){
   if('error'in auth)return NextResponse.json({error:auth.error},{status:auth.status});
   if(['prayer_requests','community_posts'].includes(kind))return NextResponse.json({error:'Submissions are reviewed through the moderation queue.'},{status:400});
   const values=clean(body.values||{},auth.item.fields as readonly string[]);
+  if(kind==='sermons'&&values.is_published===true&&!(typeof values.audio_url==='string'&&values.audio_url.trim()))return NextResponse.json({error:'Attach a sermon audio file before publishing this message.'},{status:400});
   if('is_published'in values&&values.is_published===true&&(kind==='sermons'||kind==='announcements'))values.published_at=new Date().toISOString();
   const {data,error}=await auth.db.from(auth.item.table).insert({...values,created_by:auth.user.id,updated_by:auth.user.id}).select('*').single();
   if(error)return NextResponse.json({error:'Could not save. Check required fields and values.'},{status:400});
@@ -47,6 +48,12 @@ export async function PATCH(request:NextRequest){
   }else{
    values=clean(body.values||{},auth.item.fields as readonly string[]);
    values.updated_by=auth.user.id;
+   if(kind==='sermons'&&values.is_published===true){
+    const {data:existing,error:lookupError}=await auth.db.from('sermons').select('audio_url').eq('id',id).maybeSingle();
+    if(lookupError)return NextResponse.json({error:'Could not verify the sermon audio file.'},{status:500});
+    const audioUrl=typeof values.audio_url==='string'?values.audio_url:existing?.audio_url;
+    if(typeof audioUrl!=='string'||!audioUrl.trim())return NextResponse.json({error:'Attach a sermon audio file before publishing this message.'},{status:400});
+   }
    if('is_published'in values&&(kind==='sermons'||kind==='announcements'))values.published_at=values.is_published?new Date().toISOString():null;
   }
   const {data,error}=await auth.db.from(auth.item.table).update(values).eq('id',id).select('*').single();
