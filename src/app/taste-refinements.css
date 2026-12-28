@@ -313,3 +313,113 @@ html[data-theme="light"] .redesign-desktop-nav a.active{
   outline:2px solid var(--accent)!important;
   outline-offset:2px!important;
 }
+
+
+/* FINAL BRAND ACCENT OVERRIDE — monochrome only.
+   Keep theme surfaces and readable foreground text independent from the accent. */
+:root,
+html[data-theme="dark"]{
+  --accent:#000000!important;
+  --gold:#000000!important;
+  --gold-light:#000000!important;
+  --gold-text:#000000!important;
+  --purple:#000000!important;
+  --purple-deep:#000000!important;
+  --br-accent:#000000!important;
+  --br-gold:#000000!important;
+  --br-purple:#000000!important;
+  accent-color:#000000!important;
+}
+html[data-theme="light"]{
+  --accent:#ffffff!important;
+  --gold:#ffffff!important;
+  --gold-light:#ffffff!important;
+  --gold-text:#ffffff!important;
+  --purple:#ffffff!important;
+  --purple-deep:#ffffff!important;
+  --br-accent:#ffffff!important;
+  --br-gold:#ffffff!important;
+  --br-purple:#ffffff!important;
+  accent-color:#ffffff!important;
+}
+
+/* Brand marks and identity accents. */
+html[data-theme="dark"] :is(.redesign-brand .brand-symbol,.redesign-brand-mark,.br-brand-mark,.br-auth-brand>span,.br-auth-mark,.brand-mark,.bride-brand-symbol){
+  background:#000!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:#000!important;
+}
+html[data-theme="light"] :is(.redesign-brand .brand-symbol,.redesign-brand-mark,.br-brand-mark,.br-auth-brand>span,.br-auth-mark,.brand-mark,.bride-brand-symbol){
+  background:#fff!important;
+  background-image:none!important;
+  color:#171717!important;
+  border-color:#fff!important;
+}
+
+/* Primary actions, player controls, form submits and prominent CTAs. */
+html[data-theme="dark"] :is(
+  .primary-pill,.sermon-card-play,.player-big-button,.br-auth-submit,
+  .br-boot-mark,.br-boot-progress i,.br-auth-tabs button.active,
+  .nav-cta,.button-primary,.gold-button,.main-play,.play-button,
+  .header-listen,.br-primary-button,.br-submit-button
+){
+  background:#000!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:#000!important;
+  box-shadow:none!important;
+}
+html[data-theme="light"] :is(
+  .primary-pill,.sermon-card-play,.player-big-button,.br-auth-submit,
+  .br-boot-mark,.br-boot-progress i,.br-auth-tabs button.active,
+  .nav-cta,.button-primary,.gold-button,.main-play,.play-button,
+  .header-listen,.br-primary-button,.br-submit-button
+){
+  background:#fff!important;
+  background-image:none!important;
+  color:#171717!important;
+  border-color:#fff!important;
+  box-shadow:none!important;
+}
+
+/* Brand-side labels, icons, active navigation and decorative accent strokes. */
+html[data-theme="dark"] :is(
+  .br-auth-brand>span,.br-auth-mark,.br-auth-eyebrow,.br-auth-overline,
+  .br-auth-visual-copy h1 em,.br-page-heading .br-eyebrow,
+  .br-data-card small,.br-event-card small,.br-data-icon,.br-form-icon,
+  .br-more-icon,.admin-tool-icon,.admin-v2-account-icon,
+  .player-title>span,.br-photo-heading span,.br-push-drawer>a svg,
+  .br-search-results>a svg,.br-shortcuts-popover>a svg:first-child,
+  .redesign-bottom-nav a.active,.redesign-desktop-nav a.active svg
+){
+  color:#000!important;
+}
+html[data-theme="light"] :is(
+  .br-auth-brand>span,.br-auth-mark,.br-auth-eyebrow,.br-auth-overline,
+  .br-auth-visual-copy h1 em,.br-page-heading .br-eyebrow,
+  .br-data-card small,.br-event-card small,.br-data-icon,.br-form-icon,
+  .br-more-icon,.admin-tool-icon,.admin-v2-account-icon,
+  .player-title>span,.br-photo-heading span,.br-push-drawer>a svg,
+  .br-search-results>a svg,.br-shortcuts-popover>a svg:first-child,
+  .redesign-bottom-nav a.active,.redesign-desktop-nav a.active svg
+){
+  color:#fff!important;
+}
+
+/* Active states use a solid monochrome indicator, not tinted gold/purple washes. */
+html[data-theme="dark"] :is(.redesign-desktop-nav a.active,.redesign-bottom-nav a.active,.br-auth-tabs button.active){
+  background:#000!important;color:#fff!important;border-color:#000!important;
+}
+html[data-theme="light"] :is(.redesign-desktop-nav a.active,.redesign-bottom-nav a.active,.br-auth-tabs button.active){
+  background:#fff!important;color:#171717!important;border-color:#fff!important;
+}
+html[data-theme="dark"] :is(.home-redesign .primary-pill,.home-redesign .sermon-card-play,.player-big-button):hover:not(:disabled){
+  background:#000!important;color:#fff!important;filter:brightness(1.18);
+}
+html[data-theme="light"] :is(.home-redesign .primary-pill,.home-redesign .sermon-card-play,.player-big-button):hover:not(:disabled){
+  background:#fff!important;color:#171717!important;filter:brightness(.96);
+}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline-color:var(--accent)!important;
+}
