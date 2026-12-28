@@ -780,3 +780,67 @@ html[data-theme="light"] .br-shortcuts-popover{
 @media(prefers-reduced-motion:reduce){
  .br-top-search,.home-redesign .daily-verse-feature blockquote strong,.home-redesign .daily-verse-feature .section-kicker,.home-redesign .daily-verse-feature .verse-foot{animation:none!important}
 }
+
+
+/* Desktop: navigation is part of the brand/name bar, not a separate navigation strip. */
+@media (min-width:1024px){
+  .redesign-header{
+    display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+    justify-content:space-between!important;gap:clamp(18px,2.4vw,42px)!important;
+    min-height:82px!important;height:auto!important;padding-inline:clamp(22px,3.4vw,64px)!important;
+    background:var(--br-glass-dark,rgba(18,23,24,.66))!important;
+    border-bottom:1px solid var(--br-glass-edge,rgba(255,255,255,.22))!important;
+  }
+  .redesign-header-main{
+    display:flex!important;flex:1 1 auto!important;min-width:0!important;
+    flex-flow:row nowrap!important;align-items:center!important;
+    justify-content:flex-start!important;gap:clamp(22px,3vw,52px)!important;
+  }
+  .redesign-brand{flex:0 0 auto!important;white-space:nowrap!important}
+  .redesign-desktop-nav{
+    display:flex!important;flex:0 1 auto!important;min-width:0!important;
+    flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:clamp(4px,.65vw,12px)!important;margin:0!important;padding:0!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  .redesign-desktop-nav a{
+    display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+    min-height:42px!important;padding:8px clamp(8px,.8vw,13px)!important;
+    border-radius:999px!important;background:transparent!important;color:var(--text)!important;
+    font-size:clamp(12px,.86vw,15px)!important;font-weight:650!important;white-space:nowrap!important;
+  }
+  .redesign-desktop-nav a:hover,.redesign-desktop-nav a.active{
+    background:rgba(255,255,255,.12)!important;color:var(--text)!important;
+  }
+  .redesign-header-actions{flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;margin-left:auto!important}
+}
+@media (min-width:1024px) and (max-width:1190px){
+  .redesign-header{gap:12px!important;padding-inline:18px!important}
+  .redesign-header-main{gap:14px!important}
+  .redesign-desktop-nav{gap:0!important}
+  .redesign-desktop-nav a{padding-inline:7px!important;font-size:12px!important}
+  .redesign-desktop-nav a svg{width:15px!important;height:15px!important}
+}
+@media (max-width:1023px){
+  .redesign-header-main{display:flex!important;align-items:center!important;min-width:0!important}
+  .redesign-desktop-nav{display:none!important}
+}
+
+/* Light mode scripture: preserve the photographic layer while keeping readable dark text. */
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature{
+  background-color:#fff!important;
+  background-image:
+    linear-gradient(90deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.62) 52%,rgba(255,255,255,.28) 100%),
+    url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=92')!important;
+  background-repeat:no-repeat!important;background-size:cover!important;background-position:center 48%!important;
+  color:#171b19!important;
+}
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature blockquote,
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature blockquote strong,
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature .section-kicker,
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature .verse-foot,
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature .verse-foot strong,
+html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature .verse-foot span{
+  color:#171b19!important;text-shadow:0 1px 12px rgba(255,255,255,.28)!important;
+}
