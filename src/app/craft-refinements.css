@@ -985,3 +985,74 @@ html[data-theme="light"] .home-hero .primary-pill {
   .home-hero { margin-inline: 0 !important; border-radius: 0 !important; }
 }
 html[data-theme="light"] .home-hero { background-color: #ffffff !important; }
+
+
+/* Desktop navigation belongs in the header; the compact dock remains for touch layouts. */
+.redesign-desktop-nav {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.25vw, 22px);
+  min-width: 0;
+  margin-inline: auto;
+}
+.redesign-desktop-nav a,
+.redesign-desktop-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px clamp(9px, .9vw, 15px);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 clamp(12px, .88vw, 15px)/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.redesign-desktop-nav a:hover,
+.redesign-desktop-nav button:hover {
+  color: var(--text);
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+.redesign-desktop-nav a.active {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
+}
+.redesign-desktop-nav a:focus-visible,
+.redesign-desktop-nav button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .redesign-header {
+    min-height: 86px;
+    height: 86px !important;
+    gap: clamp(20px, 2.8vw, 52px);
+    padding-inline: clamp(28px, 5vw, 104px) !important;
+  }
+  .redesign-desktop-nav { display: flex !important; }
+  .redesign-header-actions { flex: 0 0 auto; }
+  .redesign-bottom-nav { display: none !important; }
+  .redesign-page-content { padding-top: 0 !important; }
+}
+@media (max-width: 1023px) {
+  .redesign-desktop-nav { display: none !important; }
+  .redesign-bottom-nav { display: flex !important; }
+}
+@media (min-width: 1600px) {
+  .redesign-header { min-height: 94px; height: 94px !important; }
+  .redesign-desktop-nav { gap: clamp(18px, 1.8vw, 32px); }
+  .redesign-desktop-nav a,
+  .redesign-desktop-nav button { font-size: clamp(13px, .85vw, 16px); min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .redesign-desktop-nav a,
+  .redesign-desktop-nav button { transition: none; }
+}
