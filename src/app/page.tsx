@@ -40,6 +40,10 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101211' : '#f3f1eb');
+  }, [theme]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -200,7 +204,7 @@ export default function HomePage() {
                 <p>Step into the live audio room whenever you are ready.</p>
                 <div className="brx-feature-status">
                   <span className={streamUrl ? 'is-ready' : 'is-pending'} />
-                  {streamUrl ? 'STREAM READY' : 'STREAM SETUP PENDING'}
+                  {streamUrl ? 'STREAM URL CONFIGURED' : 'STREAM SETUP PENDING'}
                 </div>
                 <button className="brx-text-link" onClick={() => choose('In His Presence')}>Go to In His Presence <ArrowUpRight size={16} /></button>
               </div>
@@ -222,7 +226,7 @@ export default function HomePage() {
                     <b>{playing ? 'Now playing' : 'Listen to In His Presence'}</b>
                     <small role="status">{status}</small>
                   </div>
-                  <span className={'brx-onair ' + (playing ? 'is-playing' : '')}><i />{playing ? 'PLAYING' : 'READY'}</span>
+                  <span className={'brx-onair ' + (playing ? 'is-playing' : '')}><i />{playing ? 'PLAYING' : streamUrl ? 'READY' : 'NOT CONFIGURED'}</span>
                   <button className="brx-expand-player" onClick={openPlayer} aria-label="Expand audio player">EXPAND</button>
                 </div>
                 <label className="brx-volume">
