@@ -5,6 +5,8 @@
   --text:#f2f0eb;
   --muted:#aaa8a1;
   --accent:#c3a36e;
+  --purple:var(--accent);
+  --purple-deep:var(--accent-strong);
   --accent-strong:#9b7948;
   --line:rgba(242,240,235,.12);
   --glass:rgba(25,26,28,.9);
@@ -17,6 +19,8 @@ html[data-theme=light]{
   --text:#272725;
   --muted:#6f706b;
   --accent:#96784e;
+  --purple:var(--accent);
+  --purple-deep:var(--accent-strong);
   --accent-strong:#755b37;
   --line:rgba(39,39,37,.13);
   --glass:rgba(255,254,250,.92);
@@ -150,7 +154,7 @@ html[data-theme=light] .redesign-header{background:rgba(255,254,250,.94);border-
 html[data-theme=light] .redesign-bottom-nav{background:rgba(255,254,250,.97);border-color:var(--line);box-shadow:0 8px 24px rgba(31,29,26,.1)}
 html[data-theme=light] .radio-mini-player{background:rgba(255,254,250,.97)!important;border-color:var(--line)!important;box-shadow:0 8px 24px rgba(31,29,26,.1)!important}
 html[data-theme=light] .radio-mini-mark,html[data-theme=light] .radio-mini-player button{background:rgba(150,120,78,.12)!important;color:#96784e!important}
-html[data-theme=light] .home-hero h1 em{color:#e2d6f1}
+html[data-theme=light] .home-hero h1 em{color:#e0cba5}
 html[data-theme=light] .admin-v2-hero{background:#fffefa}
 @media(max-width:640px){
   .home-redesign{padding-left:18px;padding-right:18px}
