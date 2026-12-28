@@ -65,7 +65,7 @@ export default function BroadcastSettings() {
     <form onSubmit={save}>
       <label htmlFor="radio-stream-url">Radio stream URL</label>
       <input id="radio-stream-url" type="url" inputMode="url" placeholder="https://stream.example.com/live.mp3" value={url} onChange={e=>setUrl(e.target.value)} autoComplete="url"/>
-      <label className="broadcast-live-toggle"><input type="checkbox" checked={isLive} onChange={e=>setIsLive(e.target.checked)} disabled={!url.trim()}/> I confirm a live programme is currently broadcasting</label>
+      <label className="broadcast-live-toggle squash-toggle"><input type="checkbox" checked={isLive} onChange={e=>setIsLive(e.target.checked)} disabled={!url.trim()}/> I confirm a live programme is currently broadcasting</label>
       <div className="broadcast-settings-actions">
         <button type="submit" disabled={busy}><Save size={15}/>{busy?'Saving…':'Save stream settings'}</button>
         {!previewing ? <button type="button" onClick={()=>void testStream()} disabled={!url.trim() || busy}><Play size={14}/> Test stream</button> : <button type="button" onClick={stopTest}><Pause size={14}/> Stop test</button>}
