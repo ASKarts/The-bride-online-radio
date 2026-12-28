@@ -1,18 +1,17 @@
-# Step 8 â€” Final QA status (December 22, 2026)
+# Step 8 QA â€” status record
 
-## Checks completed in this workspace
+This file is a test record, not a declaration that all checks passed.
 
-- Bible canon validation: PASS â€” 66 unique Protestant books, 39 Old Testament, 27 New Testament, 1,189 chapters.
-- TypeScript/TSX syntax transpilation: PASS â€” 11 source files, zero syntax diagnostics using the installed TypeScript compiler.
-- Archive integrity: PASS â€” final ZIP is checked after packaging.
-- eBible chapter URL pattern: manually confirmed for Genesis 1 in both World English Bible Updated and Akuapem Twi using the publisher-hosted chapter pages.
-- Translation safety: NIV and NKJV are now visibly disabled in the selector until valid publisher/provider licensing is supplied. The backend continues to reject unlicensed access.
-- Bible server requests now have a 12-second timeout and reject redirects.
-- Added `scripts/verify-live-bible.mjs` to probe every chapter in WEB and Akuapem Twi (2,378 chapter requests) from a network-enabled environment.
+## Checks required before release
+- `npm run build` completes successfully.
+- `npm run lint` completes successfully.
+- Supabase sign-in, callback, profile access and RLS behavior are tested with a real test account.
+- Role escalation is rejected for authenticated members.
+- Published content is publicly readable; draft content is not.
+- Radio state is controlled by the persisted broadcast setting and never inferred from stream URL presence.
+- Bible translations are hidden unless provider and licence checks pass.
+- PHOS is disabled until authenticated server-side access control and rate limiting are verified.
+- Small-screen and slow-network checks are completed.
 
-## Checks blocked / not passed
-
-- `npm install --no-audit --no-fund` timed out. The container cannot resolve `ebible.org` (DNS failure), so a full online chapter sweep and dependency installation cannot be run here.
-- `next build` and ESLint have not run because project dependencies could not be installed. A syntax transpilation check is not a substitute for a production build or type check.
-- Supabase cannot be integration-tested without a real project URL, anon key, and applied SQL migrations.
-- PHOS AI companion cannot be live-t¶»§q«^
+## Results
+Record date, commit, deployment, test device, route, expected result and observed result for each test. Do not mark an item PASS without an observed result. External integrations that could not be reached must be marked BLOCKED or NOT TESTED.
