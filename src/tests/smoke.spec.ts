@@ -74,7 +74,7 @@ test('light theme persists on the live player', async ({ page }) => {
   await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 5000 });
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('bride-theme'))).toBe('light');
-  await page.goto('/listen');
+  await page.goto('/listen', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.player-screen')).toBeVisible();
   expect(await page.locator('.player-screen').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
