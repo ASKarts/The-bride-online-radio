@@ -90,6 +90,7 @@ test('light theme uses its paired hero photography and neutral overlay', async (
   await page.goto('/');
   await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 5000 });
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   const hero = page.locator('.home-hero');
   const background = await hero.evaluate(el => getComputedStyle(el).backgroundImage);
   expect(background).toContain('photo-1500530855697-b586d89ba3ee');
