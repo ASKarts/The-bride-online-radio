@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import './redesign.css';
 import './brand-overrides.css';
 export const metadata:Metadata={
  title:'The Bride Online Radio',
