@@ -702,3 +702,27 @@ html[data-theme="light"] .br-auth-page { background: #ffffff !important; color: 
 }
 
 html[data-theme="light"] .player-screen { background: #ffffff !important; }
+
+
+/* More hub: one-column editorial list and strict mobile width containment. */
+.br-more-page, .br-more-group, .br-more-grid, .br-more-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.br-more-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+.br-more-card {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.br-more-card > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .br-more-page { width: calc(100% - 32px) !important; margin-inline: auto !important; }
+  .br-more-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .br-more-card { gap: 12px !important; padding: 16px !important; }
+  .br-more-card > div { flex: 1 1 0; }
+}
