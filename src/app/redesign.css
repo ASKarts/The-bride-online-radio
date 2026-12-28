@@ -375,7 +375,7 @@ html[data-theme="light"] .admin-v2-account{background:rgba(255,255,255,.8)}
 .radio-mini-open:focus-visible{outline:2px solid var(--purple);outline-offset:4px;border-radius:12px}
 
 /* Expanded In His Presence player remains inside the app shell and below its sticky header. */
-.player-screen{min-height:calc(100svh - 70px);padding:clamp(24px,5vw,64px) clamp(18px,4vw,48px) 125px;background:var(--bg);color:var(--text)}
+.player-screen{margin:0!important;min-height:calc(100svh - 70px);padding:clamp(24px,5vw,64px) clamp(18px,4vw,48px) 125px;background:var(--bg);color:var(--text)}
 .player-main{width:min(1120px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(260px,.9fr) minmax(300px,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .player-art-wrap{min-width:0}.player-art{position:relative;min-height:clamp(320px,48vw,560px);border-radius:28px;background-size:cover;background-position:center;overflow:hidden;box-shadow:var(--shadow)}
 .player-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,8,24,.82),transparent 62%)}
