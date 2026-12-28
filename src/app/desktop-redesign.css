@@ -145,3 +145,152 @@ img { max-width:100%; }
 @media (prefers-reduced-motion:reduce) {
   .redesign-header,.redesign-bottom-nav,.home-hero,.sermon-card,.br-more-card { transition:none!important; animation:none!important; }
 }
+
+
+/* Desktop navigation and true edge-to-edge responsive composition. */
+.redesign-desktop-nav{display:none}
+@media(min-width:1024px){
+  .redesign-header{display:grid!important;grid-template-columns:minmax(190px,auto) minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,56px);padding-inline:clamp(28px,4vw,76px)!important;min-height:88px!important;height:auto!important}
+  .redesign-desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,34px);min-width:0}
+  .redesign-desktop-nav a,.redesign-desktop-nav button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px clamp(9px,1vw,17px);border:0;border-radius:13px;background:transparent;color:var(--text);font-size:clamp(13px,.95vw,16px);font-weight:650;white-space:nowrap;transition:background .2s,color .2s}
+  .redesign-desktop-nav a:hover,.redesign-desktop-nav button:hover,.redesign-desktop-nav a.active{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
+  .redesign-desktop-nav button{cursor:pointer}
+  .redesign-bottom-nav{display:none!important}
+  .redesign-page-content{padding:0 0 64px!important;margin:0!important;width:100%!important;max-width:none!important}
+  .redesign-page-content.is-standalone{padding:0!important}
+  .home-redesign{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .home-hero{width:100%!important;height:calc(100svh - 88px)!important;min-height:680px!important;max-height:1120px;background-size:cover!important;background-position:center 48%!important;border-radius:0!important;margin:0!important}
+  .home-hero .hero-content{width:min(100%,1840px);padding-inline:clamp(56px,8vw,160px)!important}
+  .home-hero h1{font-size:clamp(76px,7.5vw,148px)!important}
+  .home-hero .hero-content>p{font-size:clamp(18px,1.35vw,24px)!important;max-width:760px}
+  .home-hero .primary-pill{min-height:64px!important;padding:18px 30px!important;font-size:clamp(14px,1vw,17px)!important}
+  .home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards,.redesign-footer{width:min(100% - 112px,1960px)!important}
+  .quick-action{min-height:140px!important}
+  .quick-action>span{width:76px!important;height:76px!important}
+  .quick-action svg{width:28px;height:28px}
+  .quick-action small{font-size:clamp(15px,1.05vw,19px)!important}
+  .sermon-card img{height:clamp(300px,26vw,500px)!important}
+  .sermon-card h3{font-size:clamp(20px,1.5vw,28px)!important}
+  .sermon-card>div{padding:clamp(20px,2vw,34px)!important}
+  .founder-banner{grid-template-columns:minmax(42%,.9fr) 1.1fr!important}
+  .founder-image{min-height:clamp(420px,38vw,700px)!important}
+  .founder-banner>div:last-child{padding:clamp(28px,4vw,72px)!important}
+  .founder-banner h2{font-size:clamp(30px,3vw,54px)!important}
+  .founder-banner p{font-size:clamp(15px,1.1vw,19px)!important}
+  .home-bottom-cards{gap:clamp(18px,2vw,34px)!important}
+  .bottom-feature{min-height:130px!important;padding:clamp(22px,2vw,36px)!important}
+  .bottom-feature h3{font-size:clamp(22px,1.7vw,32px)!important}
+  .bottom-feature p{font-size:clamp(13px,1vw,17px)!important}
+  .br-inner-page{width:min(100% - 112px,1760px)!important;max-width:none!important;padding:clamp(42px,5vw,84px) 0 120px!important}
+  .br-page-heading h1{font-size:clamp(54px,5.2vw,96px)!important}
+  .br-page-heading>p:last-child{font-size:clamp(16px,1.1vw,20px)!important;max-width:850px}
+  .br-more-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .br-more-card{display:flex!important;width:100%!important;min-height:112px!important;padding:clamp(22px,2vw,34px)!important;gap:20px!important}
+  .br-more-card h3,.br-more-card h2{font-size:clamp(20px,1.5vw,28px)!important}
+  .br-more-card p{font-size:clamp(14px,1vw,18px)!important}
+  .br-more-icon{width:60px!important;height:60px!important;flex-basis:60px!important}
+  .br-more-icon svg{width:26px;height:26px}
+  .br-more-group{margin-top:clamp(30px,3vw,52px)}
+}
+@media(min-width:1600px){
+  .redesign-header{min-height:96px!important}
+  .redesign-desktop-nav a,.redesign-desktop-nav button{font-size:17px}
+  .home-hero{height:calc(100svh - 96px)!important}
+  .home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards,.redesign-footer{width:min(100% - 160px,2200px)!important}
+}
+@media(max-width:1023px){.redesign-desktop-nav{display:none!important}}
+
+/* White theme: no black or charcoal page/panel surfaces. */
+html[data-theme="light"] body,
+html[data-theme="light"] .br-app-shell,
+html[data-theme="light"] .redesign-shell,
+html[data-theme="light"] .br-page-content,
+html[data-theme="light"] .redesign-page-content,
+html[data-theme="light"] .home-redesign,
+html[data-theme="light"] .home-section,
+html[data-theme="light"] .quick-actions,
+html[data-theme="light"] .schedule-section,
+html[data-theme="light"] .br-inner-page,
+html[data-theme="light"] .br-more-group,
+html[data-theme="light"] .br-more-page,
+html[data-theme="light"] .br-more-card,
+html[data-theme="light"] .sermon-card,
+html[data-theme="light"] .schedule-empty,
+html[data-theme="light"] .daily-verse,
+html[data-theme="light"] .founder-banner,
+html[data-theme="light"] .home-bottom-cards,
+html[data-theme="light"] .bottom-feature,
+html[data-theme="light"] .redesign-footer,
+html[data-theme="light"] .radio-mini-player,
+html[data-theme="light"] .br-push-drawer,
+html[data-theme="light"] .br-bottom-search,
+html[data-theme="light"] .br-shortcuts-popover,
+html[data-theme="light"] .br-boot-screen{
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#171b19!important;
+}
+html[data-theme="light"] .redesign-header{
+  background:rgba(255,255,255,.94)!important;
+  border-bottom:1px solid rgba(20,27,24,.12)!important;
+  color:#171b19!important;
+}
+html[data-theme="light"] .redesign-header .redesign-brand,
+html[data-theme="light"] .redesign-header .redesign-brand strong,
+html[data-theme="light"] .redesign-header .redesign-brand small,
+html[data-theme="light"] .redesign-desktop-nav a,
+html[data-theme="light"] .redesign-desktop-nav button,
+html[data-theme="light"] .redesign-header .icon-action,
+html[data-theme="light"] .br-more-card,
+html[data-theme="light"] .br-more-card h3,
+html[data-theme="light"] .br-more-card p,
+html[data-theme="light"] .section-top h2,
+html[data-theme="light"] .sermon-card h3,
+html[data-theme="light"] .bottom-feature h3,
+html[data-theme="light"] .daily-verse blockquote,
+html[data-theme="light"] .daily-verse .verse-foot,
+html[data-theme="light"] .redesign-footer,
+html[data-theme="light"] .redesign-footer strong{
+  color:#171b19!important;
+}
+html[data-theme="light"] .redesign-header .brand-symbol,
+html[data-theme="light"] .redesign-header .icon-action,
+html[data-theme="light"] .br-more-icon,
+html[data-theme="light"] .quick-action>span,
+html[data-theme="light"] .bottom-feature>span{
+  background:#f4f4f1!important;color:#80643c!important;border-color:rgba(30,35,31,.14)!important;
+}
+html[data-theme="light"] .daily-verse{
+  border:1px solid rgba(30,35,31,.12)!important;
+  box-shadow:0 14px 36px rgba(30,35,31,.06)!important;
+}
+html[data-theme="light"] .daily-verse .verse-kicker,
+html[data-theme="light"] .daily-verse .verse-foot>span{color:#6d716b!important}
+html[data-theme="light"] .home-hero{
+  background-image:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.72) 38%,rgba(255,255,255,.12) 100%),linear-gradient(0deg,rgba(255,255,255,.72),rgba(255,255,255,.02) 72%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2600&q=92')!important;
+  background-size:cover!important;background-position:center 48%!important;
+}
+html[data-theme="light"] .home-hero::before,
+html[data-theme="light"] .home-hero::after{background:transparent!important}
+html[data-theme="light"] .home-hero .hero-content,
+html[data-theme="light"] .home-hero .hero-content h1,
+html[data-theme="light"] .home-hero .hero-content p,
+html[data-theme="light"] .home-hero .hero-caption,
+html[data-theme="light"] .home-hero .live-label{color:#171b19!important;text-shadow:none!important}
+html[data-theme="light"] .home-hero .primary-pill{background:#171b19!important;color:#fff!important;border-color:#171b19!important}
+html[data-theme="light"] .sermon-card,
+html[data-theme="light"] .founder-banner,
+html[data-theme="light"] .bottom-feature{border-color:rgba(25,32,28,.12)!important;box-shadow:0 12px 34px rgba(25,32,28,.06)!important}
+html[data-theme="light"] .sermon-card img,
+html[data-theme="light"] .founder-image,
+html[data-theme="light"] .br-event-image,
+html[data-theme="light"] .br-sermon-thumb{filter:none!important}
+html[data-theme="light"] .radio-mini-player{border:1px solid rgba(25,32,28,.14)!important;box-shadow:0 12px 34px rgba(25,32,28,.1)!important}
+@media(max-width:1023px){
+  .home-hero{background-position:center!important}
+  .home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards,.redesign-footer{width:100%!important}
+  .home-section,.quick-actions,.daily-verse,.home-bottom-cards,.redesign-footer{padding-left:20px!important;padding-right:20px!important}
+  .founder-banner{border-radius:0!important}
+  .sermon-card img{height:clamp(220px,58vw,360px)!important}
+}
+@media(prefers-reduced-motion:reduce){.redesign-desktop-nav a,.redesign-desktop-nav button{transition:none!important}}
