@@ -16,7 +16,7 @@ const groups=[
     {href:'/giving',title:'Giving',description:'View official giving information when published.',Icon:HeartHandshake},
   ]},
   {title:'Your account',description:'Manage access to your personal account.',items:[
-    {href:'/login',title:'Sign in',description:'Access your account and personal features.',Icon:Settings},
+    {href:'/profile',title:'Your profile',description:'Manage your profile and account access.',Icon:Settings},
   ]},
 ];
 
