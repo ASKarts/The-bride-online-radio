@@ -175,3 +175,51 @@ test('desktop home hero fills the available screen width', async ({ page }) => {
   const fit = await page.locator('.sermon-card img').first().evaluate(el => getComputedStyle(el).objectFit);
   expect(fit).toBe('cover');
 });
+
+
+test('light mode contains no black page or section canvases', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 5000 });
+  await page.evaluate(() => localStorage.setItem('bride-theme', 'light'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const backgrounds = await page.locator('body, .br-app-shell, .br-page-content, .home-redesign, .quick-actions, .home-section, .daily-verse, .founder-banner, .home-bottom-cards').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  expect(backgrounds.every(value => value !== 'rgb(0, 0, 0)')).toBeTruthy();
+});
+
+test('desktop navigation is fixed below the header rather than at the bottom', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  const header = page.locator('.redesign-header');
+  const navBox = await nav.boundingBox();
+  const headerBox = await header.boundingBox();
+  expect(navBox).not.toBeNull();
+  expect(headerBox).not.toBeNull();
+  expect(navBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 1);
+  expect(navBox!.y).toBeLessThan(180);
+});
+
+test('More menu items are displayed one per row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/more');
+  const cards = page.locator('.br-more-card');
+  await expect(cards.first()).toBeVisible();
+  const boxes = await cards.evaluateAll(nodes => nodes.map(node => {
+    const rect = node.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width };
+  }));
+  for (let index = 1; index < boxes.length; index++) {
+    expect(boxes[index]!.y).toBeGreaterThan(boxes[index - 1]!.y);
+  }
+});
+
+test('desktop home hero spans the viewport and its image uses cover sizing', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const hero = page.locator('.home-hero');
+  const box = await hero.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.width).toBeGreaterThanOrEqual(1400);
+  expect(await hero.evaluate(el => getComputedStyle(el).backgroundSize)).toContain('cover');
+});
