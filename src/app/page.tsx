@@ -1,39 +1,301 @@
 'use client';
-import { useEffect,useRef,useState } from 'react';
-import { AudioLines,BookOpen,Headphones,Heart,Home,Menu,Moon,Pause,Play,Radio,Search,Sun,Volume2,Waves,X,ChevronRight,Sparkles } from 'lucide-react';
-import BibleReader from '@/components/BibleReader';
-type Section='Home'|'In His Presence'|'The Bible';
-const moods=[['Quiet worship','Rest in His presence','✧','lavender'],['Praise & celebration','Lift your voice','♫','rose'],['Prayer & reflection','Make room for stillness','☼','blue'],['Word & devotion','Grow deeper every day','✦','gold']];
-export default function HomePage(){
- const [section,setSection]=useState<Section>('Home'),[theme,setTheme]=useState<'dark'|'light'>('dark'),[menuOpen,setMenuOpen]=useState(false),[streamUrl,setStreamUrl]=useState(''),[playing,setPlaying]=useState(false),[status,setStatus]=useState('Your moment of worship starts here'),[volume,setVolume]=useState(.8),[query,setQuery]=useState('');
- const audio=useRef<HTMLAudioElement>(null);
- useEffect(()=>{const saved=localStorage.getItem('bride-theme');if(saved==='light'||saved==='dark')setTheme(saved);let alive=true;fetch('/api/broadcast',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(alive&&typeof d?.streamUrl==='string')setStreamUrl(d.streamUrl)}).catch(()=>{});return()=>{alive=false}},[]);
- useEffect(()=>{if(!menuOpen)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenuOpen(false)};const resize=()=>{if(window.innerWidth>900)setMenuOpen(false)};window.addEventListener('keydown',key);window.addEventListener('resize',resize);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',key);window.removeEventListener('resize',resize)}},[menuOpen]);
- const choose=(s:Section)=>{setSection(s);setMenuOpen(false);window.scrollTo({top:0,behavior:'smooth'})};
- const toggleTheme=()=>setTheme(v=>{const n=v==='dark'?'light':'dark';localStorage.setItem('bride-theme',n);return n});
- const togglePlay=async()=>{if(!audio.current)return;if(playing){audio.current.pause();setPlaying(false);setStatus('Paused · Come back whenever you are ready');return}if(!streamUrl){setStatus('The live stream is not configured yet. Please check back soon.');return}try{audio.current.volume=volume;await audio.current.play();setPlaying(true)}catch{setPlaying(false);setStatus('The stream could not start. Please try again.')}};
- const vol=(v:number)=>{setVolume(v);if(audio.current)audio.current.volume=v};
- return <main className="brx" data-theme={theme}>
- <audio ref={audio} src={streamUrl||undefined} preload="none" onPlaying={()=>{setPlaying(true);setStatus('Live now · In His Presence')}} onPause={()=>setPlaying(false)} onWaiting={()=>setStatus('Connecting to the live stream…')} onError={()=>{setPlaying(false);setStatus('Stream temporarily unavailable')}}/>
- <div className="brx-glow brx-glow-a"/><div className="brx-glow brx-glow-b"/>
- <aside id="brx-nav" className={'brx-sidebar '+(menuOpen?'is-open':'')}>
- <button className="brx-brand" onClick={()=>choose('Home')}><span className="brx-brand-mark"><Waves size={22}/></span><span><b>THE BRIDE</b><small>ONLINE RADIO</small></span><X className="brx-close" size={19}/></button>
- <div className="brx-nav-label">YOUR SANCTUARY</div><nav className="brx-nav">
- <button className={section==='Home'?'active':''} onClick={()=>choose('Home')}><Home size={18}/>Home</button>
- <button className={section==='In His Presence'?'active':''} onClick={()=>choose('In His Presence')}><Headphones size={18}/>In His Presence <i className="brx-dot"/></button>
- <button className={section==='The Bible'?'active':''} onClick={()=>choose('The Bible')}><BookOpen size={18}/>The Bible</button></nav>
- <div className="brx-sidebar-note"><Sparkles size={20}/><p>A quiet place for your faith to breathe.</p><small>LISTEN · READ · REFLECT</small></div></aside>
- {menuOpen&&<button className="brx-scrim" onClick={()=>setMenuOpen(false)} aria-label="Close navigation"/>}
- <div className="brx-main"><header className="brx-header"><button className="brx-icon brx-menu" onClick={()=>setMenuOpen(true)} aria-label="Open menu" aria-controls="brx-nav"><Menu size={20}/></button><div className="brx-crumb">THE BRIDE <span>/</span> {section.toUpperCase()}</div><div className="brx-actions"><label className="brx-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a moment..." aria-label="Search"/></label><button className="brx-icon" onClick={toggleTheme} aria-label="Toggle colour theme">{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button></div></header>
- {section==='The Bible'?<div className="brx-bible"><div className="brx-intro"><span className="brx-eyebrow">SCRIPTURE · WISDOM · LIFE</span><h1>Open the Word.<br/><em>Find your way.</em></h1><p>Read, search, bookmark, and spend time in Scripture.</p></div><BibleReader/></div>:
- section==='In His Presence'?<div className="brx-content"><section className="brx-listen"><div className="brx-listen-shade"/><div className="brx-listen-content"><span className="brx-eyebrow"><i className="brx-dot"/> THE BRIDE ONLINE RADIO PRESENTS</span><h1>In His<br/><em>Presence.</em></h1><p>Let the noise fade. Let your heart settle. Stay a little while in worship.</p><div className="brx-player"><button className="brx-play" onClick={()=>void togglePlay()} aria-label={playing?'Pause':'Play'}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button><div><b>{playing?'Now playing live':'Listen live'}</b><small>{status}</small></div><span className="brx-onair"><i/> ON AIR</span></div><label className="brx-volume"><Volume2 size={15}/><span>VOLUME</span><input type="range" min="0" max="1" step=".01" value={volume} onChange={e=>vol(Number(e.target.value))}/></label></div></section><div className="brx-quote"><span>A MOMENT FOR YOUR SOUL</span><blockquote>“Be still, and know that I am God.”</blockquote><small>PSALM 46:10</small></div></div>:
- <div className="brx-content">
- <section className="brx-welcome"><div><span className="brx-eyebrow">✦ A PLACE TO PAUSE</span><h1>Come as you are.<br/><em>Stay in His presence.</em></h1><p>A home for worship, the Word, and moments that bring you closer to God.</p><div className="brx-buttons"><button className="brx-primary" onClick={()=>choose('In His Presence')}><Play size={15} fill="currentColor"/> Listen live <ChevronRight size={15}/></button><button className="brx-secondary" onClick={()=>choose('The Bible')}><BookOpen size={16}/> Open the Bible</button></div></div><div className="brx-verse"><span>✦ TODAY'S SCRIPTURE</span><blockquote>“The Lord is my strength and my shield; my heart trusts in him.”</blockquote><small>PSALM 28:7</small></div></section>
- <section className="brx-cards"><article className="brx-card brx-radio-card"><span className="brx-pill"><i className="brx-dot"/> LIVE WORSHIP</span><small>THE STREAMING EXPERIENCE</small><h2>In His<br/><em>Presence.</em></h2><p>Continuous worship, encouragement, and a little space to breathe.</p><button onClick={()=>choose('In His Presence')}>Enter the listening room <ChevronRight size={16}/></button><AudioLines className="brx-wave" size={55}/></article><article className="brx-card brx-bible-card"><span className="brx-pill">THE WORD OF GOD</span><small>READ · SEARCH · REFLECT</small><h2>Rooted in<br/><em>the Word.</em></h2><p>Explore Scripture and carry its wisdom into every day.</p><button onClick={()=>choose('The Bible')}>Explore the Bible <ChevronRight size={16}/></button></article></section>
- <section className="brx-moments"><div className="brx-heading"><div><span className="brx-eyebrow">FIND YOUR MOMENT</span><h2>What does your soul <em>need today?</em></h2></div><span>01 — 04</span></div><div className="brx-moods">{moods.filter(m=>(m[0]+' '+m[1]).toLowerCase().includes(query.toLowerCase())).map(m=><button className={'brx-mood '+m[3]} key={m[0]} onClick={()=>choose('In His Presence')}><span>{m[2]}</span><b>{m[0]}</b><small>{m[1]}</small><ChevronRight size={16}/></button>)}</div></section>
- <section className="brx-community"><Heart size={19}/><div><b>More than a radio. A place to belong.</b><p>Listen with us. Grow in the Word. Keep your heart close to what matters.</p></div><Sparkles size={22}/></section></div>}
- <footer className="brx-footer"><span>© {new Date().getFullYear()} THE BRIDE ONLINE RADIO</span><span>MADE FOR MOMENTS THAT MATTER ✦</span></footer></div>
- <div className="brx-mini"><span className="brx-mini-icon"><Waves size={18}/></span><div><b>In His Presence</b><small>The Bride Online Radio</small></div><span className="brx-mini-live"><i/> LIVE</span><button onClick={()=>void togglePlay()} aria-label={playing?'Pause radio':'Play radio'}>{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</button></div>
- <nav className="brx-mobile-nav"><button className={section==='Home'?'active':''} onClick={()=>choose('Home')}><Home size={18}/>Home</button><button className={section==='In His Presence'?'active':''} onClick={()=>choose('In His Presence')}><Radio size={18}/>Listen</button><button className={section==='The Bible'?'active':''} onClick={()=>choose('The Bible')}><BookOpen size={18}/>Bible</button></nav>
- </main>
+
+import { useEffect, useRef, useState } from 'react';
+import {
+  AudioLines, Headphones, Home, Menu, Moon, Pause, Play, Radio,
+  Sun, Volume2, Waves, X, ArrowUpRight,
+} from 'lucide-react';
+
+type Section = 'Home' | 'In His Presence';
+
+export default function HomePage() {
+  const [section, setSection] = useState<Section>('Home');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [streamUrl, setStreamUrl] = useState('');
+  const [playing, setPlaying] = useState(false);
+  const [status, setStatus] = useState('Checking stream availability…');
+  const [volume, setVolume] = useState(0.8);
+  const [expanded, setExpanded] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('bride-theme');
+    if (saved === 'light' || saved === 'dark') setTheme(saved);
+    let alive = true;
+    fetch('/api/broadcast', { cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!alive) return;
+        if (typeof data?.streamUrl === 'string' && data.streamUrl.trim()) {
+          setStreamUrl(data.streamUrl);
+          setStatus('The stream is ready when you are.');
+        } else {
+          setStatus('The stream is not configured yet.');
+        }
+      })
+      .catch(() => { if (alive) setStatus('Stream details are temporarily unavailable.'); });
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setExpanded(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [expanded]);
+
+  const choose = (next: Section) => {
+    setSection(next);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    document.documentElement.style.setProperty('--wipe-x', String(rect.left + rect.width / 2) + 'px');
+    document.documentElement.style.setProperty('--wipe-y', String(rect.top + rect.height / 2) + 'px');
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const update = () => {
+      setTheme(next);
+      localStorage.setItem('bride-theme', next);
+    };
+    const viewDocument = document as Document & { startViewTransition?: (callback: () => void) => unknown };
+    if (viewDocument.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      viewDocument.startViewTransition(update);
+    } else {
+      update();
+    }
+  };
+
+  const togglePlay = async () => {
+    if (!audio.current) return;
+    if (playing) {
+      audio.current.pause();
+      setPlaying(false);
+      setStatus('Playback paused.');
+      return;
+    }
+    if (!streamUrl) {
+      setStatus('The live stream is not configured yet.');
+      return;
+    }
+    try {
+      audio.current.volume = volume;
+      await audio.current.play();
+    } catch {
+      setPlaying(false);
+      setStatus('The stream could not start. Please try again.');
+    }
+  };
+
+  const changeVolume = (next: number) => {
+    setVolume(next);
+    if (audio.current) audio.current.volume = next;
+  };
+
+  const openPlayer = () => setExpanded(true);
+  const onPlayerKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openPlayer();
+    }
+  };
+
+  return (
+    <main className="brx" data-theme={theme}>
+      <audio
+        ref={audio}
+        src={streamUrl || undefined}
+        preload="none"
+        onPlaying={() => { setPlaying(true); setStatus('Playing · In His Presence'); }}
+        onPause={() => setPlaying(false)}
+        onWaiting={() => setStatus('Connecting to the stream…')}
+        onEnded={() => { setPlaying(false); setStatus('Playback ended.'); }}
+        onError={() => { setPlaying(false); setStatus('The stream is temporarily unavailable.'); }}
+      />
+
+      <aside id="brx-nav" className={'brx-sidebar ' + (menuOpen ? 'is-open' : '')} aria-label="Main navigation">
+        <button className="brx-brand" onClick={() => choose('Home')} aria-label="The Bride Online Radio home">
+          <span className="brx-brand-mark"><Waves size={21} strokeWidth={1.7} /></span>
+          <span><b>THE BRIDE</b><small>ONLINE RADIO</small></span>
+          <X className="brx-close" size={19} />
+        </button>
+        <div className="brx-nav-label">EXPLORE</div>
+        <nav className="brx-nav">
+          <button className={section === 'Home' ? 'active' : ''} onClick={() => choose('Home')} aria-current={section === 'Home' ? 'page' : undefined}>
+            <Home size={18} strokeWidth={1.7} /> Home
+          </button>
+          <button className={section === 'In His Presence' ? 'active' : ''} onClick={() => choose('In His Presence')} aria-current={section === 'In His Presence' ? 'page' : undefined}>
+            <Headphones size={18} strokeWidth={1.7} /> In His Presence
+            {playing && <i className="brx-dot" aria-label="Audio playing" />}
+          </button>
+        </nav>
+        <div className="brx-sidebar-note">
+          <span className="brx-sidebar-rule" />
+          <p>A place to pause, listen, and return to what matters.</p>
+          <small>THE BRIDE ONLINE RADIO</small>
+        </div>
+        <div className="brx-sidebar-foot">WORSHIP · REFLECTION · PRESENCE</div>
+      </aside>
+
+      {menuOpen && <button className="brx-scrim" onClick={() => setMenuOpen(false)} aria-label="Close navigation" />}
+
+      <div className="brx-main">
+        <header className={'brx-header ' + (scrolled ? 'is-scrolled' : '')}>
+          <button className="brx-icon brx-menu" onClick={() => setMenuOpen(true)} aria-label="Open navigation" aria-controls="brx-nav" aria-expanded={menuOpen}>
+            <Menu size={20} />
+          </button>
+          <div className="brx-crumb">THE BRIDE <span>/</span> {section.toUpperCase()}</div>
+          <div className="brx-actions">
+            <span className="brx-header-note">A SPACE TO LISTEN</span>
+            <button className="brx-icon brx-theme-toggle" onClick={toggleTheme} aria-label={'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode'}>
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
+        </header>
+
+        {section === 'Home' ? (
+          <div className="brx-home">
+            <section className="brx-welcome">
+              <div className="brx-welcome-copy">
+                <span className="brx-eyebrow"><i /> THE BRIDE ONLINE RADIO</span>
+                <h1>Make room for<br /><em>His presence.</em></h1>
+                <p>Worship, reflection, and a moment to be still. Come in, settle down, and listen.</p>
+                <div className="brx-buttons">
+                  <button className="brx-primary" onClick={() => choose('In His Presence')}>
+                    <Play size={15} fill="currentColor" /> Enter the listening room <ArrowUpRight size={16} />
+                  </button>
+                </div>
+              </div>
+              <div className="brx-hero-caption">
+                <span>01 — LISTEN</span>
+                <span>THE BRIDE ONLINE RADIO</span>
+              </div>
+            </section>
+
+            <section className="brx-home-feature" aria-labelledby="home-listen-title">
+              <div className="brx-feature-image" role="img" aria-label="Sunlight falling across a quiet worship space" />
+              <div className="brx-feature-copy">
+                <span className="brx-eyebrow">THE LISTENING EXPERIENCE</span>
+                <h2 id="home-listen-title">In His <em>Presence.</em></h2>
+                <p>Step into the live audio room whenever you are ready.</p>
+                <div className="brx-feature-status">
+                  <span className={streamUrl ? 'is-ready' : 'is-pending'} />
+                  {streamUrl ? 'STREAM READY' : 'STREAM SETUP PENDING'}
+                </div>
+                <button className="brx-text-link" onClick={() => choose('In His Presence')}>Go to In His Presence <ArrowUpRight size={16} /></button>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="brx-content">
+            <section className="brx-listen">
+              <div className="brx-listen-shade" />
+              <div className="brx-listen-content">
+                <span className="brx-eyebrow"><i /> THE BRIDE ONLINE RADIO PRESENTS</span>
+                <h1>In His<br /><em>Presence.</em></h1>
+                <p>Let the noise fade. Take a moment to listen, reflect, and be still.</p>
+                <div
+                  className="brx-player"
+                  role="button"
+                  tabIndex={0}
+                  onClick={openPlayer}
+                  onKeyDown={onPlayerKeyDown}
+                  aria-label="Open expanded audio player"
+                >
+                  <button className="brx-play" onClick={event => { event.stopPropagation(); void togglePlay(); }} aria-label={playing ? 'Pause stream' : 'Play stream'}>
+                    {playing ? <Pause fill="currentColor" size={19} /> : <Play fill="currentColor" size={19} />}
+                  </button>
+                  <div className="brx-player-copy">
+                    <b>{playing ? 'Now playing' : 'Listen to In His Presence'}</b>
+                    <small role="status">{status}</small>
+                  </div>
+                  <span className={'brx-onair ' + (playing ? 'is-playing' : '')}><i />{playing ? 'PLAYING' : 'READY'}</span>
+                  <span className="brx-expand-hint">EXPAND</span>
+                </div>
+                <label className="brx-volume">
+                  <Volume2 size={15} />
+                  <span>VOLUME</span>
+                  <input aria-label="Stream volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={event => changeVolume(Number(event.target.value))} />
+                </label>
+              </div>
+            </section>
+            <div className="brx-listen-foot">
+              <span>THE BRIDE ONLINE RADIO</span>
+              <span>LISTEN AT YOUR OWN PACE</span>
+            </div>
+          </div>
+        )}
+
+        <footer className="brx-footer">
+          <span>© {new Date().getFullYear()} THE BRIDE ONLINE RADIO</span>
+          <span>WORSHIP · REFLECTION · PRESENCE</span>
+        </footer>
+      </div>
+
+      {playing && (
+        <div
+          className="brx-mini"
+          role="button"
+          tabIndex={0}
+          onClick={openPlayer}
+          onKeyDown={onPlayerKeyDown}
+          aria-label="Open expanded audio player"
+        >
+          <span className="brx-mini-icon"><AudioLines size={19} /></span>
+          <div className="brx-mini-copy"><b>In His Presence</b><small>THE BRIDE ONLINE RADIO</small></div>
+          <span className="brx-mini-live"><i /> PLAYING</span>
+          <button onClick={event => { event.stopPropagation(); void togglePlay(); }} aria-label="Pause radio"><Pause size={16} fill="currentColor" /></button>
+        </div>
+      )}
+
+      <nav className="brx-mobile-nav" aria-label="Mobile navigation">
+        <button className={section === 'Home' ? 'active' : ''} onClick={() => choose('Home')} aria-current={section === 'Home' ? 'page' : undefined}><Home size={18} />Home</button>
+        <button className={section === 'In His Presence' ? 'active' : ''} onClick={() => choose('In His Presence')} aria-current={section === 'In His Presence' ? 'page' : undefined}><Radio size={18} />Listen</button>
+      </nav>
+
+      {expanded && (
+        <div className="brx-expanded-player" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setExpanded(false); }}>
+          <section className="brx-expanded-panel" role="dialog" aria-modal="true" aria-labelledby="expanded-player-title">
+            <button className="brx-expanded-close" onClick={() => setExpanded(false)} aria-label="Close expanded player"><X size={20} /></button>
+            <span className="brx-eyebrow"><i /> THE BRIDE ONLINE RADIO</span>
+            <div className="brx-expanded-art"><Waves size={38} strokeWidth={1.2} /></div>
+            <p className="brx-expanded-label">NOW LISTENING</p>
+            <h2 id="expanded-player-title">In His <em>Presence.</em></h2>
+            <p className="brx-expanded-status" role="status">{status}</p>
+            <button className="brx-expanded-play" onClick={() => void togglePlay()} aria-label={playing ? 'Pause stream' : 'Play stream'}>
+              {playing ? <Pause size={21} fill="currentColor" /> : <Play size={21} fill="currentColor" />}
+            </button>
+            <label className="brx-expanded-volume"><Volume2 size={16} /><input aria-label="Expanded player volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={event => changeVolume(Number(event.target.value))} /></label>
+          </section>
+        </div>
+      )}
+    </main>
+  );
 }
