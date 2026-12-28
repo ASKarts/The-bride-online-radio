@@ -1,24 +1,28 @@
-# The Bride Online Radio â€” Milestone 5
+# The Bride Online Radio
 
-## Authentication and Supabase foundation
-- Supabase browser and server clients using `@supabase/ssr`.
-- Session-refresh middleware.
-- Email/password sign-up and sign-in screen at `/login`.
-- Password-free email magic-link sign-in.
-- Auth callback route at `/auth/callback`.
-- SQL schema for private user profiles, owner-only Row Level Security policies, and profile creation trigger.
-- Environment template for Supabase URL and anon key.
+Next.js 15, React 19 and Supabase application for The Bride of Christ.
 
-## Configure Supabase
-1. Create a Supabase project.
-2. In Supabase SQL Editor, run `supabase/schema.sql`.
+## Local setup
+1. Use Node.js 20 or later.
+2. Install dependencies with `npm ci` (or `npm install` if no lockfile is present).
 3. Copy `.env.example` to `.env.local`.
-4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` using the project's API settings.
-5. In Supabase Authentication > URL Configuration, set the Site URL to your development/production origin and add `<origin>/auth/callback` to Redirect URLs.
-6. Run `npm install` and `npm run dev`.
-7. Open `/login` to create an account or sign in.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+5. Run `npm run dev` and open the local URL.
 
-Never put the Supabase service-role key in a `NEXT_PUBLIC_` variable or browser code. The anon/publishable key is intended for client use when Row Level Security is correctly configured.
+## Database
+- New Supabase projects: review and apply `supabase/schema.sql`.
+- Existing project: apply the ordered SQL migrations in `supabase/migrations`; do not replace a live schema with a bootstrap file.
+- The live project has profiles, broadcast settings, sermons, programme schedule, events, announcements, daily verses, prayer requests and community posts.
+- Public content is visible only when published. Admin/editor operations are protected by RLS.
+- Profile role changes are reserved for trusted server/database administration. Authenticated members may update only their display name, avatar URL and bio.
 
-## Current scope and verification
-This milestone supplies the auth foundation and database schema. It does not yet connect every saved item or prayer/community record to a user account, and it does not yet add a profile editor to the main dashboard. Those integrations remain part of later milestones. No Supabase project credential¶»§q«^
+## Secrets
+Only the Supabase URL and anon/publishable key belong in browser-exposed `NEXT_PUBLIC_` variables. Service-role keys, AI provider keys and other privileged credentials must remain server-side. Never commit secrets.
+
+## Content integrity
+No sample sermons, events, testimonials, verses, founder biography or statistics are seeded. The church team must supply and approve the real content before publication.
+
+## Checks
+- `npm run build` â€” production build.
+- `npm run lint` â€” ESLint.
+- `npm run qa:live-bible` â€” canon metadata and live Genesis 1 endpoint smoke checks.
