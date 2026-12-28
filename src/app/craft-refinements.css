@@ -384,3 +384,149 @@ html[data-theme=light] .player-title>span,html[data-theme=light] .br-page-headin
 html[data-theme=light] .br-more-card{border-color:var(--line)!important;box-shadow:var(--shadow)!important}
 html[data-theme=light] .br-more-card:hover{border-color:rgba(150,120,78,.32)!important;box-shadow:var(--shadow)!important}
 html[data-theme=dark] .br-more-card:hover{border-color:rgba(195,163,110,.35)!important}
+
+
+/* Interaction system: hierarchy comes from surfaces, not an accent hue. */
+:root{
+ --accent:var(--text);
+ --accent-strong:var(--text);
+ --purple:var(--text);
+ --purple-deep:var(--text);
+ --modern-accent:var(--text);
+ --gold-text:var(--text);
+ --line:rgba(242,240,235,.14);
+}
+html[data-theme=light]{
+ --accent:var(--text);
+ --accent-strong:var(--text);
+ --purple:var(--text);
+ --purple-deep:var(--text);
+ --modern-accent:var(--text);
+ --gold-text:var(--text);
+ --line:rgba(39,39,37,.16);
+}
+/* Retire bronze/lavender treatments: selected state is a raised surface. */
+.brand-symbol,.radio-mini-mark,.radio-mini-player button,
+.br-data-icon,.br-form-icon,.br-more-icon,.admin-tool-icon,.admin-v2-account-icon,.admin-section-icon,
+.br-auth-mark,.admin-v2-role-dot,.nav-expand-button{
+ background:var(--surface)!important;color:var(--text)!important;
+ border:1px solid var(--line)!important;box-shadow:none!important;
+}
+.primary-pill,.player-big-button,.sermon-card-play,.br-gold-btn,.br-form-card button,
+.br-auth-tabs button.active,.br-auth-submit{
+ background:var(--text)!important;color:var(--bg)!important;
+ border:1px solid transparent!important;box-shadow:none!important;
+}
+.br-auth-input:focus-within,.admin-content-list article:focus-within,
+.admin-tool-card:hover,.admin-section-link:hover,.br-more-card:hover{
+ border-color:var(--text)!important;box-shadow:none!important;
+}
+.admin-v2-hero{background:var(--surface)!important}
+.daily-verse{background:var(--surface)!important;border:1px solid var(--line)!important}
+body{background:var(--bg)!important}
+html[data-theme=light] .admin-v2-hero{background:var(--surface)!important}
+html[data-theme=light] .player-title>span,
+html[data-theme=light] .br-page-heading h1 em{color:var(--text)!important}
+.admin-v2-live-chip,.br-auth-magic{color:var(--text)!important;border-color:var(--line)!important}
+.admin-content-tabs button.active:before{background:var(--text)!important}
+.admin-checkbox-field input[type=checkbox]:checked{accent-color:var(--text)!important}
+.player-wave i{background:var(--muted)!important}
+.player-art-wrap{background:radial-gradient(circle,var(--surface),transparent 70%)!important}
+.br-sermon-thumb:after{background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 42%,rgba(0,0,0,.08))!important}
+
+/* Same-element player expansion; no route change for the compact control. */
+.radio-mini-player{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 42px 42px!important;
+ grid-template-rows:auto!important;
+ align-items:center!important;
+ transition:width .24s cubic-bezier(.2,.8,.2,1),min-height .24s cubic-bezier(.2,.8,.2,1),padding .24s ease,border-radius .24s ease,background .2s ease!important;
+ transform:translateX(-50%);
+}
+.radio-mini-player.is-expanded{
+ min-height:122px!important;
+ padding:13px 14px!important;
+ grid-template-rows:auto auto!important;
+ border-radius:20px!important;
+ background:var(--surface)!important;
+}
+.radio-mini-player .radio-mini-open{grid-column:1;grid-row:1}
+.radio-mini-player>button:not(.radio-mini-open){grid-row:1}
+.radio-mini-player .radio-mini-expand-hint{
+ font-size:9px;letter-spacing:.12em;color:var(--muted);
+ opacity:.65;transition:opacity .18s ease;
+}
+.radio-mini-details{
+ grid-column:1/-1;grid-row:2;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:12px 2px 1px;margin-top:8px;border-top:1px solid var(--line);
+ animation:player-details-in .2s ease both;
+}
+.radio-mini-details>span{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.radio-mini-details a{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--text);text-decoration:none}
+@keyframes player-details-in{from{opacity:0;filter:blur(4px);transform:translateY(5px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+
+/* Crossfade icon states with a restrained blur; pulse only after successful activation. */
+button, a{ -webkit-tap-highlight-color:transparent}
+button svg,a svg{transition:opacity .16s ease,filter .16s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
+button:active svg{transform:scale(.94)}
+button:active{transition:transform .12s ease}
+button:focus-visible,a:focus-visible{
+ outline:2px solid var(--text)!important;outline-offset:3px!important;
+}
+.redesign-bottom-nav a,.redesign-bottom-nav>button{
+ min-height:48px;min-width:44px;
+ transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.redesign-bottom-nav a.active{
+ color:var(--text)!important;background:var(--surface)!important;
+ border-radius:13px;
+}
+.redesign-bottom-nav a.active:before{display:none!important}
+.redesign-bottom-nav button:active,.redesign-bottom-nav a:active{transform:scale(.96)}
+.radio-mini-player>button:not(.radio-mini-open):active,
+.br-auth-submit:active,.primary-pill:active{animation:confirm-pulse .24s ease}
+@keyframes confirm-pulse{50%{transform:scale(.94)}}
+
+/* Reveal navigation surfaces with a mask; focus remains on the active task. */
+.br-drawer-backdrop{animation:drawer-backdrop-in .18s ease both}
+.br-push-drawer{
+ animation:drawer-mask-in .26s cubic-bezier(.2,.8,.2,1) both;
+ transform-origin:right center;
+}
+@keyframes drawer-mask-in{from{clip-path:inset(0 0 0 100%);opacity:.7;filter:blur(3px)}to{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0)}}
+@keyframes drawer-backdrop-in{from{opacity:0}to{opacity:1}}
+
+/* Horizontal rails: native scroll, contained edge resistance and no forced carousel. */
+.sermon-rail,.quick-actions-grid,.home-horizontal-rail{
+ overscroll-behavior-inline:contain;
+ scroll-snap-type:x proximity;
+ scrollbar-width:none;
+}
+.sermon-rail::-webkit-scrollbar,.home-horizontal-rail::-webkit-scrollbar{display:none}
+.sermon-card{scroll-snap-align:start}
+@supports(overscroll-behavior-inline:contain){
+ .sermon-rail{overscroll-behavior-inline:contain}
+}
+
+/* Fitts: reachable controls; Hick: keep primary navigation visually quiet. */
+.icon-action,.nav-search-button,.nav-expand-button,
+.radio-mini-player>button:not(.radio-mini-open){
+ min-width:44px;min-height:44px;
+}
+.redesign-bottom-nav{touch-action:pan-x}
+.redesign-bottom-nav span{white-space:nowrap}
+.br-push-drawer a{min-height:48px;display:flex;align-items:center;justify-content:space-between}
+.redesign-header-actions{gap:8px}
+.radio-mini-player .radio-mini-open{min-height:48px!important}
+@media(max-width:699px){
+ .radio-mini-player.is-expanded{width:calc(100vw - 20px)!important;min-height:126px!important}
+ .radio-mini-details{flex-wrap:wrap}
+ .radio-mini-details>span:first-child{display:none}
+}
+@media(min-width:700px){
+ .radio-mini-player.is-expanded{width:min(560px,calc(100vw - 64px))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
