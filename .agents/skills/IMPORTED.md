@@ -18,6 +18,21 @@ Project-local agent guidance for The Bride Online Radio. These files are availab
 | Transitions Polish | `transitions-polish/SKILL.md` | https://github.com/Jakubantalik/transitions.dev/tree/main/skills/transitions-polish |
 | Transitions Design System | `transitions-ds/SKILL.md` | https://github.com/Jakubantalik/transitions.dev |
 
+## Newly added references
+
+
+| Taste Skill | `design-taste-frontend/SKILL.md` | https://github.com/Leonxlnx/taste-skill |
+| UI/UX Pro Max | `ui-ux-pro-max/SKILL.md` | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |
+| Design Motion Principles | `design-motion-principles/SKILL.md` plus workflows and core references | https://github.com/kylezantos/design-motion-principles |
+| Design MD Chrome blueprint | `design-md-chrome/DESIGN.md` | https://github.com/bergside/design-md-chrome |
+
+### Import scope and limitations
+
+- Taste Skill: the main skill instructions are vendored. Its Node-based scripts, browser-check gate, style reference library, and supporting assets are not included, so the complete Taste Skill toolkit is not installed in this repository.
+- UI/UX Pro Max: the main skill instructions are vendored. Its searchable datasets and Python search scripts are not included; use the upstream repository for those resources before relying on its data-driven search workflow.
+- Design Motion Principles: the main instructions, Create workflow, motion cookbook, accessibility guide, and creation-gotchas checklist are vendored. Audit workflow and other designer/performance references remain upstream.
+- Design MD Chrome is a Chrome extension, not an agent skill. Only its reusable DESIGN.md skill-authoring blueprint is copied here; the browser extension itself is not installed or bundled.
+
 ## DialKit reference
 
 DialKit is a development-time tuning library, not an agent skill. Its upstream README and API reference are copied into `dialkit/`. It has **not** been installed as an app dependency or wired into the UI.

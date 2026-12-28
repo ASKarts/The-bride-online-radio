@@ -1,7 +1,7 @@
 # Agent instructions — The Bride Online Radio
 
 ## Product guardrails
-- Preserve the existing product identity and purple accent system unless the user explicitly requests a change.
+- Preserve the current charcoal/chalk/champagne product identity. Do not reintroduce the former purple identity unless the user explicitly requests it.
 - Keep the experience responsive across phones, tablets, laptops, desktops, and TV-sized displays.
 - Do not invent sermons, events, testimonials, verses, statistics, or church announcements. Use approved content only.
 - Keep Bible integration paused unless explicitly requested.
@@ -55,3 +55,10 @@ For interface changes, review:
 - Run the package manager's existing lint, type-check, tests, and production build scripts where available.
 - Report exactly what was run and what was not verified. Do not claim physical-device or browser QA unless actually performed.
 - Avoid broad dependency changes for visual-only work.
+
+
+## Additional design references
+- **Taste Skill** — distinctive art direction, image selection, responsive composition, and browser-check methodology. Local guide: `.agents/skills/design-taste-frontend/SKILL.md`. Its companion scripts/assets are not vendored.
+- **UI/UX Pro Max** — design-system reasoning, responsive patterns, accessibility, and stack-specific UI guidance. Local guide: `.agents/skills/ui-ux-pro-max/SKILL.md`. Search datasets/scripts are not vendored.
+- **Design Motion Principles** — purposeful motion creation and reduced-motion/performance safeguards. Local guide: `.agents/skills/design-motion-principles/SKILL.md`.
+- **Design MD Chrome** — use its `.agents/skills/design-md-chrome/DESIGN.md` blueprint when authoring or updating this repository's design-system documentation. The Chrome extension itself is not part of this app.
