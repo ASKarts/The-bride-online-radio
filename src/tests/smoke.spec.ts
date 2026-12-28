@@ -55,10 +55,10 @@ test('light mode has no black structural canvases', async ({ page }) => {
   expect(backgrounds.every(value => value !== 'rgb(0, 0, 0)')).toBeTruthy();
 });
 
-test('homepage displays Revelation 22:7 in the King James Version', async ({ page }) => {
+test('homepage displays Revelation 22:16 in the King James Version', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Revelation 22:7')).toBeVisible();
-  await expect(page.getByText(/Behold, I come quickly: blessed is he that keepeth/)).toBeVisible();
+  await expect(page.getByText('Revelation 22:16')).toBeVisible();
+  await expect(page.getByText(/I Jesus have sent mine angel to testify unto you these things in the churches./)).toBeVisible();
   await expect(page.getByText('King James Version')).toBeVisible();
 });
 
