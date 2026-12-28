@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth}
 body{font-feature-settings:"ss01" on,"cv11" on}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{
-  outline:2px solid var(--accent,#8f7bea);
+  outline:2px solid var(--accent,#ffffff);
   outline-offset:3px;
 }
 .redesign-header{
