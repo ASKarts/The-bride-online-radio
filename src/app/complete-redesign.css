@@ -3,7 +3,7 @@
 
 :root {
   color-scheme: dark;
-  --br-bg: #050505;
+  --br-bg: #000000;
   --br-surface: #0d0d0d;
   --br-surface-raised: #171717;
   --br-surface-high: #222222;
@@ -13,7 +13,7 @@
   --br-line: rgba(255,255,255,.14);
   --br-line-strong: rgba(255,255,255,.26);
   --br-accent: #ffffff;
-  --br-accent-contrast: #050505;
+  --br-accent-contrast: #000000;
   --br-glass: rgba(12,12,12,.78);
   --br-glass-strong: rgba(8,8,8,.92);
   --br-shadow: 0 24px 80px rgba(0,0,0,.42);
@@ -700,3 +700,5 @@ html[data-theme="light"] .br-auth-page { background: #ffffff !important; color: 
     transform: none !important;
   }
 }
+
+html[data-theme="light"] .player-screen { background: #ffffff !important; }
