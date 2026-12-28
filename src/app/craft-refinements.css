@@ -1,0 +1,168 @@
+/* Craft pass: preserve the existing app structure; remove decorative noise. */
+:root{
+  --bg:#111213;
+  --surface:#1a1b1d;
+  --text:#f2f0eb;
+  --muted:#aaa8a1;
+  --purple:#a995ca;
+  --purple-deep:#77628f;
+  --line:rgba(242,240,235,.12);
+  --glass:rgba(25,26,28,.9);
+  --shadow:0 10px 28px rgba(0,0,0,.18);
+  --modern-accent:#a995ca;
+}
+html[data-theme=light]{
+  --bg:#f4f2ed;
+  --surface:#fffefa;
+  --text:#272725;
+  --muted:#6f706b;
+  --purple:#79658f;
+  --purple-deep:#625171;
+  --line:rgba(39,39,37,.13);
+  --glass:rgba(255,254,250,.92);
+  --shadow:0 8px 24px rgba(31,29,26,.07);
+  --gold-text:#79658f;
+  color-scheme:light;
+}
+html,body,.redesign-shell{background:var(--bg);color:var(--text)}
+.redesign-header{
+  height:68px;
+  padding-inline:clamp(18px,4vw,52px);
+  background:var(--glass);
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:blur(12px);
+}
+.redesign-header.is-compact{height:58px;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.brand-symbol{background:var(--purple);border-radius:10px;color:#fff}
+.redesign-bottom-nav{
+  width:min(430px,calc(100vw - 28px));
+  background:rgba(26,27,29,.96);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+  backdrop-filter:blur(14px);
+}
+.redesign-bottom-nav a.active,.nav-search-button{color:var(--purple)!important}
+.redesign-bottom-nav a.active:before{background:rgba(169,149,202,.12);animation:none}
+.radio-mini-player{
+  background:rgba(27,28,30,.97)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:14px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(14px)!important;
+}
+.radio-mini-mark,.radio-mini-player button{
+  background:rgba(169,149,202,.14)!important;
+  color:var(--purple)!important;
+  border:1px solid rgba(169,149,202,.2)!important;
+}
+.home-redesign{width:min(1120px,100%);max-width:1120px;padding:0 clamp(18px,4vw,42px) 130px}
+.home-hero{
+  height:clamp(430px,58vw,650px);
+  margin:0 calc(-1 * clamp(18px,4vw,42px));
+  border-radius:0;
+  box-shadow:none;
+  background-position:center 44%;
+  animation:none;
+}
+.home-hero:after{display:none}
+.home-hero .hero-content{max-width:620px;padding:clamp(28px,5vw,64px)}
+.home-hero h1{font-size:clamp(52px,7.5vw,88px);line-height:.98;letter-spacing:-.045em}
+.home-hero h1 em{color:#c7b7df}
+.home-hero .hero-content>p{max-width:390px;font-size:14px;line-height:1.75}
+.home-hero .live-label{font-size:9px;letter-spacing:.17em}
+.home-hero .live-label i{animation:none;box-shadow:none}
+.primary-pill{
+  border-radius:8px;
+  background:var(--purple);
+  color:#17151b;
+  box-shadow:none;
+  transition:background .18s ease,transform .18s ease;
+}
+.primary-pill:hover{background:#c0addc;transform:translateY(-1px)}
+.quick-actions{padding:26px 0 34px}
+.quick-actions-grid{max-width:720px;margin:0 auto;gap:16px}
+.quick-action>span{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--purple);box-shadow:none;
+}
+.quick-action small{color:var(--muted);font-size:11px}
+.home-section{padding-top:38px}
+.section-top{margin-bottom:18px}
+.section-top h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.025em}
+.section-top>a,.founder-banner a,.bottom-feature>svg{color:var(--purple)}
+.sermon-rail{perspective:none;padding:2px 0 14px;margin-right:0}
+.sermon-card{
+  width:clamp(220px,27vw,260px);flex-basis:clamp(220px,27vw,260px);
+  border-radius:12px;box-shadow:none;transform:none;filter:none;opacity:1;
+  transition:border-color .18s ease,transform .18s ease;
+}
+.sermon-card:hover,.sermon-card:focus-visible{transform:translateY(-2px);filter:none;opacity:1;box-shadow:none}
+.sermon-card-play{background:var(--purple);box-shadow:none}
+.founder-banner{
+  border-radius:14px;box-shadow:none;
+  grid-template-columns:minmax(180px,34%) 1fr;
+}
+.founder-banner h2{font-size:clamp(21px,2.6vw,28px)}
+.home-bottom-cards{gap:12px}
+.bottom-feature{border-radius:12px;box-shadow:none;background:var(--surface)}
+.bottom-feature>span{border-radius:10px;background:rgba(169,149,202,.12);color:var(--purple)}
+.redesign-footer{border-color:var(--line)}
+/* Admin: clear hierarchy and quiet surfaces instead of layered neon cards. */
+.admin-v2-hero{
+  border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+.admin-v2-hero h1,.admin-v2-section-head h2{letter-spacing:-.035em}
+.admin-v2-role,.admin-v2-broadcast,.admin-v2-account{
+  border-radius:12px;background:var(--surface);box-shadow:none;
+}
+.admin-v2-role-dot{background:var(--purple);box-shadow:none}
+.admin-tool-grid{gap:10px}
+.admin-tool-card{
+  border-radius:12px;background:var(--surface);box-shadow:none;
+  padding:17px;border-color:var(--line);
+  transition:border-color .18s ease,background .18s ease;
+}
+.admin-tool-card:hover{transform:none;border-color:var(--purple);box-shadow:none}
+.admin-tool-icon,.admin-v2-account-icon{
+  border-radius:10px;background:rgba(169,149,202,.12);color:var(--purple)
+}
+.admin-v2-live-chip{border-color:var(--line);color:var(--purple)}
+/* Keep motion purposeful: no parallax, scroll blur, odometers or decorative list choreography. */
+.home-hero .hero-content,.home-hero .hero-caption,.admin-odometer,
+.sermon-card,.admin-content-list article,.admin-toast,.admin-toast-check circle,
+.admin-toast-check path{animation:none!important}
+.home-hero .hero-content,.home-hero .hero-caption{transform:none!important;opacity:1!important}
+.sermon-card{filter:none!important}
+.admin-content-list article{cursor:default;touch-action:auto}
+.admin-content-list article:hover{box-shadow:none}
+.admin-content-list article.is-dragging,.admin-content-list article.is-swiped{transform:none!important}
+.admin-content-list.is-refreshing article:after{display:none}
+.admin-toast-stack .admin-toast{margin-top:7px;transform:none;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+html[data-theme=light] .redesign-header{background:rgba(255,254,250,.94);border-bottom:1px solid var(--line);box-shadow:none}
+html[data-theme=light] .redesign-bottom-nav{background:rgba(255,254,250,.97);border-color:var(--line);box-shadow:0 8px 24px rgba(31,29,26,.1)}
+html[data-theme=light] .radio-mini-player{background:rgba(255,254,250,.97)!important;border-color:var(--line)!important;box-shadow:0 8px 24px rgba(31,29,26,.1)!important}
+html[data-theme=light] .radio-mini-mark,html[data-theme=light] .radio-mini-player button{background:rgba(121,101,143,.1)!important;color:#79658f!important}
+html[data-theme=light] .home-hero h1 em{color:#e2d6f1}
+html[data-theme=light] .admin-v2-hero{background:#fffefa}
+@media(max-width:640px){
+  .home-redesign{padding-left:18px;padding-right:18px}
+  .home-hero{height: min(76svh,620px);min-height:480px;margin-inline:-18px}
+  .home-hero .hero-content{padding:26px 22px 70px}
+  .home-hero h1{font-size:clamp(48px,13vw,68px)}
+  .quick-actions-grid{gap:8px}
+  .quick-action>span{width:48px;height:48px}
+  .home-section{padding-top:32px}
+  .founder-banner{grid-template-columns:34% 1fr;border-radius:12px}
+  .home-bottom-cards{grid-template-columns:1fr}
+  .sermon-card{width:225px;flex-basis:225px}
+}
+@media(min-width:1500px){.home-redesign{max-width:1240px}.home-hero{height:680px}}
+@media(prefers-reduced-motion:reduce){.primary-pill,.sermon-card,.admin-tool-card{transition:none!important}}
