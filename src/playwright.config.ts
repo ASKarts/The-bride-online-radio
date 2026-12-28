@@ -27,6 +27,7 @@ export default defineConfig({
         hasTouch: true,
       },
     },
+    { name: 'chromium-tv', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
   ],
   webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
     command: 'npm run dev',
