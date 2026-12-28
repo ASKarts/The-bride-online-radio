@@ -8,6 +8,7 @@ import './account.css';
 import './craft-refinements.css';
 import './desktop-redesign.css';
 import './taste-refinements.css';
+import './complete-redesign.css';
 import { AppShell } from '@/components/AppShell';
 import { RadioProvider } from '@/components/RadioProvider';
 export const metadata: Metadata = {title:'The Bride Online Radio',description:'Worship, teaching and encouragement from The Bride Online Radio.',applicationName:'The Bride Online Radio'};
