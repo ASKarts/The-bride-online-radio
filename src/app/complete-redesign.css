@@ -652,12 +652,13 @@ html[data-theme="light"] .br-auth-page { background: #ffffff !important; color: 
 @media (min-width: 1024px) {
   .redesign-header {
     display: grid !important;
-    grid-template-columns: minmax(190px,auto) minmax(0,1fr) auto !important;
+    grid-template-columns: minmax(0,1fr) auto !important;
     gap: clamp(16px,2vw,38px) !important;
     min-height: 82px !important;
     padding-inline: clamp(28px,4vw,76px) !important;
   }
-  .redesign-desktop-nav { display: flex !important; justify-content: center; }
+  .redesign-header-main { display: flex; align-items: center; gap: clamp(16px,2.4vw,42px); min-width: 0; }
+  .redesign-desktop-nav { display: flex !important; justify-content: center; flex: 1; min-width: 0; }
   .redesign-bottom-nav { display: none !important; }
   .redesign-page-content { padding: 0 0 64px !important; }
   .home-hero { min-height: min(900px,calc(100svh - 82px)) !important; height: min(900px,calc(100svh - 82px)) !important; }
