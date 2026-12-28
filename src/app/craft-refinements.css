@@ -336,3 +336,51 @@ html[data-theme=light]{
 @media(prefers-reduced-motion:reduce){
   .radio-mini-mark.is-playing,.radio-mini-player *,.redesign-bottom-nav *{animation:none!important;transition:none!important}
 }
+
+
+/* Remove legacy purple literals from older component layers, including admin and auth. */
+:root{--purple:var(--accent);--purple-deep:var(--accent-strong);--modern-accent:var(--accent)}
+html[data-theme=light]{--purple:var(--accent);--purple-deep:var(--accent-strong);--modern-accent:var(--accent)}
+.daily-verse{
+  background:linear-gradient(125deg,#39413b 0%,#202b28 100%)!important;
+  box-shadow:none!important;
+}
+body{background:radial-gradient(ellipse at 8% 18%,rgba(195,163,110,.08),transparent 34%),radial-gradient(ellipse at 92% 56%,rgba(85,105,91,.08),transparent 38%),var(--bg)!important}
+.primary-pill{box-shadow:none!important}
+.nav-expand-button{background:rgba(195,163,110,.12)!important;color:var(--accent)!important}
+.br-data-icon,.br-form-icon,.br-more-icon,.admin-tool-icon,.admin-v2-account-icon,.admin-section-icon{
+  background:rgba(195,163,110,.13)!important;color:var(--accent)!important;
+}
+.br-auth-mark{background:rgba(195,163,110,.14)!important;color:#d5bd91!important;border-color:rgba(195,163,110,.24)!important}
+.br-auth-tabs button.active,.br-auth-submit{
+  background:linear-gradient(110deg,#d8c19a,#b28e5b)!important;color:#201d17!important;box-shadow:none!important;
+}
+.br-auth-input:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(195,163,110,.13)!important}
+.br-auth-magic{color:var(--accent)!important;border-color:var(--line)!important}
+.admin-v2-hero{
+  background:linear-gradient(135deg,var(--surface),rgba(195,163,110,.07))!important;
+  box-shadow:none!important;
+}
+html[data-theme=light] .admin-v2-hero{background:linear-gradient(135deg,#fffefa,#eee8dc)!important}
+.admin-v2-role-dot{background:var(--accent)!important;box-shadow:0 0 0 5px rgba(195,163,110,.13)!important}
+.admin-tool-card:hover,.admin-section-link:hover{border-color:rgba(195,163,110,.42)!important;box-shadow:none!important;transform:none!important}
+.admin-v2-live-chip{border-color:rgba(195,163,110,.3)!important;color:var(--accent)!important}
+.admin-content-tabs button.active:before,.broadcast-live-toggle.squash-toggle input:checked{
+  background:linear-gradient(110deg,#d8c19a,#b28e5b)!important;border-color:#b28e5b!important;
+}
+.admin-primary-button.is-progressing{background:rgba(195,163,110,.2)!important}
+.admin-skeleton-list i{background:linear-gradient(100deg,var(--surface) 20%,rgba(195,163,110,.12) 38%,var(--surface) 56%)!important}
+.admin-checkbox-field input[type=checkbox]:checked{background:#b28e5b!important}
+.admin-content-list article:focus-within{border-color:rgba(195,163,110,.42)!important}
+.admin-list-tools .admin-search-toggle[aria-expanded=true]{background:rgba(195,163,110,.14)!important}
+.admin-content-list article.is-dragging{box-shadow:0 18px 38px rgba(0,0,0,.24),0 0 0 1px rgba(195,163,110,.3)!important}
+.sermon-card-play{box-shadow:none!important}
+.br-sermon-thumb:after{background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 36%,rgba(195,163,110,.1))!important}
+.player-art-wrap{background:radial-gradient(circle,rgba(195,163,110,.18),transparent 68%)!important}
+.player-art{box-shadow:0 18px 48px rgba(0,0,0,.22)!important}
+.player-wave i{background:rgba(195,163,110,.45)!important}
+.player-big-button{background:linear-gradient(135deg,#d8c19a,#b28e5b)!important;color:#201d17!important;box-shadow:none!important}
+html[data-theme=light] .player-title>span,html[data-theme=light] .br-page-heading h1 em{color:var(--accent)!important}
+html[data-theme=light] .br-more-card{border-color:var(--line)!important;box-shadow:var(--shadow)!important}
+html[data-theme=light] .br-more-card:hover{border-color:rgba(150,120,78,.32)!important;box-shadow:var(--shadow)!important}
+html[data-theme=dark] .br-more-card:hover{border-color:rgba(195,163,110,.35)!important}
