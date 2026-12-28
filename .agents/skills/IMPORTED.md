@@ -14,7 +14,8 @@ Project-local agent guidance for The Bride Online Radio. These files are availab
 | Better UI | `better-ui/SKILL.md` | https://github.com/jakubkrehel/skills/tree/main/skills/better-ui |
 | Interface Design | `interface-design/SKILL.md` | https://github.com/Dammyjay93/interface-design |
 | Design Review | `design-review/SKILL.md` | https://github.com/Dammyjay93/interface-design (design-review command) |
-| Transitions Polish | `transitions-polish/SKILL.md` | https://github.com/Jakubantalik/transitions.dev |
+| Transitions.dev core | `transitions-dev/SKILL.md` | https://github.com/Jakubantalik/transitions.dev/tree/main/skills/transitions-dev |
+| Transitions Polish | `transitions-polish/SKILL.md` | https://github.com/Jakubantalik/transitions.dev/tree/main/skills/transitions-polish |
 | Transitions Design System | `transitions-ds/SKILL.md` | https://github.com/Jakubantalik/transitions.dev |
 
 ## DialKit reference
