@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {Check,Plus,RefreshCw,Trash2,UploadCloud,FileAudio,Image as ImageIcon} from 'lucide-react';
 import {createClient} from '@/lib/supabase/client';
 
-type Kind='sermons'|'schedule'|'events'|'announcements'|'prayer_requests'|'community_posts';
+export type Kind='sermons'|'schedule'|'events'|'announcements'|'prayer_requests'|'community_posts';
 type Field={name:string;label:string;type?:string;required?:boolean;wide?:boolean};
 const kinds:{id:Kind;label:string;fields:Field[]}[]=[
 {id:'sermons',label:'Sermons',fields:[{name:'title',label:'Message title',required:true},{name:'speaker',label:'Speaker'},{name:'series',label:'Series'},{name:'scripture_reference',label:'Scripture reference'},{name:'audio_url',label:'Sermon audio file',type:'file-audio',wide:true},{name:'image_url',label:'Sermon cover image',type:'file-image',wide:true},{name:'duration_seconds',label:'Duration (seconds)',type:'number'},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
@@ -15,8 +15,8 @@ const kinds:{id:Kind;label:string;fields:Field[]}[]=[
 {id:'community_posts',label:'Community moderation',fields:[]}
 ];
 
-export default function AdminContentManager(){
- const [kind,setKind]=useState<Kind>('sermons');
+export default function AdminContentManager({initialKind='sermons'}:{initialKind?:Kind}){
+ const [kind,setKind]=useState<Kind>(initialKind);
  const [items,setItems]=useState<any[]>([]);
  const [form,setForm]=useState<Record<string,any>>({is_published:false,timezone:'Africa/Accra'});
  const [status,setStatus]=useState('');
