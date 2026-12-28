@@ -1,6 +1,5 @@
 'use client';
 import {useCallback,useEffect,useState,useRef,type FormEvent} from 'react';
-import Link from 'next/link';
 import {Check,Plus,RefreshCw,Trash2,UploadCloud,FileAudio,Image as ImageIcon,Search,X} from 'lucide-react';
 import {createClient} from '@/lib/supabase/client';
 
