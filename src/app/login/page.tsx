@@ -9,6 +9,7 @@ export default function LoginPage(){
  const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [name,setName]=useState('');
  const [notice,setNotice]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [showPassword,setShowPassword]=useState(false);
  const [awaitingCode,setAwaitingCode]=useState(false);const [otp,setOtp]=useState('');
+ const continueUrl=()=>{const next=new URLSearchParams(window.location.search).get('next');return '/auth/continue'+(next&&next.startsWith('/')&&!next.startsWith('//')?'?next='+encodeURIComponent(next):'')};
  async function submit(event:FormEvent){
   event.preventDefault();setBusy(true);setError('');setNotice('');
   try{
@@ -17,7 +18,7 @@ export default function LoginPage(){
     const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{display_name:name.trim()}}});
     if(error)throw error;
     if(!data.session){setAwaitingCode(true);setNotice('We sent a 6-digit verification code to your email. Enter it below to activate your account.');}
-    else window.location.href='/auth/continue';
+    else window.location.href=continueUrl();
    }else{
     const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
     if(error)throw error;window.location.href='/auth/continue';
@@ -41,7 +42,7 @@ export default function LoginPage(){
  }
  async function magic(){
   setBusy(true);setError('');setNotice('');
-  try{const {error}=await createClient().auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:`${window.location.origin}/auth/callback`}});if(error)throw error;setNotice('A secure sign-in link has been sent if the address is eligible. Check your inbox.');}
+  try{const {error}=await createClient().auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:`${window.location.origin}/auth/callback?next=${encodeURIComponent(new URLSearchParams(window.location.search).get('next')||'/profile')}`}});if(error)throw error;setNotice('A secure sign-in link has been sent if the address is eligible. Check your inbox.');}
   catch(e){setError(e instanceof Error?e.message:'Could not send sign-in link.')}
   finally{setBusy(false)}
  }
