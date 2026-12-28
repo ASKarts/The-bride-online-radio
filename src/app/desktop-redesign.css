@@ -844,3 +844,169 @@ html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature 
 html[data-theme="light"] .home-redesign section.daily-verse.daily-verse-feature .verse-foot span{
   color:#171b19!important;text-shadow:0 1px 12px rgba(255,255,255,.28)!important;
 }
+
+
+/* Editorial responsive composition: full-bleed imagery, true desktop scale, and white-only light surfaces. */
+:root{
+  --layout-unit:8px;
+  --type-display:clamp(3.25rem,7.2vw,8.75rem);
+  --type-heading:clamp(2rem,3.2vw,3.75rem);
+  --type-body:clamp(1rem,1.12vw,1.2rem);
+}
+.home-redesign .home-hero{
+  position:relative!important;
+  width:100vw!important;max-width:none!important;
+  margin-inline:calc(50% - 50vw)!important;
+  min-height:clamp(600px,84svh,1120px)!important;
+  height:clamp(600px,84svh,1120px)!important;
+  border-radius:0!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  background-repeat:no-repeat!important;
+  overflow:hidden!important;
+}
+.home-redesign .home-hero .hero-content{
+  width:min(100% - 64px,1900px)!important;
+  min-height:100%!important;
+  margin-inline:auto!important;
+  padding:clamp(72px,10vh,150px) 0 clamp(100px,12vh,170px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:flex-start!important;
+}
+.home-redesign .home-hero h1{
+  max-width:11ch!important;
+  font-size:var(--type-display)!important;
+  line-height:.91!important;
+  letter-spacing:-.055em!important;
+}
+.home-redesign .home-hero .hero-content>p{
+  max-width:48ch!important;font-size:var(--type-body)!important;line-height:1.65!important;
+}
+.home-redesign .home-hero .hero-caption{
+  width:min(100% - 64px,1900px)!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;font-size:clamp(10px,.8vw,13px)!important;
+}
+.home-redesign .quick-actions,.home-redesign .home-section,.home-redesign .daily-verse,
+.home-redesign .founder-banner,.home-redesign .home-bottom-cards,.home-redesign .redesign-footer{
+  width:min(100% - 64px,1800px)!important;margin-inline:auto!important;
+}
+.home-redesign .home-section{padding-block:clamp(40px,5vw,88px)!important}
+.home-redesign .section-top h2{font-size:var(--type-heading)!important;line-height:1.05!important}
+.home-redesign .sermon-card img,.home-redesign .founder-image,
+.home-redesign .br-event-image,.home-redesign .br-sermon-thumb{
+  display:block!important;width:100%!important;height:100%!important;min-height:clamp(260px,30vw,520px)!important;
+  object-fit:cover!important;object-position:center!important;
+}
+.home-redesign .sermon-card{overflow:hidden!important}
+.home-redesign .founder-banner{min-height:clamp(360px,42vw,680px)!important}
+.home-redesign .founder-image{min-height:100%!important;background-size:cover!important;background-position:center!important}
+.home-redesign img{object-fit:cover!important;object-position:center!important}
+@media(min-width:1024px){
+  .redesign-header{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:clamp(24px,3vw,64px)!important;padding-inline:clamp(32px,5vw,96px)!important;min-height:92px!important}
+  .redesign-header-main{display:flex!important;align-items:center!important;gap:clamp(28px,4vw,80px)!important;min-width:0!important;flex:1!important}
+  .redesign-desktop-nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,1.3vw,24px)!important;flex:1!important}
+  .redesign-desktop-nav a{font-size:clamp(14px,1vw,17px)!important;padding:12px clamp(10px,1.1vw,20px)!important;min-height:50px!important}
+  .redesign-header-actions{flex:0 0 auto!important;gap:12px!important}
+  .redesign-bottom-nav{display:none!important}
+  .redesign-page-content{padding:0 0 72px!important}
+  .home-redesign .home-hero{height:calc(100svh - 92px)!important;min-height:700px!important;max-height:1180px!important}
+  .home-redesign .quick-actions-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(18px,2.2vw,40px)!important}
+  .home-redesign .quick-action{min-height:clamp(124px,12vw,190px)!important;padding:clamp(24px,2.5vw,44px)!important}
+  .home-redesign .quick-action>span{width:clamp(58px,5vw,82px)!important;height:clamp(58px,5vw,82px)!important}
+  .home-redesign .quick-action small{font-size:clamp(15px,1.1vw,20px)!important}
+  .home-redesign .sermon-rail{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(20px,2vw,36px)!important}
+  .home-redesign .sermon-card img{height:clamp(300px,26vw,480px)!important}
+  .home-redesign .home-bottom-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}
+  .br-more-grid{display:flex!important;flex-direction:column!important;gap:16px!important}
+  .br-more-card{width:100%!important;min-height:clamp(100px,8vw,136px)!important}
+}
+@media(min-width:1600px){
+  .redesign-header{min-height:104px!important;padding-inline:clamp(64px,6vw,120px)!important}
+  .home-redesign .home-hero{height:calc(100svh - 104px)!important}
+  .home-redesign .home-section,.home-redesign .quick-actions,.home-redesign .daily-verse,
+  .home-redesign .founder-banner,.home-redesign .home-bottom-cards,.home-redesign .redesign-footer{
+    width:min(100% - 160px,2200px)!important
+  }
+}
+@media(max-width:1023px){
+  .home-redesign .home-hero{width:100%!important;margin-inline:0!important;height:clamp(560px,82svh,900px)!important}
+  .home-redesign .home-hero .hero-content{width:calc(100% - 48px)!important;padding-block:64px 100px!important}
+  .home-redesign .home-hero .hero-caption{width:calc(100% - 48px)!important}
+  .home-redesign .quick-actions,.home-redesign .home-section,.home-redesign .daily-verse,
+  .home-redesign .founder-banner,.home-redesign .home-bottom-cards,.home-redesign .redesign-footer{
+    width:100%!important;margin-inline:0!important
+  }
+  .home-redesign .sermon-card img{height:clamp(240px,58vw,380px)!important}
+  .home-redesign .founder-image{min-height:320px!important}
+}
+@media(max-width:640px){
+  .home-redesign .home-hero{min-height:clamp(540px,80svh,760px)!important;height:clamp(540px,80svh,760px)!important}
+  .home-redesign .home-hero .hero-content{width:calc(100% - 40px)!important}
+  .home-redesign .home-hero .hero-caption{width:calc(100% - 40px)!important}
+}
+/* Light mode is a warm white canvas. Photo-led sections stay photographic with a pale wash, never black panels. */
+html[data-theme="light"] body,
+html[data-theme="light"] .br-app-shell,
+html[data-theme="light"] .redesign-shell,
+html[data-theme="light"] .br-page-content,
+html[data-theme="light"] .redesign-page-content,
+html[data-theme="light"] .home-redesign,
+html[data-theme="light"] .home-section,
+html[data-theme="light"] .quick-actions,
+html[data-theme="light"] .daily-verse,
+html[data-theme="light"] .founder-banner,
+html[data-theme="light"] .home-bottom-cards,
+html[data-theme="light"] .bottom-feature,
+html[data-theme="light"] .br-inner-page,
+html[data-theme="light"] .br-more-page,
+html[data-theme="light"] .br-more-group,
+html[data-theme="light"] .br-more-card,
+html[data-theme="light"] .sermon-card,
+html[data-theme="light"] .schedule-empty,
+html[data-theme="light"] .redesign-footer,
+html[data-theme="light"] .br-boot-screen,
+html[data-theme="light"] .br-push-drawer,
+html[data-theme="light"] .br-bottom-search,
+html[data-theme="light"] .br-shortcuts-popover{
+  background:#fffdf7!important;background-color:#fffdf7!important;color:#242720!important;
+}
+html[data-theme="light"] .home-redesign .home-hero{
+  background-image:linear-gradient(90deg,rgba(255,253,247,.94) 0%,rgba(255,253,247,.76) 38%,rgba(255,253,247,.10) 100%),linear-gradient(0deg,rgba(255,253,247,.48),rgba(255,253,247,0) 62%),url("https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=2400&q=92")!important;
+  background-size:cover!important;background-position:center 48%!important;
+}
+html[data-theme="light"] .home-redesign .home-hero:before,
+html[data-theme="light"] .home-redesign .home-hero:after{background:transparent!important}
+html[data-theme="light"] .home-redesign .home-hero .hero-content,
+html[data-theme="light"] .home-redesign .home-hero h1,
+html[data-theme="light"] .home-redesign .home-hero p,
+html[data-theme="light"] .home-redesign .home-hero .hero-caption,
+html[data-theme="light"] .home-redesign .home-hero .live-label{color:#242720!important;text-shadow:none!important}
+html[data-theme="light"] .home-redesign .home-hero .primary-pill{
+  background:#8b7045!important;color:#fffdf7!important;border-color:#8b7045!important;
+}
+html[data-theme="light"] .daily-verse{
+  background-image:linear-gradient(90deg,rgba(255,253,247,.96),rgba(255,253,247,.78) 62%,rgba(255,253,247,.42)),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=90")!important;
+  background-size:cover!important;background-position:center!important;
+}
+html[data-theme="light"] .daily-verse blockquote,
+html[data-theme="light"] .daily-verse .verse-foot,
+html[data-theme="light"] .daily-verse .section-kicker{color:#242720!important}
+html[data-theme="light"] .radio-mini-player{background:#fffdf7!important;color:#242720!important}
+html[data-theme="light"] .radio-mini-player *{color:#242720!important}
+html[data-theme="light"] .br-push-drawer a,
+html[data-theme="light"] .br-bottom-search *,
+html[data-theme="light"] .br-shortcuts-popover *{color:#242720!important}
+html[data-theme="light"] .redesign-header{background:rgba(255,253,247,.94)!important;color:#242720!important}
+html[data-theme="light"] .redesign-header .redesign-brand,
+html[data-theme="light"] .redesign-header .redesign-brand strong,
+html[data-theme="light"] .redesign-header .redesign-brand small,
+html[data-theme="light"] .redesign-desktop-nav a,
+html[data-theme="light"] .redesign-header .icon-action{color:#242720!important}
+html[data-theme="light"] .redesign-header .icon-action{background:#f2f0e8!important}
+html[data-theme="light"] .br-boot-mark{background:#f2f0e8!important;color:#80643c!important}
+html[data-theme="light"] .br-boot-progress{background:#e4e1d7!important}
+html[data-theme="light"] .br-boot-progress i{background:#8b7045!important}
+@media(prefers-reduced-motion:reduce){
+  .home-redesign .home-hero,.home-redesign .sermon-card,.home-redesign .quick-action,
+  .redesign-header,.redesign-desktop-nav a{animation:none!important;transition:none!important}
+}
