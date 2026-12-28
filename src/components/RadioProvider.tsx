@@ -109,7 +109,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
     };
 
     void refreshBroadcast();
-    refreshTimer = setInterval(() => { void refreshBroadcast(); }, 60_000);
+    refreshTimer = setInterval(() => { void refreshBroadcast(); }, 15_000);
     const refreshOnFocus = () => { if (document.visibilityState === 'visible') void refreshBroadcast(); };
     window.addEventListener('focus', refreshOnFocus);
     document.addEventListener('visibilitychange', refreshOnFocus);
