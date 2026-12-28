@@ -9,7 +9,7 @@ export default function LoginPage(){
  const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [name,setName]=useState('');
  const [notice,setNotice]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [showPassword,setShowPassword]=useState(false);
  const [awaitingCode,setAwaitingCode]=useState(false);const [otp,setOtp]=useState('');
- const continueUrl=()=>{const next=new URLSearchParams(window.location.search).get('next');return '/auth/continue'+(next&&next.startsWith('/')&&!next.startsWith('//')?'?next='+encodeURIComponent(next):'')};
+ const continueUrl=()=>{const next=new URLSearchParams(window.location.search).get('next');return '/auth/continue'+(next&&next.startsWith('/')&&!next.startsWith('//')&&!next.includes('\\')?'?next='+encodeURIComponent(next):'')};
  async function submit(event:FormEvent){
   event.preventDefault();setBusy(true);setError('');setNotice('');
   try{
