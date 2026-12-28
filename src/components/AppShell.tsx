@@ -54,13 +54,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       document.documentElement.style.colorScheme='dark';
     }
   },[]);
-  const toggleTheme=()=>{
+  const toggleTheme=(event:React.MouseEvent<HTMLButtonElement>)=>{
     const next=theme==='dark'?'light':'dark';
-    setTheme(next);
-    document.documentElement.dataset.theme=next;
-    document.documentElement.style.colorScheme=next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',next==='dark'?'#0B0814':'#FAF8F4');
-    try { localStorage.setItem('bride-theme',next); } catch {}
+    const button=event.currentTarget.getBoundingClientRect();
+    const x=button.left+button.width/2;
+    const y=button.top+button.height/2;
+    const root=document.documentElement;
+    root.style.setProperty('--theme-wipe-x',x+'px');
+    root.style.setProperty('--theme-wipe-y',y+'px');
+    const doc=document as Document&{startViewTransition?:(callback:()=>void)=>{finished:Promise<void>}};
+    const apply=()=>{setTheme(next);root.dataset.theme=next;root.style.colorScheme=next;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',next==='dark'?'#0B0814':'#FAF8F4');try{localStorage.setItem('bride-theme',next)}catch{}};
+    if(doc.startViewTransition){doc.startViewTransition(apply)}else{root.dataset.themeWipe='active';apply();window.setTimeout(()=>delete root.dataset.themeWipe,650)}
   };
   const immersive=pathname==='/listen';
   const showLivePlayer=radio.isLive && !hideNav && !immersive && ['/', '/schedule', '/sermons'].includes(pathname);
