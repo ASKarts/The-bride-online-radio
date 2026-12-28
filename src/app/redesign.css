@@ -213,3 +213,61 @@ html[data-theme="light"] .br-auth-bottom{color:#625A78}
 
 /* Step 2: accessible live-stream retry control. */
 .player-retry-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 18px;padding:11px 17px;border:1px solid rgba(233,185,73,.45);border-radius:999px;background:rgba(233,185,73,.1);color:var(--text);font:600 12px/1.2 inherit;cursor:pointer}.player-retry-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+
+/* Visual system concepts: hierarchy, 8-point rhythm, editorial type, full-bleed imagery, glass and ambient light. */
+:root{
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:40px;--space-6:48px;--space-7:56px;--space-8:64px;
+  --type-display:clamp(3.5rem,10vw,7rem);--type-h1:clamp(2.25rem,5.5vw,3.5rem);--type-h2:clamp(1.75rem,4vw,2.75rem);--type-body:1rem;--type-small:.8125rem;
+  --glass-surface:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045));
+  --glass-edge:rgba(255,255,255,.2);
+}
+html,body{font-size:16px}
+body{background:radial-gradient(ellipse at 8% 18%,rgba(139,92,246,.14),transparent 34%),radial-gradient(ellipse at 92% 56%,rgba(91,33,182,.12),transparent 38%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(500px circle at 12% 8%,rgba(174,139,255,.09),transparent 70%),radial-gradient(420px circle at 88% 82%,rgba(124,84,225,.08),transparent 72%);filter:blur(22px)}
+/* Reading order: one display headline, one clear section title, restrained metadata. */
+.home-hero h1{font-size:var(--type-display);line-height:.91;letter-spacing:-.065em;max-width:8ch}
+.home-section .section-top h2,.founder-banner h2{font-size:var(--type-h2);line-height:1.08;letter-spacing:-.04em}
+.home-section p,.founder-banner p,.bottom-feature p{line-height:1.65}
+.section-kicker,.live-label,.hero-caption{font-size:var(--type-small);letter-spacing:.14em}
+/* Full-bleed hero: imagery reaches both viewport edges while copy stays on a readable grid. */
+.home-redesign{max-width:none;width:100%;padding:0 0 150px;overflow:hidden}
+.home-hero{width:100%;height:min(76svh,680px);min-height:440px;margin:0;border-radius:0;box-shadow:none;background-position:center 42%;isolation:isolate}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,5,18,.76),rgba(8,5,18,.16) 72%),linear-gradient(0deg,rgba(8,5,18,.62),transparent 58%),radial-gradient(ellipse at 78% 12%,rgba(178,145,255,.2),transparent 44%)}
+.home-hero .hero-content{width:min(100%,1120px);max-width:1120px;margin:0 auto;padding:clamp(32px,7vw,88px);padding-top:clamp(80px,12vw,150px)}
+.home-hero .hero-content>p{font-size:clamp(14px,1.4vw,17px);line-height:1.7;max-width:38ch;margin:24px 0 28px}
+.home-hero .hero-caption{left:clamp(24px,7vw,88px);right:clamp(24px,7vw,88px);bottom:24px}
+/* Consistent 8-point layout rhythm across homepage sections. */
+.quick-actions{padding:var(--space-4) clamp(20px,5vw,64px)}
+.quick-actions-grid{gap:var(--space-2);max-width:1120px;margin:0 auto}
+.home-section{width:min(1120px,calc(100% - 2*clamp(20px,5vw,64px)));margin:0 auto;padding-top:var(--space-6)}
+.section-top{gap:var(--space-3);margin-bottom:var(--space-3)}
+.sermon-rail{gap:var(--space-2);padding:var(--space-1) 0 var(--space-3);margin-right:0}
+.home-bottom-cards{width:min(1120px,calc(100% - 2*clamp(20px,5vw,64px)));margin:var(--space-3) auto 0;gap:var(--space-2)}
+.founder-banner{width:min(1120px,calc(100% - 2*clamp(20px,5vw,64px)));margin:var(--space-6) auto 0;border-radius:24px}
+.redesign-footer{width:min(1120px,calc(100% - 2*clamp(20px,5vw,64px)));margin:var(--space-4) auto 0}
+/* Layered glass: translucent surfaces, fine inner highlight and restrained blur. */
+.redesign-header,.redesign-bottom-nav,.radio-mini-player,.search-panel,.quick-action>span,.bottom-feature{
+  background:var(--glass-surface);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);
+  border-color:var(--glass-edge);box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.18)
+}
+.founder-banner,.sermon-card,.schedule-empty{border-color:var(--glass-edge)}
+.founder-banner{position:relative;isolation:isolate;box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.founder-banner>div:last-child{position:relative}
+.quick-action>span{border-radius:20px}
+.bottom-feature{border-radius:20px}
+.home-section .schedule-row,.schedule-empty{min-height:64px}
+.primary-pill{box-shadow:0 10px 32px rgba(91,33,182,.38),inset 0 1px rgba(255,255,255,.25)}
+/* Ambient light pools add depth without competing with text or church photography. */
+.home-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 70% 8%,rgba(180,145,255,.22),transparent 42%);mix-blend-mode:screen}
+.home-hero .hero-content,.home-hero .hero-caption{z-index:1}
+@media(max-width:640px){
+  .home-hero{height:76svh;min-height:500px}
+  .home-hero .hero-content{padding:32px 24px 84px}
+  .home-hero .hero-caption{font-size:7px;gap:12px}
+  .quick-actions{padding:24px 16px}
+  .home-section,.home-bottom-cards,.founder-banner,.redesign-footer{width:calc(100% - 32px)}
+  .home-section{padding-top:40px}
+  .founder-banner{margin-top:40px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.home-hero{animation:none}.home-hero .hero-content,.home-hero .hero-caption{animation:none}}
