@@ -773,4 +773,4 @@ html[data-theme="light"] .br-form-card select,html[data-theme="dark"] .br-form-c
 .schedule-row.current{border-color:var(--line)!important;background:color-mix(in srgb,var(--accent) 7%,transparent)!important}
 .schedule-row.current .schedule-track i{background:var(--accent)!important}
 .schedule-live,.player-live{background:var(--accent)!important;color:var(--bg)!important}
-html[data-theme="light"] .home-hero{background-image:linear-gradient(90deg,rgba(255,255,255,.84),rgba(255,255,255,.18) 72%),linear-gradient
+html[data-theme="light"] .home-hero{background-image:linear-gradient(90deg,rgba(255,255,255,.84),rgba(255,255,255,.18) 72%),linear-gradient(0deg,rgba(255,255,255,.88),transparent 62%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88')!important}
