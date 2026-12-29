@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft, CheckCircle2, LogOut, ShieldCheck, UserRound, Camera, UploadCloud } from 'lucide-react';
@@ -74,7 +75,7 @@ export default function ProfileEditor({userId,email,displayName,bio,role,joinedA
       <section className="account-card">
         <div className="account-identity">
           <label className="account-avatar-upload" title="Change profile picture">
-            {avatar?<img src={avatar} alt="Your profile picture"/>:<UserRound size={28}/>}
+            {avatar?<Image src={avatar} alt="Your profile picture" width={160} height={160} unoptimized/>:<UserRound size={28}/>}
             <span><Camera size={13}/></span>
             <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" onChange={e=>{void uploadAvatar(e.target.files?.[0]);e.currentTarget.value=''}} aria-label="Upload profile picture"/>
           </label>
