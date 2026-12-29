@@ -2156,3 +2156,23 @@ html[data-theme="light"] .redesign-header .icon-action { color:#111 !important;b
     transform:none !important;
   }
 }
+
+
+/* Navigation cards must remain geometrically stable during pointer and touch activation. */
+.br-more-card {
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: none !important;
+  animation: none !important;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease !important;
+}
+.br-more-card:hover,
+.br-more-card:focus-visible,
+.br-more-card:active {
+  transform: none !important;
+}
+.br-more-card:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: 3px;
+}
