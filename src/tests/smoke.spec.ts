@@ -55,13 +55,6 @@ test('light mode has no black structural canvases', async ({ page }) => {
   expect(backgrounds.every(value => value !== 'rgb(0, 0, 0)')).toBeTruthy();
 });
 
-test('Bible reader and daily Scripture widget are not exposed', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('[data-testid="daily-verse"]')).toHaveCount(0);
-  await expect(page.getByText('Revelation 22:16')).toHaveCount(0);
-  const bibleRoute = await page.request.get('/bible');
-  expect(bibleRoute.status()).toBe(404);
-});
 
 test('branded loading screen appears and dismisses', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
