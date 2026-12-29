@@ -16,7 +16,7 @@ const searchable=[{href:'/listen',label:'Radio / In His Presence'},{href:'/sermo
 export function AppShell({children}:{children:React.ReactNode}){
  const pathname=usePathname(),radio=useRadio();
  const [menuOpen,setMenuOpen]=useState(false),[playerExpanded,setPlayerExpanded]=useState(false),[searchOpen,setSearchOpen]=useState(false),[searchQuery,setSearchQuery]=useState(''),[shortcuts,setShortcuts]=useState<number|null>(null),[scrolled,setScrolled]=useState(false),[theme,setTheme]=useState<'dark'|'light'>('dark'),[accountEmail,setAccountEmail]=useState<string|null>(null),[booting,setBooting]=useState(true);
- const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null),holdFired=useRef(false);
+ const holdTimer=useRef<ReturnType<typeof window.setTimeout>|null>(null),holdFired=useRef(false);
  const hideNav=pathname.startsWith('/admin')||pathname.startsWith('/login')||pathname.startsWith('/phos');
  const isNavActive=(item:typeof primary[number])=>(item.href==='/'?pathname==='/':pathname===item.href||pathname.startsWith(item.href+'/'))||item.shortcuts.some(link=>link.href!=='/'&&(pathname===link.href||pathname.startsWith(link.href+'/')));
  useEffect(()=>{let alive=true;const supabase=createClient();supabase.auth.getUser().then(({data})=>{if(alive)setAccountEmail(data.user?.email??null)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{if(alive)setAccountEmail(session?.user?.email??null)});return()=>{alive=false;subscription.unsubscribe()}},[]);
