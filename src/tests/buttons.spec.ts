@@ -3,6 +3,10 @@ import { test, expect } from '@playwright/test';
 const routes = ['/', '/listen', '/login', '/more'];
 
 test.beforeEach(async ({ page }) => {
+  page.on('pageerror', error => console.error(`[browser pageerror] ${error.stack || error.message}`));
+  page.on('console', message => {
+    if (message.type() === 'error') console.error(`[browser console] ${message.text()}`);
+  });
   const oidcToken = process.env.VERCEL_OIDC_TOKEN;
   if (!oidcToken) return;
   const origin = new URL(process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000').origin;
