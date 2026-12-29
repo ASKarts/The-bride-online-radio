@@ -2367,3 +2367,222 @@ button[aria-disabled="true"] {
     transition-delay: 0ms !important;
   }
 }
+
+
+/* Interaction polish — motion is functional, restrained and reversible. */
+:root {
+  --br-ease-standard: cubic-bezier(.2,.8,.2,1);
+  --br-motion-press: 110ms;
+  --br-motion-feedback: 180ms;
+  --br-motion-enter: 240ms;
+  --br-hit-target: 44px;
+}
+
+/* Keep high-frequency controls immediate; animate only compositor-friendly properties. */
+.br-app-shell button:not(:disabled),
+.br-app-shell a[role="button"] {
+  transition: transform var(--br-motion-press) var(--br-ease-standard), opacity var(--br-motion-feedback) ease-out !important;
+  touch-action: manipulation;
+}
+.br-app-shell button:not(:disabled):active,
+.br-app-shell a[role="button"]:active {
+  transform: scale(.975);
+  transition-duration: var(--br-motion-press) !important;
+}
+.br-app-shell button:disabled,
+.br-app-shell button[aria-disabled="true"] {
+  cursor: not-allowed;
+  transform: none !important;
+  filter: saturate(.25);
+}
+
+/* A restrained pointer-following light gives cards depth without changing layout. */
+.br-more-card,
+.admin-content-list [data-admin-record] {
+  position: relative;
+  isolation: isolate;
+  --spot-visible: 0;
+}
+.br-more-card::before,
+.admin-content-list [data-admin-record]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(230px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,.085), transparent 72%);
+  opacity: var(--spot-visible);
+  transition: opacity 180ms ease-out;
+}
+.br-more-card > *,
+.admin-content-list [data-admin-record] > * {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: none), (pointer: coarse) {
+  .br-more-card::before,
+  .admin-content-list [data-admin-record]::before { display: none; }
+}
+
+/* Expanding card response stays subtle; no permanent GPU promotion. */
+.br-more-card {
+  will-change: auto;
+  transition: transform 180ms var(--br-ease-standard), border-color 180ms ease, box-shadow 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .br-more-card:hover,
+  .br-more-card:focus-visible { transform: translateY(-2px); }
+}
+
+/* Magnetic action: label follows less than the button, preserving legibility. */
+@media (hover: hover) and (pointer: fine) {
+  .br-app-shell .magnetic-button {
+    transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+    transition: transform 180ms var(--br-ease-standard), opacity 160ms ease-out;
+  }
+  .br-app-shell .magnetic-button .magnetic-label {
+    display: inline-block;
+    transform: translate(var(--label-x, 0px), var(--label-y, 0px));
+    transition: transform 180ms var(--br-ease-standard);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .br-app-shell .magnetic-button,
+  .br-app-shell .magnetic-button .magnetic-label { transform: none !important; }
+}
+
+/* Icon state changes: rotate/scale from the current state, never block input. */
+.br-app-shell .mobile-menu-button svg,
+.br-app-shell .radio-mini-play svg,
+.br-app-shell .radio-mini-volume svg {
+  transform-origin: center;
+  transition: transform 180ms var(--br-ease-standard), opacity 120ms ease-out;
+}
+.br-app-shell .mobile-menu-button[aria-expanded="true"] svg {
+  transform: rotate(90deg) scale(.94);
+}
+.br-app-shell .admin-search-toggle svg {
+  transition: transform 180ms var(--br-ease-standard), opacity 120ms ease-out;
+}
+.br-app-shell .admin-search-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+/* Number changes use a short, readable tick; tabular figures prevent layout shift. */
+.admin-record-count,
+.admin-odometer {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.admin-odometer {
+  display: inline-block;
+  animation: br-counter-tick 220ms var(--br-ease-standard) both;
+}
+@keyframes br-counter-tick {
+  from { opacity: .35; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Admin sorting: native drag on desktop plus explicit controls for keyboard/touch. */
+.admin-content-list [data-admin-record] {
+  transition: opacity 180ms ease-out, transform 180ms var(--br-ease-standard), border-color 180ms ease;
+  cursor: grab;
+}
+.admin-content-list [data-admin-record].is-dragging {
+  opacity: .48;
+  transform: scale(.99);
+  cursor: grabbing;
+}
+.admin-content-list [data-admin-record].is-removing {
+  opacity: 0;
+  transform: translateX(12px) scale(.985);
+  pointer-events: none;
+}
+.admin-reorder-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.admin-reorder-controls button {
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--br-line) !important;
+  border-radius: 10px !important;
+  background: var(--br-glass) !important;
+  color: var(--br-text) !important;
+}
+.admin-reorder-controls button:disabled { opacity: .3; }
+.admin-reorder-controls button:not(:disabled):active { transform: scale(.94); }
+
+/* Undo is a clear, time-bounded action adjacent to the content being changed. */
+.admin-undo-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 11px 13px;
+  border: 1px solid var(--br-line-strong);
+  border-radius: 14px;
+  background: var(--br-surface-high);
+  color: var(--br-text);
+  animation: br-undo-enter 180ms var(--br-ease-standard) both;
+}
+.admin-undo-toast span {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.admin-undo-toast button {
+  min-width: 64px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--br-line-strong) !important;
+  border-radius: 999px !important;
+  background: var(--br-accent) !important;
+  color: var(--br-accent-contrast) !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+@keyframes br-undo-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Larger hit areas without inflating compact icon-only controls. */
+.admin-reorder-controls button,
+.admin-undo-toast button { min-height: 40px; }
+.br-app-shell :is(.br-more-card, .redesign-bottom-nav a, .redesign-desktop-nav a) {
+  touch-action: manipulation;
+}
+
+/* Apple-style material accessibility: preserve contrast when blur is unavailable or unwanted. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .br-app-shell :is(.redesign-header, .redesign-bottom-nav, .br-push-drawer, .br-bottom-search, .br-shortcuts-popover, .radio-mini-player) {
+    background: var(--br-surface-raised) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--br-line-strong) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-app-shell *,
+  .br-app-shell *::before,
+  .br-app-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .br-app-shell :is(button, a, .br-more-card, [data-admin-record]):hover,
+  .br-app-shell :is(button, a, .br-more-card, [data-admin-record]):active {
+    transform: none !important;
+  }
+}
