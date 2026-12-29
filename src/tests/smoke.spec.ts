@@ -50,16 +50,17 @@ test('light mode has no black structural canvases', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('bride-theme', 'light'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  const selectors = 'body, .br-app-shell, .br-page-content, .home-redesign, .quick-actions, .home-section, .daily-verse, .founder-banner, .home-bottom-cards';
+  const selectors = 'body, .br-app-shell, .br-page-content, .home-redesign, .quick-actions, .home-section, .founder-banner, .home-bottom-cards';
   const backgrounds = await page.locator(selectors).evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
   expect(backgrounds.every(value => value !== 'rgb(0, 0, 0)')).toBeTruthy();
 });
 
-test('homepage displays Revelation 22:16 in the King James Version', async ({ page }) => {
+test('Bible reader and daily Scripture widget are not exposed', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Revelation 22:16')).toBeVisible();
-  await expect(page.getByText(/I Jesus have sent mine angel to testify unto you these things in the churches./)).toBeVisible();
-  await expect(page.getByText('King James Version')).toBeVisible();
+  await expect(page.locator('[data-testid="daily-verse"]')).toHaveCount(0);
+  await expect(page.getByText('Revelation 22:16')).toHaveCount(0);
+  const bibleRoute = await page.request.get('/bible');
+  expect(bibleRoute.status()).toBe(404);
 });
 
 test('branded loading screen appears and dismisses', async ({ page }) => {
