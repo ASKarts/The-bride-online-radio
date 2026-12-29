@@ -70,7 +70,7 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
  }
  async function save(e:FormEvent){
   e.preventDefault();setBusy(true);setStatus('');const values={...form};
-  if(kind==='events'){if(values.starts_at)values.starts_at=new Date(values.starts_at).toISOString();if(values.ends_at)values.ends_at=new Date(values.ends_at).toISOString();else delete values.ends_at}
+  if(kind==='events'){if(typeof values.starts_at==='string'&&values.starts_at)values.starts_at=new Date(values.starts_at).toISOString();if(typeof values.ends_at==='string'&&values.ends_at)values.ends_at=new Date(values.ends_at).toISOString();else delete values.ends_at}
   try{const r=await fetch('/api/admin/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,values})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not save.');setForm({is_published:false,timezone:'Africa/Accra'});setStatus('Saved successfully.');await load()}
   catch(e){setStatus(e instanceof Error?e.message:'Could not save.')}
   finally{setBusy(false)}
