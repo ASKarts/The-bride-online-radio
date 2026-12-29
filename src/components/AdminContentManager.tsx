@@ -33,8 +33,8 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
  const [toasts,setToasts]=useState<string[]>([]);
  const swipeStart=useRef<{id:string;x:number;y:number}|null>(null);
  const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
- const deleteTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
- const restoreTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const deleteTimer=useRef<number|null>(null);
+ const restoreTimer=useRef<number|null>(null);
  const lastPointer=useRef<{x:number;y:number;t:number}|null>(null);
  const visibleItems=items.filter(item=>[item.title,item.description,item.body,item.request_text,item.requester_name].filter(Boolean).join(' ').toLowerCase().includes(search.trim().toLowerCase()));
  const active=kinds.find(k=>k.id===kind)!;
