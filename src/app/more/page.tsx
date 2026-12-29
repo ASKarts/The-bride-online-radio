@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {ArrowRight,CalendarDays,HeartHandshake,Info,Megaphone,Settings,Users,Sparkles} from 'lucide-react';
 
 const groups=[
@@ -30,11 +31,11 @@ export default function MorePage(){
     {groups.map(group=><section className="br-more-group" key={group.title}>
       <div className="br-more-group-heading"><div><h2>{group.title}</h2><p>{group.description}</p></div></div>
       <div className="br-more-grid">{group.items.map(({href,title,description,Icon})=>
-        <a href={href} key={href} className="br-more-card">
+        <Link href={href} key={href} className="br-more-card">
           <span className="br-more-icon"><Icon size={20}/></span>
           <div><h3>{title}</h3><p>{description}</p></div>
           <ArrowRight className="br-more-arrow" size={17}/>
-        </a>
+        </Link>
       )}</div>
     </section>)}
   </main>;
