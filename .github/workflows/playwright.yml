@@ -20,6 +20,10 @@ jobs:
   browser-smoke:
     name: Chromium · desktop, mobile, tablet and TV
     runs-on: ubuntu-latest
+    env:
+      # Non-secret test-only values let the public UI render in CI without connecting to a real account.
+      NEXT_PUBLIC_SUPABASE_URL: https://playwright-placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: playwright-placeholder-anon-key
     timeout-minutes: 25
     defaults:
       run:
