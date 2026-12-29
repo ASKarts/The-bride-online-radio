@@ -93,12 +93,15 @@ test('More page options navigate to the selected destination', async ({ page }) 
   ] as const;
 
   for (const [label, href, expectedPath] of destinations) {
-    await page.goto('/more', { waitUntil: 'domcontentloaded' });
+    await waitForInteractiveShell(page, '/more');
     const option = page.getByRole('link', { name: new RegExp(label, 'i') }).first();
     await expect(option).toBeVisible();
     await expect(option).toHaveAttribute('href', href);
-    await option.click();
-    await expect(page).toHaveURL(url => url.pathname === expectedPath);
+    await expect(option).toBeEnabled();
+    await Promise.all([
+      page.waitForURL(url => url.pathname === expectedPath, { timeout: 10000 }),
+      option.click(),
+    ]);
     await expect(page.locator('.br-app-shell')).toBeVisible();
     await expect(page.locator('.br-page-content main').first()).toBeVisible();
   }
