@@ -1815,3 +1815,262 @@ html[data-theme="light"] .redesign-header .icon-action { color:#111 !important;b
   .redesign-header,.redesign-bottom-nav,.redesign-bottom-nav a { transition:none !important;animation:none !important; }
 }
 
+/* Unified interaction system — consistent button hierarchy across the app.
+   Keep behaviour and component markup intact; this layer standardises presentation. */
+.br-app-shell {
+  --br-button-height: 44px;
+  --br-button-radius: 14px;
+  --br-button-pad-x: 16px;
+  --br-button-text: 12px;
+  --br-button-hover-y: -1px;
+}
+.br-app-shell button:not(.radio-mini-open):not(.radio-mini-play):not(.radio-mini-volume):not(.player-big-button):not(.icon-action):not(.theme-toggle):not(.mobile-menu):not(.br-control-icon):not(.br-sermon-controls button):not(.br-sermon-thumb button):not(.br-auth-input button):not(.br-search-title button):not(.br-search-field button):not(.br-drawer-head button):not(.br-shortcuts-popover button):not(.br-auth-tabs button):not(.admin-content-tabs button):not(.redesign-bottom-nav button) {
+  min-height:var(--br-button-height);
+  padding:10px var(--br-button-pad-x);
+  border:1px solid var(--br-line-strong);
+  border-radius:var(--br-button-radius);
+  background:var(--br-surface-raised);
+  color:var(--br-text);
+  font:inherit;
+  font-size:var(--br-button-text);
+  font-weight:650;
+  line-height:1.2;
+  letter-spacing:.005em;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 3px 12px rgba(0,0,0,.08);
+  transition:background var(--br-motion-base) var(--br-ease),
+    color var(--br-motion-base) var(--br-ease),
+    border-color var(--br-motion-base) var(--br-ease),
+    box-shadow var(--br-motion-base) var(--br-ease),
+    transform var(--br-motion-fast) var(--br-ease-out);
+}
+.br-app-shell button:not(:disabled):not(.radio-mini-open):not(.radio-mini-play):not(.radio-mini-volume):not(.player-big-button):not(.icon-action):not(.theme-toggle):not(.mobile-menu):not(.br-control-icon):not(.br-sermon-controls button):not(.br-sermon-thumb button):not(.br-auth-input button):not(.br-search-title button):not(.br-search-field button):not(.br-drawer-head button):not(.br-shortcuts-popover button):not(.br-auth-tabs button):not(.admin-content-tabs button):not(.redesign-bottom-nav button):hover {
+  background:var(--br-surface-high);
+  border-color:var(--br-line-strong);
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.14);
+  transform:translateY(var(--br-button-hover-y));
+}
+.br-app-shell button:not(:disabled):active {
+  transform:scale(.975);
+}
+.br-app-shell button:disabled,
+.br-app-shell button[aria-disabled="true"] {
+  opacity:.46;
+  cursor:not-allowed;
+  box-shadow:none;
+  transform:none;
+}
+.br-app-shell button:focus-visible,
+.br-app-shell a[role="button"]:focus-visible {
+  outline:2px solid var(--br-accent) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--br-accent) 16%,transparent) !important;
+}
+.br-app-shell :is(.primary-pill,.br-primary-button,.br-submit-button,.br-auth-submit,.br-form-submit,.br-gold-btn,.br-form-card button[type="submit"],.br-auth-form button[type="submit"],.admin-primary-button,.admin-page button[type="submit"],.broadcast-settings-actions button:first-child,.admin-content-form>button) {
+  min-height:48px;
+  padding:12px 21px;
+  border:1px solid var(--br-accent) !important;
+  border-radius:999px !important;
+  background:var(--br-accent) !important;
+  background-image:none !important;
+  color:var(--br-accent-contrast) !important;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.01em;
+  box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.22) !important;
+}
+.br-app-shell :is(.primary-pill,.br-primary-button,.br-submit-button,.br-auth-submit,.br-form-submit,.br-gold-btn,.br-form-card button[type="submit"],.br-auth-form button[type="submit"],.admin-primary-button,.admin-page button[type="submit"],.broadcast-settings-actions button:first-child,.admin-content-form>button):not(:disabled):hover {
+  background:var(--br-surface-high) !important;
+  color:var(--br-text) !important;
+  border-color:var(--br-line-strong) !important;
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,.2) !important;
+}
+.br-app-shell :is(.secondary-button,.br-secondary-button,.admin-secondary-button,.player-retry-button,.broadcast-settings-actions button:not(:first-child),.broadcast-settings-actions a,.admin-content-actions button,.admin-header-actions button) {
+  min-height:42px;
+  padding:10px 15px;
+  border:1px solid var(--br-line-strong) !important;
+  border-radius:999px !important;
+  background:var(--br-glass) !important;
+  color:var(--br-text) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06);
+}
+.br-app-shell :is(.secondary-button,.br-secondary-button,.admin-secondary-button,.player-retry-button,.broadcast-settings-actions button:not(:first-child),.broadcast-settings-actions a,.admin-content-actions button,.admin-header-actions button):not(:disabled):hover {
+  background:var(--br-surface-high) !important;
+  border-color:var(--br-text) !important;
+}
+.br-app-shell :is(.icon-action,.theme-toggle,.mobile-menu,.br-control-icon,.br-auth-input button,.br-search-title button,.br-search-field button,.br-drawer-head button,.br-shortcuts-popover button,.br-sermon-controls button:not(.br-big-play),.br-sermon-thumb button,.player-tools .player-volume button) {
+  width:42px;
+  min-width:42px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  display:inline-grid;
+  place-items:center;
+  border:1px solid var(--br-line) !important;
+  border-radius:50%;
+  background:var(--br-glass) !important;
+  color:var(--br-text) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07);
+  transition:background var(--br-motion-base) var(--br-ease),border-color var(--br-motion-base) var(--br-ease),transform var(--br-motion-fast) var(--br-ease-out);
+}
+.br-app-shell :is(.icon-action,.theme-toggle,.mobile-menu,.br-control-icon,.br-auth-input button,.br-search-title button,.br-search-field button,.br-drawer-head button,.br-shortcuts-popover button,.br-sermon-controls button:not(.br-big-play),.br-sermon-thumb button,.player-tools .player-volume button):not(:disabled):hover {
+  background:var(--br-surface-high) !important;
+  border-color:var(--br-line-strong) !important;
+  transform:translateY(-1px);
+}
+.br-app-shell :is(.icon-action,.theme-toggle,.mobile-menu,.br-control-icon,.br-auth-input button,.br-search-title button,.br-search-field button,.br-drawer-head button,.br-shortcuts-popover button,.br-sermon-controls button:not(.br-big-play),.br-sermon-thumb button,.player-tools .player-volume button) svg {
+  width:18px;
+  height:18px;
+}
+.br-app-shell :is(.br-auth-tabs button,.admin-content-tabs button) {
+  min-height:38px;
+  padding:9px 15px;
+  border:1px solid transparent !important;
+  border-radius:999px !important;
+  background:transparent !important;
+  color:var(--br-muted) !important;
+  font-size:11px;
+  font-weight:650;
+  box-shadow:none !important;
+}
+.br-app-shell :is(.br-auth-tabs button.active,.admin-content-tabs button.active) {
+  background:var(--br-surface-high) !important;
+  color:var(--br-text) !important;
+  border-color:var(--br-line-strong) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07) !important;
+}
+.br-app-shell :is(.admin-content-actions button,.admin-header-actions button) {
+  min-height:36px;
+  padding:8px 12px;
+  font-size:10px;
+}
+.br-app-shell .player-big-button {
+  width:72px !important;
+  min-width:72px !important;
+  height:72px !important;
+  min-height:72px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  display:grid !important;
+  place-items:center !important;
+  background:var(--br-accent) !important;
+  color:var(--br-accent-contrast) !important;
+  border:1px solid var(--br-accent) !important;
+  box-shadow:0 12px 34px rgba(0,0,0,.2),0 0 0 8px color-mix(in srgb,var(--br-accent) 8%,transparent) !important;
+}
+.br-app-shell .player-big-button:not(:disabled):hover {
+  transform:scale(1.045);
+  box-shadow:0 16px 42px rgba(0,0,0,.25),0 0 0 11px color-mix(in srgb,var(--br-accent) 10%,transparent) !important;
+}
+.br-app-shell .radio-mini-player .radio-mini-play {
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  display:grid !important;
+  place-items:center !important;
+  background:var(--br-accent) !important;
+  color:var(--br-accent-contrast) !important;
+  border:1px solid var(--br-accent) !important;
+}
+.br-app-shell .radio-mini-player .radio-mini-volume {
+  width:38px !important;
+  min-width:38px !important;
+  height:38px !important;
+  min-height:38px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  display:grid !important;
+  place-items:center !important;
+}
+.br-app-shell .radio-mini-player .radio-mini-open {
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.br-app-shell .player-tools>button {
+  min-height:40px;
+  padding:9px 14px;
+  border-radius:999px;
+}
+.br-app-shell :is(.player-tools button,.player-retry-button,.br-form-card button,.br-content-card button,.br-panel button,.admin-page button) {
+  line-height:1.25;
+}
+.br-app-shell :is(.br-shortcuts-popover button,.br-search-title button,.br-search-field button,.br-drawer-head button,.br-auth-input button) {
+  width:34px;
+  min-width:34px;
+  height:34px;
+  min-height:34px;
+}
+.br-app-shell :is(.br-search-field button,.br-auth-input button) {
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.br-app-shell :is(.br-search-field button,.br-auth-input button):hover {
+  background:var(--br-surface-high) !important;
+}
+.br-app-shell :is(.admin-content-tabs button,.br-auth-tabs button):focus-visible {
+  outline-offset:2px !important;
+}
+.br-app-shell :is(.br-auth-tabs,.admin-content-tabs) {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.br-app-shell a[role="button"] {
+  min-height:44px;
+  padding:11px 17px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:1px solid var(--br-line-strong);
+  border-radius:999px;
+  background:var(--br-surface-raised);
+  color:var(--br-text);
+  font-size:12px;
+  font-weight:650;
+  line-height:1.2;
+  text-decoration:none;
+  transition:background var(--br-motion-base) var(--br-ease),border-color var(--br-motion-base) var(--br-ease),transform var(--br-motion-fast) var(--br-ease-out);
+}
+.br-app-shell a[role="button"]:hover {
+  background:var(--br-surface-high);
+  border-color:var(--br-text);
+  transform:translateY(-1px);
+}
+@media (max-width:767px) {
+  .br-app-shell { --br-button-height:46px; --br-button-pad-x:15px; }
+  .br-app-shell :is(.icon-action,.theme-toggle,.mobile-menu) { width:40px;min-width:40px;height:40px;min-height:40px; }
+  .br-app-shell :is(.primary-pill,.br-primary-button,.br-submit-button,.br-auth-submit,.br-form-submit,.br-gold-btn,.br-form-card button[type="submit"],.br-auth-form button[type="submit"],.admin-primary-button,.admin-page button[type="submit"]) { min-height:48px;width:auto;max-width:100%; }
+}
+@media (max-width:380px) {
+  .br-app-shell { --br-button-height:44px;--br-button-pad-x:12px;--br-button-text:11px; }
+  .br-app-shell :is(.admin-content-actions,.broadcast-settings-actions) { gap:6px; }
+  .br-app-shell :is(.admin-content-actions button,.broadcast-settings-actions button) { min-height:38px;padding:8px 10px;font-size:9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .br-app-shell button,.br-app-shell a[role="button"] {
+    transition:none !important;
+    animation:none !important;
+    scroll-behavior:auto !important;
+  }
+  .br-app-shell button:hover,.br-app-shell a[role="button"]:hover { transform:none !important; }
+}
+
