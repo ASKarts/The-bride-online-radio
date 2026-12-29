@@ -178,7 +178,7 @@ test('mobile navigation drawer opens, navigates, and closes with Escape', async 
   await expect(drawer).toBeHidden();
   await page.getByRole('button', { name: 'Open navigation drawer' }).click();
   await drawer.getByRole('link', { name: /Programme schedule/ }).click();
-  await expect(page).toHaveURL(/\\/schedule$/);
+  await expect(page).toHaveURL(/\/schedule$/);
 });
 
 test('shortcut routes retain the parent navigation active state', async ({ page }) => {
