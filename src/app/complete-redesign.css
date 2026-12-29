@@ -510,11 +510,11 @@ input::placeholder, textarea::placeholder { color: var(--br-subtle) !important; 
 .br-push-drawer a, .br-search-results a, .br-shortcuts-popover a {
   color: var(--br-text) !important;
   border-bottom: 1px solid var(--br-line) !important;
-  transition: background var(--br-motion-base), padding var(--br-motion-base);
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 .br-push-drawer a:hover, .br-search-results a:hover, .br-shortcuts-popover a:hover {
   background: rgba(255,255,255,.07) !important;
-  padding-inline: 14px;
+  padding-inline: 2px;
 }
 .br-drawer-kicker, .br-drawer-foot { color: var(--br-muted) !important; }
 .br-search-title strong, .br-shortcuts-popover strong { color: var(--br-text) !important; }
