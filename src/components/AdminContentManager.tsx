@@ -1,6 +1,6 @@
 'use client';
 import {useCallback,useEffect,useState,useRef,type FormEvent} from 'react';
-import {Check,Plus,RefreshCw,Trash2,UploadCloud,FileAudio,Image as ImageIcon,Search,X} from 'lucide-react';
+import {Check,Plus,RefreshCw,Trash2,UploadCloud,FileAudio,Image as ImageIcon,Search,X,ChevronUp,ChevronDown} from 'lucide-react';
 import {createClient} from '@/lib/supabase/client';
 
 export type Kind='sermons'|'schedule'|'events'|'announcements'|'prayer_requests'|'community_posts';
@@ -28,9 +28,11 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
  const [removingId,setRemovingId]=useState<string|null>(null);
  const [swipedId,setSwipedId]=useState<string|null>(null);
  const [draggingId,setDraggingId]=useState<string|null>(null);
+ const [pendingDelete,setPendingDelete]=useState<{id:string;item:ContentRecord;index:number}|null>(null);
  const [toasts,setToasts]=useState<string[]>([]);
  const swipeStart=useRef<{id:string;x:number;y:number}|null>(null);
  const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const deleteTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const lastPointer=useRef<{x:number;y:number;t:number}|null>(null);
  const visibleItems=items.filter(item=>[item.title,item.description,item.body,item.request_text,item.requester_name].filter(Boolean).join(' ').toLowerCase().includes(search.trim().toLowerCase()));
  const active=kinds.find(k=>k.id===kind)!;
@@ -42,6 +44,7 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
   finally{setBusy(false)}
  },[kind]);
  useEffect(()=>{void load()},[load]);
+ useEffect(()=>()=>{if(holdTimer.current)clearTimeout(holdTimer.current);if(deleteTimer.current)clearTimeout(deleteTimer.current)},[]);
  useEffect(()=>{if(!status)return;setToasts(current=>[...current.slice(-2),status]);const timer=window.setTimeout(()=>setToasts(current=>current.slice(1)),4200);return()=>window.clearTimeout(timer)},[status]);
  async function uploadMedia(fieldName:string,file?:File){
   if(!file)return;
@@ -81,13 +84,76 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
   catch(e){setStatus(e instanceof Error?e.message:'Could not update.')}
   finally{setBusy(false)}
  }
- async function remove(id:string){
+ function remove(id:string){
+  if(pendingDelete)return;
+  const index=items.findIndex(item=>item.id===id);
+  if(index<0)return;
+  const item=items[index];
+  setPendingDelete({id,item,index});
   setRemovingId(id);
-  await new Promise(resolve=>window.setTimeout(resolve,280));
-  setBusy(true);
-  try{const r=await fetch('/api/admin/content',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,id})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not delete.');setItems(current=>current.filter(item=>item.id!==id));setStatus('Record deleted.')}
-  catch(e){setStatus(e instanceof Error?e.message:'Could not delete.');await load()}
-  finally{setBusy(false);setRemovingId(null);setSwipedId(null)}
+  deleteTimer.current=window.setTimeout(()=>{
+   setItems(current=>current.filter(record=>record.id!==id));
+   setRemovingId(null);
+   setStatus('Record moved out of the list. You have 5 seconds to undo.');
+   deleteTimer.current=window.setTimeout(async()=>{
+    setBusy(true);
+    try{
+     const r=await fetch('/api/admin/content',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,id})});
+     const d=await r.json();
+     if(!r.ok)throw new Error(d.error||'Could not delete.');
+     setPendingDelete(null);
+     setStatus('Record deleted.');
+    }catch(e){
+     setItems(current=>{const next=[...current];next.splice(Math.min(index,next.length),0,item);return next});
+     setPendingDelete(null);
+     setStatus(e instanceof Error?e.message:'Could not delete. The record was restored.');
+    }finally{setBusy(false);setRemovingId(null);setSwipedId(null);deleteTimer.current=null}
+   },5000);
+  },180);
+ }
+ function undoDelete(){
+  if(!pendingDelete)return;
+  if(deleteTimer.current)clearTimeout(deleteTimer.current);
+  const pending=pendingDelete;
+  setItems(current=>{
+   if(current.some(record=>record.id===pending.id))return current;
+   const next=[...current];next.splice(Math.min(pending.index,next.length),0,pending.item);return next;
+  });
+  setPendingDelete(null);
+  setRemovingId(null);
+  setStatus('Deletion undone.');
+ }
+ function reorderRecords(sourceId:string,targetId:string){
+  if(!sourceId||sourceId===targetId)return;
+  const before=new Map<string,DOMRect>();
+  document.querySelectorAll<HTMLElement>('[data-admin-record]').forEach(node=>{
+   const id=node.dataset.adminRecord;if(id)before.set(id,node.getBoundingClientRect());
+  });
+  setItems(current=>{
+   const next=[...current];
+   const from=next.findIndex(record=>record.id===sourceId);
+   const to=next.findIndex(record=>record.id===targetId);
+   if(from<0||to<0)return current;
+   const [moved]=next.splice(from,1);next.splice(to,0,moved);
+   return next;
+  });
+  window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
+   document.querySelectorAll<HTMLElement>('[data-admin-record]').forEach(node=>{
+    const id=node.dataset.adminRecord,first=id?before.get(id):undefined;
+    if(!first)return;
+    const last=node.getBoundingClientRect(),dx=first.left-last.left,dy=first.top-last.top;
+    if(Math.abs(dx)+Math.abs(dy)>1){
+     node.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+   });
+  }));
+  setDraggingId(null);
+  setStatus('List reordered for this session. Refresh restores the saved order.');
+ }
+ function moveRecord(id:string,direction:-1|1){
+  const index=items.findIndex(record=>record.id===id),target=items[index+direction];
+  if(index<0||!target)return;
+  reorderRecords(id,target.id);
  }
  function beginHold(id:string){
   if(holdTimer.current)clearTimeout(holdTimer.current);
@@ -103,8 +169,8 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
  function tiltMove(e:React.PointerEvent<HTMLElement>){if(e.pointerType==='touch')return;const now=performance.now();const previous=lastPointer.current;const dt=previous?Math.max(8,now-previous.t):16;const vx=previous?(e.clientX-previous.x)/dt:0;const vy=previous?(e.clientY-previous.y)/dt:0;lastPointer.current={x:e.clientX,y:e.clientY,t:now};e.currentTarget.style.setProperty('--tilt-x',`${Math.max(-7,Math.min(7,-vy*24))}deg`);e.currentTarget.style.setProperty('--tilt-y',`${Math.max(-7,Math.min(7,vx*24))}deg`)}
  function tiltReset(e:React.PointerEvent<HTMLElement>){lastPointer.current=null;e.currentTarget.style.setProperty('--tilt-x','0deg');e.currentTarget.style.setProperty('--tilt-y','0deg')}
  return <section className="admin-content-manager">
-  <header className="admin-content-heading"><div><span className="admin-eyebrow">CONTENT STUDIO</span><h1>Content management</h1><p>Create, update and moderate ministry content. Publication is controlled by your team.</p></div><button type="button" className="admin-secondary-button" onClick={()=>void load()} disabled={busy}><RefreshCw size={15}/> Refresh</button></header>
-  <div className="admin-content-tabs" role="tablist" aria-label="Content type">{kinds.map(k=><button type="button" role="tab" aria-selected={kind===k.id} key={k.id} className={kind===k.id?'active':''} onClick={()=>{setKind(k.id);setForm({is_published:false,timezone:'Africa/Accra'});setStatus('');setSearch('');setSearchOpen(false)}}>{k.label}</button>)}</div>
+  <header className="admin-content-heading"><div><span className="admin-eyebrow">CONTENT STUDIO</span><h1>Content management</h1><p>Create, update and moderate ministry content. Publication is controlled by your team.</p></div><button type="button" className="admin-secondary-button" onClick={()=>void load()} disabled={busy||Boolean(pendingDelete)}><RefreshCw size={15}/> Refresh</button></header>
+  <div className="admin-content-tabs" role="tablist" aria-label="Content type">{kinds.map(k=><button type="button" role="tab" aria-selected={kind===k.id} key={k.id} disabled={Boolean(pendingDelete)} className={kind===k.id?'active':''} onClick={()=>{setKind(k.id);setForm({is_published:false,timezone:'Africa/Accra'});setStatus('');setSearch('');setSearchOpen(false)}}>{k.label}</button>)}</div>
   {active.fields.length>0?<form className="admin-content-form" onSubmit={save}><div className="admin-form-heading"><div><span className="admin-eyebrow">NEW ENTRY</span><h2>Add {active.label.toLowerCase()}</h2></div><span className="admin-draft-note">Draft until published</span></div><div className="admin-content-fields">
 {active.fields.map(f=><div key={f.name} className={'admin-field'+(f.wide?' wide':'')}>
 {f.type==='checkbox'?<label className="admin-checkbox-field"><input type="checkbox" checked={Boolean(form[f.name])} onChange={e=>setForm(v=>({...v,[f.name]:e.target.checked}))}/>{f.label}</label>:<>
@@ -122,7 +188,8 @@ f.type==='file-audio'||f.type==='file-image'?<div className="admin-media-picker"
 </>}
 </div>)}
 </div><button type="submit" className={'admin-primary-button magnetic-button'+(busy?' is-progressing':'')} disabled={busy} onMouseMove={magneticMove} onMouseLeave={magneticReset}><Plus size={15}/> <span className="magnetic-label">{busy?'Saving…':'Save record'}</span></button></form>:<div className="admin-queue-note"><strong>Private moderation queue</strong><p>{kind==='prayer_requests'?'Prayer requests are restricted to administrators and the prayer team. Handle all submissions confidentially.':'Review community submissions before publication. Only authorised moderators and administrators can approve or reject posts.'}</p></div>}
+  {pendingDelete&&<div className="admin-undo-toast" role="status" aria-live="polite"><span>Deleting {pendingDelete.item.title||pendingDelete.item.requester_name||'record'}…</span><button type="button" onClick={undoDelete} disabled={busy}>Undo</button></div>}
   {toasts.length>0&&<div className="admin-toast-stack" aria-live="polite" aria-relevant="additions">{toasts.map((message,index)=><div key={index+message} className="admin-toast" style={{'--toast-index':index} as React.CSSProperties}>{/saved|updated|deleted|success|approved/i.test(message)&&<svg className="admin-toast-check" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="m8 14 4 4 8-9"/></svg>}<span>{message}</span></div>)}</div>}
-  <div className={busy?'admin-content-list is-refreshing':'admin-content-list'}><div className="admin-list-heading"><div><span className="admin-eyebrow">DATABASE RECORDS</span><h2>{active.label}</h2></div><div className="admin-list-tools"><span className="admin-record-count"><span key={items.length} className="admin-odometer">{items.length}</span> records</span><button type="button" className="admin-search-toggle" aria-label={searchOpen?'Close record search':'Search records'} onClick={()=>{setSearchOpen(v=>!v);setSearch('')}}>{searchOpen?<X size={16}/>:<Search size={16}/>}</button><input className={searchOpen?'admin-record-search is-open':'admin-record-search'} aria-label="Search records" placeholder="Search this section…" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>{busy&&items.length===0?<div className="admin-skeleton-list" aria-label="Loading records"><i/><i/><i/></div>:items.length===0?<p className="admin-empty-state">No records found in this section.</p>:visibleItems.length===0?<p className="admin-empty-state">No records match “{search}”.</p>:visibleItems.map(item=><article key={item.id} draggable onDragStart={()=>setDraggingId(item.id)} onDragEnd={()=>setDraggingId(null)} className={(removingId===item.id?'is-removing ':'')+(swipedId===item.id?'is-swiped ':'')+(draggingId===item.id?'is-dragging':'')} onPointerDown={e=>{if(e.pointerType==='touch')swipeStart.current={id:item.id,x:e.clientX,y:e.clientY}}} onPointerUp={e=>{const start=swipeStart.current;if(start&&start.id===item.id&&start.x-e.clientX>55&&Math.abs(start.y-e.clientY)<50)setSwipedId(item.id);else if(start&&start.id===item.id&&e.clientX-start.x>45)setSwipedId(null);swipeStart.current=null}} onPointerMove={tiltMove} onPointerLeave={tiltReset}><div className="admin-record-copy"><small className={item.is_published||item.status==='approved'?'is-published':''}>{item.status|| (item.is_published?'PUBLISHED':'DRAFT')}</small><h3>{item.title||item.requester_name|| (item.is_anonymous?'Anonymous request':'Submission')}</h3><p>{item.description||item.request_text||item.body||item.location||''}</p><time>{item.created_at?new Date(item.created_at).toLocaleString():''}</time></div><div className="admin-content-actions">{kind==='prayer_requests'?<><button type="button" onClick={()=>void update(item.id,{status:'praying'})}>Praying</button><button type="button" onClick={()=>void update(item.id,{status:'answered'})}>Answered</button><button type="button" onClick={()=>void update(item.id,{status:'archived'})}>Archive</button></>:kind==='community_posts'?<><button type="button" onClick={()=>void update(item.id,{status:'approved'})}><Check size={14}/> Approve</button><button type="button" onClick={()=>void update(item.id,{status:'rejected'})}>Reject</button></>:<><button type="button" onClick={()=>void update(item.id,{values:{is_published:!item.is_published}})}>{item.is_published?'Unpublish':'Publish'}</button><button type="button" className={holdingId===item.id?'hold-delete is-holding':'hold-delete'} aria-label="Hold to delete record" title="Hold to confirm deletion" onPointerDown={e=>{e.preventDefault();beginHold(item.id)}} onPointerUp={cancelHold} onPointerLeave={cancelHold} onPointerCancel={cancelHold} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();beginHold(item.id)}}} onKeyUp={e=>{if(e.key===" "||e.key==="Enter")cancelHold()}} onBlur={cancelHold}><Trash2 size={14}/><span>{holdingId===item.id?'Hold…':'Hold to delete'}</span></button></>}</div></article>)}</div>
+  <div className={busy?'admin-content-list is-refreshing':'admin-content-list'}><div className="admin-list-heading"><div><span className="admin-eyebrow">DATABASE RECORDS</span><h2>{active.label}</h2></div><div className="admin-list-tools"><span className="admin-record-count"><span key={items.length} className="admin-odometer">{items.length}</span> records</span><button type="button" className="admin-search-toggle" aria-label={searchOpen?'Close record search':'Search records'} onClick={()=>{setSearchOpen(v=>!v);setSearch('')}}>{searchOpen?<X size={16}/>:<Search size={16}/>}</button><input className={searchOpen?'admin-record-search is-open':'admin-record-search'} aria-label="Search records" placeholder="Search this section…" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>{busy&&items.length===0?<div className="admin-skeleton-list" aria-label="Loading records"><i/><i/><i/></div>:items.length===0?<p className="admin-empty-state">No records found in this section.</p>:visibleItems.length===0?<p className="admin-empty-state">No records match “{search}”.</p>:visibleItems.map(item=><article key={item.id} data-admin-record={item.id} draggable={!pendingDelete} onDragStart={e=>{setDraggingId(item.id);e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',item.id)}} onDragOver={e=>{if(draggingId){e.preventDefault();e.dataTransfer.dropEffect='move'}}} onDrop={e=>{e.preventDefault();const source=e.dataTransfer.getData('text/plain')||draggingId;if(source)reorderRecords(source,item.id)}} onDragEnd={()=>setDraggingId(null)} className={(removingId===item.id?'is-removing ':'')+(swipedId===item.id?'is-swiped ':'')+(draggingId===item.id?'is-dragging':'')} onPointerDown={e=>{if(e.pointerType==='touch')swipeStart.current={id:item.id,x:e.clientX,y:e.clientY}}} onPointerUp={e=>{const start=swipeStart.current;if(start&&start.id===item.id&&start.x-e.clientX>55&&Math.abs(start.y-e.clientY)<50)setSwipedId(item.id);else if(start&&start.id===item.id&&e.clientX-start.x>45)setSwipedId(null);swipeStart.current=null}} onPointerMove={tiltMove} onPointerLeave={tiltReset}><div className="admin-record-copy"><small className={item.is_published||item.status==='approved'?'is-published':''}>{item.status|| (item.is_published?'PUBLISHED':'DRAFT')}</small><h3>{item.title||item.requester_name|| (item.is_anonymous?'Anonymous request':'Submission')}</h3><p>{item.description||item.request_text||item.body||item.location||''}</p><time>{item.created_at?new Date(item.created_at).toLocaleString():''}</time></div><div className="admin-reorder-controls" aria-label="Reorder record"><button type="button" aria-label={`Move ${item.title||'record'} up`} title="Move up" disabled={items.findIndex(record=>record.id===item.id)===0||Boolean(pendingDelete)} onClick={()=>moveRecord(item.id,-1)}><ChevronUp size={15}/></button><button type="button" aria-label={`Move ${item.title||'record'} down`} title="Move down" disabled={items.findIndex(record=>record.id===item.id)===items.length-1||Boolean(pendingDelete)} onClick={()=>moveRecord(item.id,1)}><ChevronDown size={15}/></button></div><div className="admin-content-actions">{kind==='prayer_requests'?<><button type="button" onClick={()=>void update(item.id,{status:'praying'})}>Praying</button><button type="button" onClick={()=>void update(item.id,{status:'answered'})}>Answered</button><button type="button" onClick={()=>void update(item.id,{status:'archived'})}>Archive</button></>:kind==='community_posts'?<><button type="button" onClick={()=>void update(item.id,{status:'approved'})}><Check size={14}/> Approve</button><button type="button" onClick={()=>void update(item.id,{status:'rejected'})}>Reject</button></>:<><button type="button" onClick={()=>void update(item.id,{values:{is_published:!item.is_published}})}>{item.is_published?'Unpublish':'Publish'}</button><button type="button" className={holdingId===item.id?'hold-delete is-holding':'hold-delete'} aria-label="Hold to delete record" title="Hold to confirm deletion" onPointerDown={e=>{e.preventDefault();beginHold(item.id)}} onPointerUp={cancelHold} onPointerLeave={cancelHold} onPointerCancel={cancelHold} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();beginHold(item.id)}}} onKeyUp={e=>{if(e.key===" "||e.key==="Enter")cancelHold()}} onBlur={cancelHold}><Trash2 size={14}/><span>{holdingId===item.id?'Hold…':'Hold to delete'}</span></button></>}</div></article>)}</div>
  </section>
 }
