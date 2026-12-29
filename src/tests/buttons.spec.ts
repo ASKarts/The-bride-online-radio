@@ -17,7 +17,7 @@ async function waitForInteractiveShell(page: import('@playwright/test').Page, ro
   await expect(page.locator('.br-app-shell')).toBeVisible();
   await expect(page.locator('.br-boot-screen')).toBeHidden({ timeout: 8000 });
   const primaryControl = route === '/login'
-    ? page.locator('.br-app-shell button[type="submit"]')
+    ? page.locator('.br-app-shell .br-auth-submit')
     : page.getByRole('button', { name: 'Search the site' });
   await expect(primaryControl).toBeVisible({ timeout: 8000 });
 }
@@ -62,7 +62,10 @@ for (const route of routes) {
 test('button focus indicator is visible for keyboard navigation', async ({ page }) => {
   await waitForInteractiveShell(page, '/');
   const searchButton = page.getByRole('button', { name: 'Search the site' });
-  await searchButton.focus();
+  for (let index = 0; index < 16; index++) {
+    await page.keyboard.press('Tab');
+    if (await searchButton.evaluate(node => node === document.activeElement)) break;
+  }
   await expect(searchButton).toBeFocused();
   const focusStyle = await searchButton.evaluate(node => ({
     outlineStyle: getComputedStyle(node).outlineStyle,
