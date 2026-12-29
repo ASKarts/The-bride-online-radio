@@ -14,6 +14,8 @@ test.beforeEach(async ({ page }) => {
 for (const route of routes) {
   test(`buttons on ${route} have usable geometry and visible text`, async ({ page }) => {
     await page.goto(route);
+    await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
+    await expect(page.locator('.br-app-shell')).toBeVisible();
     await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 8000 }).catch(() => {});
     const controls = await page.locator('.br-app-shell button:visible').evaluateAll(nodes =>
       nodes.map(node => {
@@ -50,6 +52,8 @@ for (const route of routes) {
 
 test('button focus indicator is visible for keyboard navigation', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
+  await expect(page.locator('.br-app-shell')).toBeVisible();
   const first = page.locator('.br-app-shell button:visible').first();
   await first.focus();
   await expect(first).toBeFocused();
