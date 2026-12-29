@@ -271,6 +271,9 @@ grant select on public.audit_logs to authenticated;
 revoke truncate, references, trigger on all tables in schema public from anon, authenticated;
 alter default privileges for role postgres in schema public
   revoke truncate, references, trigger on tables from anon, authenticated;
+revoke maintain on all tables in schema public from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke maintain on tables from anon, authenticated;
 
 drop policy if exists "Published sermons are public" on public.sermons;
 drop policy if exists "Editors manage sermons" on public.sermons;
