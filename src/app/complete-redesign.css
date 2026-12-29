@@ -2586,3 +2586,54 @@ button[aria-disabled="true"] {
     transform: none !important;
   }
 }
+
+
+/* Cross-fade the menu glyphs in place to communicate the drawer state. */
+.br-app-shell .menu-icon-stack {
+  position: relative;
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+}
+.br-app-shell .menu-icon-stack svg {
+  position: absolute;
+  inset: 0;
+  width: 19px;
+  height: 19px;
+  transition: transform 180ms var(--br-ease-standard), opacity 120ms ease-out;
+}
+.br-app-shell .menu-icon-stack svg:first-child {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+.br-app-shell .menu-icon-stack svg:last-child {
+  opacity: 0;
+  transform: rotate(-75deg) scale(.78);
+}
+.br-app-shell .menu-icon-stack.is-open svg:first-child {
+  opacity: 0;
+  transform: rotate(75deg) scale(.78);
+}
+.br-app-shell .menu-icon-stack.is-open svg:last-child {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+.br-app-shell .mobile-menu-button[aria-expanded="true"] > svg {
+  transform: none;
+}
+
+/* A restored record briefly re-enters from its original position after Undo. */
+.admin-content-list [data-admin-record].is-restored {
+  animation: br-record-restore 240ms var(--br-ease-standard) both;
+}
+@keyframes br-record-restore {
+  from { opacity: .25; transform: translateY(6px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-app-shell .menu-icon-stack svg,
+  .admin-content-list [data-admin-record].is-restored {
+    animation: none !important;
+    transition: none !important;
+  }
+}
