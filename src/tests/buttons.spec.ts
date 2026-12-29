@@ -11,18 +11,28 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
+async function waitForInteractiveShell(page: import('@playwright/test').Page, route: string) {
+  await page.goto(route, { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
+  await expect(page.locator('.br-app-shell')).toBeVisible();
+  await expect(page.locator('.br-boot-screen')).toBeHidden({ timeout: 8000 });
+  const primaryControl = route === '/login'
+    ? page.locator('.br-app-shell button[type="submit"]')
+    : page.getByRole('button', { name: 'Search the site' });
+  await expect(primaryControl).toBeVisible({ timeout: 8000 });
+}
+
 for (const route of routes) {
   test(`buttons on ${route} have usable geometry and visible text`, async ({ page }) => {
-    await page.goto(route);
-    await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
-    await expect(page.locator('.br-app-shell')).toBeVisible();
-    await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 8000 }).catch(() => {});
-    const controls = await page.locator('.br-app-shell button:visible').evaluateAll(nodes =>
-      nodes.map(node => {
+    await waitForInteractiveShell(page, route);
+    const controls = await page.locator('.br-app-shell button').evaluateAll(nodes =>
+      nodes.flatMap(node => {
         const element = node as HTMLButtonElement;
         const rect = element.getBoundingClientRect();
         const style = getComputedStyle(element);
-        return {
+        const visible = rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
+        if (!visible) return [];
+        return [{
           label: (element.innerText || element.getAttribute('aria-label') || element.title || '').trim(),
           width: rect.width,
           height: rect.height,
@@ -30,9 +40,8 @@ for (const route of routes) {
           right: rect.right,
           color: style.color,
           fontSize: parseFloat(style.fontSize),
-          disabled: element.disabled,
           className: element.className.toString(),
-        };
+        }];
       }),
     );
     expect(controls.length, `Expected visible controls on ${route}`).toBeGreaterThan(0);
@@ -51,12 +60,15 @@ for (const route of routes) {
 }
 
 test('button focus indicator is visible for keyboard navigation', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
-  await expect(page.locator('.br-app-shell')).toBeVisible();
-  const first = page.locator('.br-app-shell button:visible').first();
-  await first.focus();
-  await expect(first).toBeFocused();
-  const outline = await first.evaluate(node => getComputedStyle(node).outlineStyle);
-  expect(outline).not.toBe('none');
+  await waitForInteractiveShell(page, '/');
+  const searchButton = page.getByRole('button', { name: 'Search the site' });
+  await searchButton.focus();
+  await expect(searchButton).toBeFocused();
+  const focusStyle = await searchButton.evaluate(node => ({
+    outlineStyle: getComputedStyle(node).outlineStyle,
+    outlineWidth: getComputedStyle(node).outlineWidth,
+    boxShadow: getComputedStyle(node).boxShadow,
+  }));
+  expect(focusStyle.outlineStyle).not.toBe('none');
+  expect(focusStyle.outlineWidth).not.toBe('0px');
 });
