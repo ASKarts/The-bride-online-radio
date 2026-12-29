@@ -170,6 +170,7 @@ test('mobile navigation replaces desktop navigation and stays within the viewpor
 test('mobile navigation drawer opens, navigates, and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 5000 });
   await page.getByRole('button', { name: 'Open navigation drawer' }).click();
   const drawer = page.getByRole('dialog', { name: 'Navigation menu' });
   await expect(drawer).toBeVisible();
