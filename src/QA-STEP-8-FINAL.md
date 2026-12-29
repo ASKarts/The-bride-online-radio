@@ -9,7 +9,6 @@ This file is a test record, not a declaration that all checks passed.
 - Role escalation is rejected for authenticated members.
 - Published content is publicly readable; draft content is not.
 - Radio state is controlled by the persisted broadcast setting and never inferred from stream URL presence.
-- Bible translations are hidden unless provider and licence checks pass.
 - PHOS is disabled until authenticated server-side access control and rate limiting are verified.
 - Small-screen and slow-network checks are completed.
 

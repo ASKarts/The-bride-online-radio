@@ -14,7 +14,7 @@
 
 - Preserve all existing route paths, Supabase queries, auth flows, and radio state contracts.
 - No purple, violet, lavender, gold, bronze, green, or other coloured brand accent; use black, white, and neutral grey only.
-- Do not invent ministry content or add Bible integration.
+- Do not invent ministry content.
 - Keep mobile bottom navigation, desktop inline navigation, and the expandable live player functional.
 - Support 390px, 768px, 1440px, and 1920px widths.
 - Respect reduced-motion preferences and keyboard focus visibility.
@@ -117,7 +117,7 @@
 - Consumes: shared design foundation and shell from Tasks 2–3; current data/query and form contracts.
 - Produces: consistent editorial page system with route-specific composition and no invented content.
 
-- [ ] **Step 1: Redesign the homepage hero, discovery actions, sermon rail, schedule, scripture feature, ministry introduction, and footer using existing data only.**
+- [ ] **Step 1: Redesign the homepage hero, discovery actions, sermon rail, schedule, ministry introduction, and footer using existing data only.**
   Expected: clear first-screen hierarchy and no placeholder ministry content.
 - [ ] **Step 2: Redesign listening and content-library routes with image-led editorial layouts and functional playback/content controls.**
   Expected: published content and actual player controls remain reachable.

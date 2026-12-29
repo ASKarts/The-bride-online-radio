@@ -24,7 +24,7 @@ This is a complete design-system and interface redesign, not a product rewrite. 
 ## Non-goals
 
 - No re-platforming, route replacement, database/schema changes, authentication redesign, new product features, or new ministry content.
-- Do not invent sermons, testimonials, events, scripture, statistics, schedules, or broadcast metadata.
+- Do not invent sermons, testimonials, events, statistics, schedules, or broadcast metadata.
 - Do not add a new accent colour.
 - Do not add decorative 3D/WebGL effects unless a real interaction or content need justifies the cost.
 - Do not add motion that delays access to content or creates persistent distraction.
@@ -33,7 +33,6 @@ This is a complete design-system and interface redesign, not a product rewrite. 
 
 - Existing stack remains Next.js, React, TypeScript, CSS, Supabase, and Vercel.
 - Preserve the current application shell and RadioProvider contracts; refine their presentation without breaking playback state.
-- Keep Bible integration paused.
 - Preserve working search, theme switching, mobile navigation, desktop navigation, account entry points, live player expansion, and existing route links.
 - Retain a clear light theme and dark theme, both monochrome, with photography and overlays adapted for legibility in each.
 - Avoid heavy effects on lower-powered Android devices. Prefer CSS and native browser primitives; use progressive enhancement.

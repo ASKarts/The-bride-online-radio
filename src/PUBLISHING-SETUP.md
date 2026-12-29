@@ -20,8 +20,6 @@ In Supabase Authentication URL Configuration, set the production Site URL and ad
 ## Storage
 Keep public reads limited to intentionally public media buckets. Upload and delete policies must require the appropriate authenticated staff role. Profile avatars should be written only inside the signed-in user's folder.
 
-## Bible translations
-Only show translations whose text source, access method and licence are verified. Copyrighted translations require the correct licence and attribution. Do not bundle protected text or claim that an edition is available until its provider and rights have been confirmed.
 
 ## Church media
 Use church-supplied photos and confirm that the church has permission to publish them. Do not present stock photography as a photograph of the congregation or ministry.

@@ -19,7 +19,6 @@
 
 ## Integrations
 - Radio stream connection/playback:
-- Bible provider and licence:
 - PHOS authentication/rate limit:
 
 ## Device checks
