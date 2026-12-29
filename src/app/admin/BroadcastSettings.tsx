@@ -13,12 +13,11 @@ export default function BroadcastSettings() {
   useEffect(() => {
     let active = true;
     const player = preview.current;
-    const audioPreview = preview.current;
     fetch('/api/broadcast', { cache: 'no-store' })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('Could not load settings.')))
       .then(data => { if (active) { setUrl(data.streamUrl || ''); setIsLive(Boolean(data.isLive)); setStatus(data.streamUrl ? 'A stream URL is configured.' : 'No stream URL configured yet.'); } })
       .catch(() => { if (active) setStatus('Could not load stream settings.'); });
-    return () => { active = false; audioPreview?.pause(); };
+    return () => { active = false; player?.pause(); };
   }, []);
 
   async function save(e: FormEvent) {
