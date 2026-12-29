@@ -1507,3 +1507,145 @@ html[data-theme="light"] .player-wave-label { color:#555 !important; }
 @media (prefers-reduced-motion:reduce) {
   .player-wave.active .player-wave-bars i { animation:none !important;transform:none !important; }
 }
+
+
+/* FINAL MONOCHROME SYSTEM — supersedes legacy palette tokens in earlier layers. */
+:root {
+  --accent:#ffffff !important; --accent-strong:#ffffff !important;
+  --purple:#ffffff !important; --purple-deep:#ffffff !important; --br-purple:#ffffff !important;
+  --gold:#ffffff !important; --gold-light:#ffffff !important; --gold-text:#ffffff !important;
+  --br-accent:#ffffff !important; --modern-accent:#ffffff !important;
+  --br-bg:#000000; --br-surface:#0b0b0b; --br-surface-raised:#151515;
+  --br-text:#f5f5f5; --br-muted:#a6a6a6; --br-line:rgba(255,255,255,.14);
+  --br-glass:rgba(12,12,12,.66); --br-glass-strong:rgba(8,8,8,.84);
+}
+html[data-theme="dark"] {
+  --bg:#000000 !important; --surface:#101010 !important; --panel:#090909 !important;
+  --text:#f5f5f5 !important; --muted:#a6a6a6 !important; --line:rgba(255,255,255,.14) !important;
+  --accent:#ffffff !important; --accent-strong:#ffffff !important;
+  --purple:#ffffff !important; --purple-deep:#ffffff !important; --br-purple:#ffffff !important;
+  --gold:#ffffff !important; --gold-light:#ffffff !important; --gold-text:#ffffff !important;
+  --br-accent:#ffffff !important; --modern-accent:#ffffff !important;
+}
+html[data-theme="light"] {
+  --bg:#ffffff !important; --surface:#f6f6f6 !important; --panel:#ffffff !important;
+  --text:#080808 !important; --muted:#555555 !important; --line:rgba(0,0,0,.13) !important;
+  --accent:#080808 !important; --accent-strong:#080808 !important;
+  --purple:#080808 !important; --purple-deep:#080808 !important; --br-purple:#080808 !important;
+  --gold:#080808 !important; --gold-light:#080808 !important; --gold-text:#080808 !important;
+  --br-accent:#080808 !important; --modern-accent:#080808 !important;
+  --br-bg:#ffffff; --br-surface:#f6f6f6; --br-surface-raised:#eeeeee;
+  --br-text:#080808; --br-muted:#555555; --br-line:rgba(0,0,0,.13);
+  --br-glass:rgba(255,255,255,.72); --br-glass-strong:rgba(255,255,255,.9);
+}
+/* Ensure legacy components consume the same monochrome accent in both themes. */
+.redesign-shell :is(a,button,svg,.br-eyebrow,.section-kicker,.section-top>a,.br-page-heading h1 em,
+.br-page-heading .br-eyebrow,.br-data-card small,.br-event-card small,.br-data-card>svg,
+.br-data-icon,.br-form-icon,.br-event-card a,.br-more-card>span,.quick-action>span,
+.bottom-feature>svg,.schedule-empty>svg,.schedule-empty>a,.sermon-card>div>span,.founder-banner a) {
+  accent-color:currentColor;
+}
+.redesign-shell :is(.br-eyebrow,.br-page-heading .br-eyebrow,.br-data-card small,.br-event-card small,
+.br-data-card>svg,.br-data-icon,.br-form-icon,.br-event-card a,.br-more-card>span,
+.quick-action>span,.bottom-feature>svg,.schedule-empty>svg,.schedule-empty>a,
+.sermon-card>div>span,.founder-banner a) { color:var(--br-text) !important; }
+html[data-theme="light"] .redesign-shell :is(.br-eyebrow,.br-page-heading .br-eyebrow,
+.br-data-card small,.br-event-card small,.br-data-card>svg,.br-data-icon,.br-form-icon,
+.br-event-card a,.br-more-card>span,.quick-action>span,.bottom-feature>svg,
+.schedule-empty>svg,.schedule-empty>a,.sermon-card>div>span,.founder-banner a) { color:#080808 !important; }
+.redesign-shell :is(.primary-pill,.br-auth-submit,.br-form-submit,.player-big-button,.radio-mini-play) {
+  background:#fff !important; color:#080808 !important; border-color:#fff !important;
+}
+html[data-theme="light"] .redesign-shell :is(.primary-pill,.br-auth-submit,.br-form-submit,.player-big-button,.radio-mini-play) {
+  background:#080808 !important; color:#fff !important; border-color:#080808 !important;
+}
+/* 12-column editorial grid: consistent gutters, responsive collapse. */
+.home-redesign { --br-grid-gap:clamp(16px,2vw,32px); }
+.home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards {
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--br-grid-gap);
+}
+.home-section > *, .quick-actions-grid, .daily-verse > *, .founder-banner > *, .home-bottom-cards > * { grid-column:1 / -1; min-width:0; }
+@media (min-width:1024px) {
+ .home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards { grid-template-columns:repeat(12,minmax(0,1fr)); }
+ .home-section > .section-top { grid-column:1 / -1; }
+ .home-section > :not(.section-top) { grid-column:2 / 12; }
+ .quick-actions-grid { grid-column:2 / 12; }
+}
+/* Header, brand rail and mobile navigation use one continuous liquid-glass material. */
+.redesign-header,.redesign-bottom-nav,.br-push-drawer,.br-bottom-search,.br-shortcuts-popover {
+  -webkit-backdrop-filter:blur(30px) saturate(1.18) !important;
+  backdrop-filter:blur(30px) saturate(1.18) !important;
+}
+.redesign-header { background:rgba(7,7,7,.68) !important;border-bottom:1px solid rgba(255,255,255,.13) !important; }
+.redesign-header::before,.redesign-bottom-nav::before {
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 38%,rgba(255,255,255,.025));
+}
+.redesign-bottom-nav { position:fixed !important;isolation:isolate;overflow:hidden; }
+.redesign-bottom-nav a.active { background:rgba(255,255,255,.16) !important;color:#fff !important;border:1px solid rgba(255,255,255,.24) !important;box-shadow:inset 0 1px rgba(255,255,255,.2),0 5px 20px rgba(0,0,0,.12) !important; }
+html[data-theme="light"] .redesign-header { background:rgba(255,255,255,.72) !important;border-color:rgba(0,0,0,.11) !important; }
+html[data-theme="light"] .redesign-bottom-nav { background:rgba(255,255,255,.76) !important;border-color:rgba(0,0,0,.13) !important; }
+html[data-theme="light"] .redesign-bottom-nav a.active { background:rgba(0,0,0,.085) !important;color:#080808 !important;border-color:rgba(0,0,0,.16) !important;box-shadow:inset 0 1px #fff,0 5px 20px rgba(0,0,0,.06) !important; }
+/* Fix light-mode contrast on every major surface, controls, forms and overlays. */
+html[data-theme="light"] body,html[data-theme="light"] .br-app-shell,
+html[data-theme="light"] .br-page-content,html[data-theme="light"] .redesign-page-content,
+html[data-theme="light"] .br-inner-page,html[data-theme="light"] .admin-page,
+html[data-theme="light"] .player-screen { background:#fff !important;color:#080808 !important; }
+html[data-theme="light"] .redesign-shell :is(h1,h2,h3,h4,strong,label,legend,summary) { color:#080808; }
+html[data-theme="light"] .redesign-shell :is(p,small,.muted,.description) { color:#555; }
+html[data-theme="light"] .redesign-shell :is(.br-content-card,.br-panel,.br-surface,.br-data-card,
+.br-event-card,.br-more-card,.admin-card,.admin-panel,.admin-stat-card,.br-auth-card,
+.schedule-empty,.sermon-card,.quick-action,.bottom-feature,.br-form-card) {
+ background:#f7f7f7 !important;color:#080808 !important;border-color:rgba(0,0,0,.12) !important;
+ box-shadow:0 12px 32px rgba(0,0,0,.045) !important;
+}
+html[data-theme="light"] .redesign-shell :is(input,textarea,select) {
+ background:#fff !important;color:#080808 !important;border-color:rgba(0,0,0,.2) !important;
+}
+html[data-theme="light"] .redesign-shell :is(input,textarea,select)::placeholder { color:#777 !important; }
+html[data-theme="light"] .br-push-drawer,html[data-theme="light"] .br-bottom-search,
+html[data-theme="light"] .br-shortcuts-popover { background:rgba(255,255,255,.94) !important;color:#080808 !important;border-color:rgba(0,0,0,.12) !important; }
+html[data-theme="light"] .br-push-drawer a,html[data-theme="light"] .br-search-results a { color:#111 !important; }
+/* Audio dock: an intentional three-part control with a quiet live-signal signature. */
+.radio-mini-player { isolation:isolate;overflow:hidden; }
+.radio-mini-player::after { content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);pointer-events:none; }
+.radio-mini-open { grid-template-columns:42px minmax(0,1fr) 46px auto !important; }
+.radio-mini-visualizer { width:42px !important;gap:3px !important; }
+.radio-mini-visualizer i { width:2px !important; }
+.radio-mini-player .radio-mini-play { background:#fff !important;color:#080808 !important;border:0 !important; }
+html[data-theme="light"] .radio-mini-player .radio-mini-play { background:#080808 !important;color:#fff !important; }
+html[data-theme="light"] .radio-mini-copy strong,html[data-theme="light"] .radio-mini-copy small,
+html[data-theme="light"] .radio-mini-details { color:#111 !important; }
+.player-wave { position:relative;overflow:hidden; }
+.player-wave::before { content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.09),transparent 66%); }
+.player-wave-label { position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.16em;opacity:.68; }
+.player-wave-bars { display:flex;align-items:center;justify-content:center;gap:clamp(2px,.45vw,5px);width:100%;height:100%;padding:22px 10px 0; }
+.player-wave-bars i { flex:1 1 0;max-width:5px;height:var(--h,18px);border-radius:99px;background:currentColor;opacity:.32;transform:scaleY(.28);transform-origin:center; }
+.player-wave.active .player-wave-bars i { animation:br-audio-signal 720ms ease-in-out infinite alternate;opacity:.88; }
+.player-wave.active .player-wave-bars i:nth-child(3n) { animation-duration:590ms; }
+.player-wave.active .player-wave-bars i:nth-child(4n) { animation-duration:910ms; }
+.player-wave.active .player-wave-bars i:nth-child(5n) { animation-delay:-430ms; }
+@keyframes br-audio-signal { from{transform:scaleY(.16);opacity:.38} to{transform:scaleY(1);opacity:.96} }
+/* Motion primitives: progressive reveal and scroll-linked entrance, never blocking content. */
+@media (prefers-reduced-motion:no-preference) {
+ .home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards,
+ .br-inner-page > section,.br-more-group {
+   animation:br-content-arrive .65s var(--br-ease-out) both;
+ }
+ .home-section:nth-of-type(2),.br-inner-page > section:nth-of-type(2) { animation-delay:70ms; }
+ .home-section:nth-of-type(3),.br-inner-page > section:nth-of-type(3) { animation-delay:130ms; }
+ .quick-action,.sermon-card,.br-more-card,.bottom-feature { transition:transform 240ms var(--br-ease-out),border-color 240ms ease,background 240ms ease,box-shadow 240ms ease; }
+ .quick-action:hover,.sermon-card:hover,.br-more-card:hover,.bottom-feature:hover { transform:translateY(-3px); }
+}
+@keyframes br-content-arrive { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@media (prefers-reduced-motion:reduce) {
+ .home-section,.quick-actions,.daily-verse,.founder-banner,.home-bottom-cards,
+ .br-inner-page > section,.br-more-group { animation:none !important; }
+ .player-wave.active .player-wave-bars i,.radio-mini-visualizer.is-active i { animation:none !important;transform:none !important; }
+}
+@media (max-width:767px) {
+ .radio-mini-open { grid-template-columns:38px minmax(0,1fr) 36px auto !important;gap:7px !important; }
+ .radio-mini-visualizer { display:inline-flex !important;width:34px !important; }
+ .radio-mini-expand-hint { font-size:7px !important; }
+ .redesign-bottom-nav { -webkit-backdrop-filter:blur(28px) saturate(1.2) !important;backdrop-filter:blur(28px) saturate(1.2) !important; }
+}
