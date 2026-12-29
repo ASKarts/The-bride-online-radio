@@ -20,7 +20,7 @@ function ToolGrid({items}:{items:typeof publishing}) {
 }
 export default async function AdminPage(){
  let supabase;try{supabase=await createClient()}catch{redirect('/login?next=/admin')}
- const {data:{user}}=await supabase.auth.getUser();if(!user)redirect('/login?next=/admin');
+ const authResult=await supabase.auth.getUser().catch(()=>null);const user=authResult?.data.user??null;if(!user)redirect('/login?next=/admin');
  const {data:profile}=await supabase.from('profiles').select('display_name,role').eq('id',user.id).maybeSingle();
  if(!profile||!['admin','editor','prayer_team','moderator'].includes(profile.role||''))redirect('/');
  const role=profile.role.replace('_',' ');
