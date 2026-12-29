@@ -6,7 +6,7 @@ const layoutPath = new URL('../app/layout.tsx', import.meta.url);
 const appShellPath = new URL('../components/AppShell.tsx', import.meta.url);
 const listenPath = new URL('../app/listen/page.tsx', import.meta.url);
 const webglPath = new URL('../components/AmbientWebGL.tsx', import.meta.url);
-const legacyCssPaths = ['redesign.css', 'taste-refinements.css', 'craft-refinements.css'].map(name => new URL(`../app/${name}`, import.meta.url));
+const legacyCssPaths = ['globals.css', 'redesign.css', 'taste-refinements.css', 'craft-refinements.css'].map(name => new URL(`../app/${name}`, import.meta.url));
 assert.ok(fs.existsSync(cssPath), 'complete-redesign.css must exist');
 const css = fs.readFileSync(cssPath, 'utf8');
 const layout = fs.readFileSync(layoutPath, 'utf8');
