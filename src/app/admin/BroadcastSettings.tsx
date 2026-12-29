@@ -12,6 +12,7 @@ export default function BroadcastSettings() {
 
   useEffect(() => {
     let active = true;
+    const player = preview.current;
     const audioPreview = preview.current;
     fetch('/api/broadcast', { cache: 'no-store' })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('Could not load settings.')))
