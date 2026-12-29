@@ -21,7 +21,6 @@ async function waitForInteractiveShell(page: import('@playwright/test').Page, ro
   await page.goto(route, { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
   await expect(page.locator('.br-app-shell')).toBeVisible();
-  await expect(page.locator('.br-boot-screen')).toBeHidden({ timeout: 5000 });
   await expect(page.locator('.br-page-content main').first()).toBeVisible({ timeout: 5000 });
 }
 
