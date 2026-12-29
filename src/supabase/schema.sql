@@ -267,6 +267,11 @@ grant select, insert, update, delete on public.prayer_requests, public.community
 grant insert on public.prayer_requests, public.community_posts to anon;
 grant select on public.audit_logs to authenticated;
 
+-- Remove privileges that bypass row-level security or are unnecessary for the application.
+revoke truncate, references, trigger on all tables in schema public from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke truncate, references, trigger on tables from anon, authenticated;
+
 drop policy if exists "Published sermons are public" on public.sermons;
 drop policy if exists "Editors manage sermons" on public.sermons;
 create policy "Published sermons are public" on public.sermons
