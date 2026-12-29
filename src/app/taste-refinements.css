@@ -566,10 +566,10 @@ html[data-theme="light"] :is(.redesign-header,.radio-mini-player,.br-bottom-sear
 .br-bottom-search,.br-push-drawer,.br-shortcuts-popover{
  box-shadow:0 28px 80px rgba(0,0,0,.22)!important;
 }
-.br-push-drawer{animation:br-drawer-in .28s cubic-bezier(.2,.8,.2,1) both}
-.br-bottom-search{animation:br-search-in .26s cubic-bezier(.2,.8,.2,1) both}
-@keyframes br-drawer-in{from{transform:translateX(28px);opacity:.7}to{transform:translateX(0);opacity:1}}
-@keyframes br-search-in{from{transform:translateY(28px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.br-push-drawer{animation:br-drawer-in 240ms var(--br-ease-drawer) both;transform-origin:left center}
+.br-bottom-search{animation:br-search-in 220ms var(--br-ease-drawer) both;transform-origin:center bottom}
+@keyframes br-drawer-in{from{transform:translateX(-16px) scale(.98);opacity:.9}to{transform:translateX(0) scale(1);opacity:1}}
+@keyframes br-search-in{from{transform:translateY(16px) scale(.99);opacity:.9}to{transform:translateY(0) scale(1);opacity:1}}
 
 /* A single ambient light field: restrained, local, and never neon. */
 .redesign-shell{position:relative;isolation:isolate}
