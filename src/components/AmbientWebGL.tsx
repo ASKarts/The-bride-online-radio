@@ -54,7 +54,8 @@ export default function AmbientWebGL(){
   gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
   const resolution=gl.getUniformLocation(program,'resolution');
   const time=gl.getUniformLocation(program,'time');
-  let frame=0,started=performance.now(),visible=true;
+  let frame=0,visible=true;
+  const started=performance.now();
   const resize=()=>{
    const dpr=Math.min(window.devicePixelRatio||1,1.25);
    const width=Math.max(1,Math.floor(canvas.clientWidth*dpr));
