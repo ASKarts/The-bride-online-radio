@@ -2074,3 +2074,85 @@ html[data-theme="light"] .redesign-header .icon-action { color:#111 !important;b
   .br-app-shell button:hover,.br-app-shell a[role="button"]:hover { transform:none !important; }
 }
 
+/* Motion quality pass — Emil Kowalski principles.
+   Motion is feedback or spatial context, never decoration on frequent controls. */
+:root {
+  --br-motion-fast: 120ms;
+  --br-motion-base: 160ms;
+  --br-ease: cubic-bezier(.23,1,.32,1);
+  --br-ease-out: cubic-bezier(.23,1,.32,1);
+  --br-ease-in-out: cubic-bezier(.77,0,.175,1);
+  --br-ease-drawer: cubic-bezier(.32,.72,0,1);
+}
+
+/* Press feedback: fast, interruptible, and subtle. */
+.br-app-shell button:not(:disabled),
+.br-app-shell a[role="button"] {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    transform 120ms var(--br-ease-out);
+}
+.br-app-shell button:not(:disabled):active,
+.br-app-shell a[role="button"]:active {
+  transform:scale(.97);
+  transition-duration:120ms;
+}
+
+/* Touch devices must not retain hover-only visual states after a tap. */
+@media (hover:none), (pointer:coarse) {
+  .br-app-shell button:not(:disabled):hover,
+  .br-app-shell a[role="button"]:hover {
+    transform:none !important;
+  }
+  .br-app-shell .player-big-button:not(:disabled):hover {
+    transform:none !important;
+  }
+}
+
+/* Hover lift is reserved for precise pointer devices and never applied to touch. */
+@media (hover:hover) and (pointer:fine) {
+  .br-app-shell :is(.primary-pill,.br-primary-button,.br-submit-button,.br-auth-submit,.br-form-submit,.admin-primary-button,.player-big-button):not(:disabled):hover {
+    transform:translateY(-1px);
+  }
+}
+
+/* Frequent navigation is immediate; active state is conveyed by the persistent pill. */
+.br-app-shell .redesign-bottom-nav a:active,
+.br-app-shell .redesign-bottom-nav > button:active {
+  transform:scale(.97) !important;
+}
+.br-app-shell .redesign-bottom-nav a.active svg {
+  animation:none !important;
+}
+
+/* Origin-aware overlays: retain their spatial entry, use the dedicated drawer curve. */
+.br-app-shell .br-push-drawer {
+  animation-timing-function:var(--br-ease-drawer) !important;
+  transform-origin:left center;
+}
+.br-app-shell .br-bottom-search {
+  animation-timing-function:var(--br-ease-drawer) !important;
+  transform-origin:center bottom;
+}
+.br-app-shell .br-shortcuts-popover {
+  animation-timing-function:var(--br-ease-out) !important;
+  transform-origin:center bottom;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .br-app-shell button,
+  .br-app-shell a[role="button"] {
+    transition:none !important;
+    animation:none !important;
+  }
+  .br-app-shell button:hover,
+  .br-app-shell a[role="button"]:hover,
+  .br-app-shell button:active,
+  .br-app-shell a[role="button"]:active {
+    transform:none !important;
+  }
+}
