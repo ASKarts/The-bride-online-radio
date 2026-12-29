@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 
 const routes = ['/', '/listen', '/login', '/more'];
 
+test.describe.configure({ timeout: 15_000, retries: 0 });
+
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => console.error(`[browser pageerror] ${error.stack || error.message}`));
   page.on('console', message => {
@@ -19,11 +21,11 @@ async function waitForInteractiveShell(page: import('@playwright/test').Page, ro
   await page.goto(route, { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
   await expect(page.locator('.br-app-shell')).toBeVisible();
-  await expect(page.locator('.br-boot-screen')).toBeHidden({ timeout: 8000 });
+  await expect(page.locator('.br-boot-screen')).toBeHidden({ timeout: 5000 });
   const primaryControl = route === '/login'
     ? page.locator('.br-app-shell .br-auth-submit')
     : page.getByRole('button', { name: 'Search the site' });
-  await expect(primaryControl).toBeVisible({ timeout: 8000 });
+  await expect(primaryControl).toBeVisible({ timeout: 5000 });
 }
 
 for (const route of routes) {
