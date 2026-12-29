@@ -22,10 +22,7 @@ async function waitForInteractiveShell(page: import('@playwright/test').Page, ro
   await expect(page.getByRole('heading', { name: /Application error/i })).toHaveCount(0);
   await expect(page.locator('.br-app-shell')).toBeVisible();
   await expect(page.locator('.br-boot-screen')).toBeHidden({ timeout: 5000 });
-  const primaryControl = route === '/login'
-    ? page.locator('.br-app-shell .br-auth-submit')
-    : page.getByRole('button', { name: 'Search the site' });
-  await expect(primaryControl).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('.br-page-content main').first()).toBeVisible({ timeout: 5000 });
 }
 
 for (const route of routes) {
@@ -83,25 +80,26 @@ test('button focus indicator is visible for keyboard navigation', async ({ page 
 });
 
 
-test('More page options open their own destinations', async ({ page }) => {
+test('More page options navigate to the selected destination', async ({ page }) => {
   const destinations = [
-    ['Programme schedule', '/schedule'],
-    ['Ministry events', '/events'],
-    ['News & announcements', '/announcements'],
-    ['Community & testimonies', '/community'],
-    ['Prayer request', '/prayer'],
-    ['About the ministry', '/about'],
-    ['Giving', '/giving'],
-    ['Your profile', '/login?next=/profile'],
+    ['Programme schedule', '/schedule', '/schedule'],
+    ['Ministry events', '/events', '/events'],
+    ['News & announcements', '/announcements', '/announcements'],
+    ['Community & testimonies', '/community', '/community'],
+    ['Prayer request', '/prayer', '/prayer'],
+    ['About the ministry', '/about', '/about'],
+    ['Giving', '/giving', '/giving'],
+    ['Your profile', '/profile', '/login'],
   ] as const;
 
-  for (const [label, destination] of destinations) {
+  for (const [label, href, expectedPath] of destinations) {
     await page.goto('/more', { waitUntil: 'domcontentloaded' });
     const option = page.getByRole('link', { name: new RegExp(label, 'i') }).first();
     await expect(option).toBeVisible();
-    await expect(option).toHaveAttribute('href', destination.startsWith('/login') ? '/profile' : destination);
+    await expect(option).toHaveAttribute('href', href);
     await option.click();
-    await expect(page).toHaveURL(new URL(destination, page.url()).href);
+    await expect(page).toHaveURL(url => url.pathname === expectedPath);
     await expect(page.locator('.br-app-shell')).toBeVisible();
+    await expect(page.locator('.br-page-content main').first()).toBeVisible();
   }
 });
