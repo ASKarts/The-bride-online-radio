@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import DecodeHeadline from '@/components/DecodeHeadline';
+import AmbientWebGL from '@/components/AmbientWebGL';
 import { createClient } from '@/lib/supabase/server';
 import { CalendarDays, Headphones, Radio, HeartHandshake, ArrowRight, Play, Clock3, Users, Gift } from 'lucide-react';
 
@@ -23,6 +24,7 @@ export default async function HomePage(){
  const current=todays.find(row=>String(row.start_time).slice(0,5)<=ghTime&&String(row.end_time).slice(0,5)>ghTime);
  return <main className="home-redesign">
   <section className="home-hero" style={{backgroundImage:'linear-gradient(0deg,rgba(15,19,16,.88) 0%,rgba(15,19,16,.38) 46%,rgba(15,19,16,.06) 100%),url("'+heroPhoto+'")'}}>
+   <AmbientWebGL/>
    <div className="hero-content"><div className="live-label">{broadcastLive&&<i/>}{broadcastLive?'LIVE RADIO':'ONLINE RADIO'} <span>·</span> THE BRIDE ONLINE</div><h1>In His<br/><em><DecodeHeadline text="Presence."/></em></h1><p>Worship that draws you closer. Teaching that stays with you.</p><Link href="/listen" className="primary-pill"><Play size={17} fill="currentColor"/> {broadcastLive?'Listen Live':'Listen to Radio'} <ArrowRight size={17}/></Link></div>
    <div className="hero-caption"><span>WORSHIP · TEACHING · COMMUNITY</span><span>GHANA · BROADCASTING ONLINE</span></div>
   </section>
