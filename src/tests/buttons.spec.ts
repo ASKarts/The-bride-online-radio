@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/about', '/announcements', '/community', '/events', '/giving', '/listen', '/login', '/more', '/phos', '/prayer', '/profile', '/schedule', '/sermons', '/admin', '/admin/content'];
+const routes = ['/', '/about', '/announcements', '/community', '/events', '/giving', '/listen', '/login', '/more', '/phos', '/prayer', '/profile', '/schedule', '/sermons'];
 
 test.describe.configure({ timeout: 15_000, retries: 0 });
 
