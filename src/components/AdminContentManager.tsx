@@ -5,6 +5,7 @@ import {createClient} from '@/lib/supabase/client';
 
 export type Kind='sermons'|'schedule'|'events'|'announcements'|'prayer_requests'|'community_posts';
 type Field={name:string;label:string;type?:string;required?:boolean;wide?:boolean};
+type ContentRecord=Record<string,unknown>&{id:string;title?:string|null;description?:string|null;body?:string|null;request_text?:string|null;requester_name?:string|null;is_anonymous?:boolean;status?:string|null;is_published?:boolean;created_at?:string|null;location?:string|null};
 const kinds:{id:Kind;label:string;fields:Field[]}[]=[
 {id:'sermons',label:'Sermons',fields:[{name:'title',label:'Message title',required:true},{name:'speaker',label:'Speaker'},{name:'series',label:'Series'},{name:'scripture_reference',label:'Scripture reference'},{name:'audio_url',label:'Sermon audio file',type:'file-audio',wide:true},{name:'image_url',label:'Sermon cover image',type:'file-image',wide:true},{name:'duration_seconds',label:'Duration (seconds)',type:'number'},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
 {id:'schedule',label:'Programme schedule',fields:[{name:'title',label:'Programme title',required:true},{name:'host',label:'Host'},{name:'day_of_week',label:'Day (0 Sunday – 6 Saturday)',type:'number',required:true},{name:'start_time',label:'Start time',type:'time',required:true},{name:'end_time',label:'End time',type:'time',required:true},{name:'description',label:'Description',type:'textarea',wide:true},{name:'is_published',label:'Publish immediately',type:'checkbox'}]},
@@ -16,8 +17,8 @@ const kinds:{id:Kind;label:string;fields:Field[]}[]=[
 
 export default function AdminContentManager({initialKind='sermons'}:{initialKind?:Kind}){
  const [kind,setKind]=useState<Kind>(initialKind);
- const [items,setItems]=useState<any[]>([]);
- const [form,setForm]=useState<Record<string,any>>({is_published:false,timezone:'Africa/Accra'});
+ const [items,setItems]=useState<ContentRecord[]>([]);
+ const [form,setForm]=useState<Record<string,unknown>>({is_published:false,timezone:'Africa/Accra'});
  const [status,setStatus]=useState('');
  const [busy,setBusy]=useState(false);
  const [uploading,setUploading]=useState<string|null>(null);
@@ -33,6 +34,7 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
  const lastPointer=useRef<{x:number;y:number;t:number}|null>(null);
  const visibleItems=items.filter(item=>[item.title,item.description,item.body,item.request_text,item.requester_name].filter(Boolean).join(' ').toLowerCase().includes(search.trim().toLowerCase()));
  const active=kinds.find(k=>k.id===kind)!;
+ const fieldValue=(name:string):string|number=>{const value=form[name];return typeof value==='string'||typeof value==='number'?value:''};
  const load=useCallback(async()=>{
   setBusy(true);setStatus('');
   try{const r=await fetch('/api/admin/content?kind='+kind,{cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not load records.');setItems(d.items||[])}
@@ -107,14 +109,14 @@ export default function AdminContentManager({initialKind='sermons'}:{initialKind
 {active.fields.map(f=><div key={f.name} className={'admin-field'+(f.wide?' wide':'')}>
 {f.type==='checkbox'?<label className="admin-checkbox-field"><input type="checkbox" checked={Boolean(form[f.name])} onChange={e=>setForm(v=>({...v,[f.name]:e.target.checked}))}/>{f.label}</label>:<>
 <span className="admin-field-label">{f.label}</span>
-{f.type==='textarea'?<textarea aria-label={f.label} required={f.required} rows={4} value={form[f.name]||''} onChange={e=>setForm(v=>({...v,[f.name]:e.target.value}))}/>:
+{f.type==='textarea'?<textarea aria-label={f.label} required={f.required} rows={4} value={fieldValue(f.name)} onChange={e=>setForm(v=>({...v,[f.name]:e.target.value}))}/>:
 f.type==='file-audio'||f.type==='file-image'?<div className="admin-media-picker">
 <label className="admin-media-pick">
 <input type="file" aria-label={f.label} accept={f.type==='file-audio'?'audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac':'image/*'} onChange={e=>{void uploadMedia(f.name,e.target.files?.[0]);e.currentTarget.value=''}}/>
 <span>{f.type==='file-audio'?<FileAudio size={18}/>:<ImageIcon size={18}/>}<span><strong>{uploading===f.name?'Uploading…':form[f.name]?'Choose a different file':'Choose from Gallery or Files'}</strong><small>{f.type==='file-audio'?'MP3, M4A, AAC, WAV, OGG or FLAC · up to 200 MB':'JPG, PNG, WEBP or GIF · up to 12 MB'}</small></span><UploadCloud size={17}/></span>
 </label>
 {form[f.name]&&<span className="admin-media-attached"><Check size={13}/> File attached</span>}
-<input className="admin-media-url" type="url" placeholder="Or paste an existing media URL" value={form[f.name]??''} onChange={e=>setForm(v=>({...v,[f.name]:e.target.value}))}/>
+<input className="admin-media-url" type="url" placeholder="Or paste an existing media URL" value={fieldValue(f.name)} onChange={e=>setForm(v=>({...v,[f.name]:e.target.value}))}/>
 </div>:
 <input aria-label={f.label} type={f.type||'text'} required={f.required} value={form[f.name]??''} onChange={e=>setForm(v=>({...v,[f.name]:f.type==='number'?(e.target.value===''?'':Number(e.target.value)):e.target.value}))}/>}
 </>}
