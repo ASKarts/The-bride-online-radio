@@ -10,7 +10,7 @@ const config={
  community_posts:{table:'community_posts',roles:['admin','moderator'],fields:[]}
 } as const;
 type Kind=keyof typeof config;
-async function authorize(kind:string){const item=config[kind as Kind];if(!item)return {error:'Unknown content type.',status:400 as const};const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)return {error:'Sign in required.',status:401 as const};const {data:profile}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();if(!profile||!(item.roles as readonly string[]).includes(profile.role))return {error:'You do not have permission to manage this content.',status:403 as const};return {db,user,role:profile.role,item};}
+async function authorize(kind:string){const item=config[kind as Kind];if(!item)return {error:'Unknown content type.',status:400 as const};const db=await createClient();const authResult=await db.auth.getUser().catch(()=>null);const user=authResult?.data.user??null;if(!user)return {error:'Sign in required.',status:401 as const};const {data:profile}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();if(!profile||!(item.roles as readonly string[]).includes(profile.role))return {error:'You do not have permission to manage this content.',status:403 as const};return {db,user,role:profile.role,item};}
 function clean(values:Record<string,unknown>,allowed:readonly string[]){return Object.fromEntries(Object.entries(values).filter(([key,value])=>allowed.includes(key)&&value!==undefined));}
 export async function GET(request:NextRequest){
  const kind=request.nextUrl.searchParams.get('kind')||'sermons';const auth=await authorize(kind);if('error'in auth)return NextResponse.json({error:auth.error},{status:auth.status});
