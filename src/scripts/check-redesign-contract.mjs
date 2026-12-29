@@ -31,6 +31,7 @@ assert.match(webgl, /getContext\('webgl'/, 'the hero must include the lightweigh
 assert.match(webgl, /prefers-reduced-motion/, 'WebGL ambience must respect reduced motion');
 for (const path of legacyCssPaths) {
   const legacyCss = fs.readFileSync(path, 'utf8');
-  assert.doesNotMatch(legacyCss, /#(?:8f7bea|c7b7df|f7f4ff|b7aecf|0b0814|17112a)\b/i, `legacy purple/night-blue palette remains in ${path.pathname}`);
+  assert.doesNotMatch(legacyCss, /#(?:8f7bea|c7b7df|f7f4ff|b7aecf|0b0814|17112a|1b1433|e5dfef|e3ddec|d3cbdc|d8c9f1|8f85a3|8a8296|eeeaf4|eee7f3|f1ecfa|faf8ff)\b/i, `legacy purple/night-blue palette remains in ${path.pathname}`);
+  assert.doesNotMatch(legacyCss, /rgba?\(\s*(?:174\s*,\s*139\s*,\s*255|220\s*,\s*197\s*,\s*255|27\s*,\s*20\s*,\s*51|49\s*,\s*35\s*,\s*80|59\s*,\s*42\s*,\s*87|32\s*,\s*23\s*,\s*52)\b/i, `legacy purple RGB accent remains in ${path.pathname}`);
 }
 console.log('Complete redesign contract checks passed.');
