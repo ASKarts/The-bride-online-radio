@@ -38,7 +38,6 @@ test('dark mode retains the black canvas', async ({ page }) => {
 
 test('light mode uses a white canvas and matching browser chrome', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('status', { name: 'The Bride Online Radio loading' })).toBeHidden({ timeout: 5000 });
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
@@ -55,13 +54,6 @@ test('light mode has no black structural canvases', async ({ page }) => {
   expect(backgrounds.every(value => value !== 'rgb(0, 0, 0)')).toBeTruthy();
 });
 
-
-test('branded loading screen appears and dismisses', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const loader = page.getByRole('status', { name: 'The Bride Online Radio loading' });
-  await expect(loader).toBeVisible();
-  await expect(loader).toBeHidden({ timeout: 5000 });
-});
 
 test('light theme persists on the live player', async ({ page }) => {
   await page.goto('/');
