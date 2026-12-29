@@ -81,3 +81,27 @@ test('button focus indicator is visible for keyboard navigation', async ({ page 
   expect(focusStyle.outlineStyle).not.toBe('none');
   expect(focusStyle.outlineWidth).not.toBe('0px');
 });
+
+
+test('More page options open their own destinations', async ({ page }) => {
+  const destinations = [
+    ['Programme schedule', '/schedule'],
+    ['Ministry events', '/events'],
+    ['News & announcements', '/announcements'],
+    ['Community & testimonies', '/community'],
+    ['Prayer request', '/prayer'],
+    ['About the ministry', '/about'],
+    ['Giving', '/giving'],
+    ['Your profile', '/login?next=/profile'],
+  ] as const;
+
+  for (const [label, destination] of destinations) {
+    await page.goto('/more', { waitUntil: 'domcontentloaded' });
+    const option = page.getByRole('link', { name: new RegExp(label, 'i') }).first();
+    await expect(option).toBeVisible();
+    await expect(option).toHaveAttribute('href', destination.startsWith('/login') ? '/profile' : destination);
+    await option.click();
+    await expect(page).toHaveURL(new RegExp(destination.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
+    await expect(page.locator('.br-app-shell')).toBeVisible();
+  }
+});
