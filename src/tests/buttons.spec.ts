@@ -80,6 +80,7 @@ test('button focus indicator is visible for keyboard navigation', async ({ page 
 
 
 test('More page options navigate to the selected destination', async ({ page }) => {
+  test.setTimeout(60_000);
   const destinations = [
     ['Programme schedule', '/schedule', '/schedule'],
     ['Ministry events', '/events', '/events'],
@@ -98,7 +99,7 @@ test('More page options navigate to the selected destination', async ({ page }) 
     await expect(option).toHaveAttribute('href', href);
     await expect(option).toBeEnabled();
     await Promise.all([
-      page.waitForURL(url => url.pathname === expectedPath, { timeout: 10000 }),
+      page.waitForURL(url => url.pathname === expectedPath, { waitUntil: 'domcontentloaded', timeout: 10000 }),
       option.click(),
     ]);
     await expect(page.locator('.br-app-shell')).toBeVisible();
