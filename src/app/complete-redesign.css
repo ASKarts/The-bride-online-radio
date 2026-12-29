@@ -1824,7 +1824,7 @@ html[data-theme="light"] .redesign-header .icon-action { color:#111 !important;b
   --br-button-text: 12px;
   --br-button-hover-y: -1px;
 }
-.br-app-shell button:not(.radio-mini-open):not(.radio-mini-play):not(.radio-mini-volume):not(.player-big-button):not(.icon-action):not(.theme-toggle):not(.mobile-menu):not(.br-control-icon):not(.br-sermon-controls button):not(.br-sermon-thumb button):not(.br-auth-input button):not(.br-search-title button):not(.br-search-field button):not(.br-drawer-head button):not(.br-shortcuts-popover button):not(.br-auth-tabs button):not(.admin-content-tabs button):not(.redesign-bottom-nav button) {
+.br-app-shell :where(button:not(.radio-mini-open):not(.radio-mini-play):not(.radio-mini-volume):not(.player-big-button):not(.icon-action):not(.theme-toggle):not(.mobile-menu):not(.br-control-icon):not(.br-sermon-controls button):not(.br-sermon-thumb button):not(.br-auth-input button):not(.br-search-title button):not(.br-search-field button):not(.br-drawer-head button):not(.br-shortcuts-popover button):not(.br-auth-tabs button):not(.admin-content-tabs button):not(.redesign-bottom-nav button)) {
   min-height:var(--br-button-height);
   padding:10px var(--br-button-pad-x);
   border:1px solid var(--br-line-strong);
@@ -1851,7 +1851,7 @@ html[data-theme="light"] .redesign-header .icon-action { color:#111 !important;b
     box-shadow var(--br-motion-base) var(--br-ease),
     transform var(--br-motion-fast) var(--br-ease-out);
 }
-.br-app-shell button:not(:disabled):not(.radio-mini-open):not(.radio-mini-play):not(.radio-mini-volume):not(.player-big-button):not(.icon-action):not(.theme-toggle):not(.mobile-menu):not(.br-control-icon):not(.br-sermon-controls button):not(.br-sermon-thumb button):not(.br-auth-input button):not(.br-search-title button):not(.br-search-field button):not(.br-drawer-head button):not(.br-shortcuts-popover button):not(.br-auth-tabs button):not(.admin-content-tabs button):not(.redesign-bottom-nav button):hover {
+.br-app-shell :where(button:not(:disabled):not(.radio-mini-open):not(.radio-mini-play):not(.radio-mini-volume):not(.player-big-button):not(.icon-action):not(.theme-toggle):not(.mobile-menu):not(.br-control-icon):not(.br-sermon-controls button):not(.br-sermon-thumb button):not(.br-auth-input button):not(.br-search-title button):not(.br-search-field button):not(.br-drawer-head button):not(.br-shortcuts-popover button):not(.br-auth-tabs button):not(.admin-content-tabs button):not(.redesign-bottom-nav button):hover) {
   background:var(--br-surface-high);
   border-color:var(--br-line-strong);
   box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.14);
