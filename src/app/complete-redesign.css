@@ -2176,3 +2176,194 @@ html[data-theme="light"] .redesign-header .icon-action { color:#111 !important;b
   outline: 2px solid currentColor !important;
   outline-offset: 3px;
 }
+
+
+/* UX + motion system: apply motion only where it clarifies state or intent. */
+:root {
+  --br-motion-press: 110ms;
+  --br-motion-feedback: 180ms;
+  --br-motion-enter: 260ms;
+  --br-motion-expand: 340ms;
+  --br-ease-spring: cubic-bezier(.2,.9,.25,1.15);
+  --br-ease-standard: cubic-bezier(.2,.7,.2,1);
+  --br-hit-target: 44px;
+}
+
+/* Fitts's law: generous targets; frequency of use: primary actions stay prominent. */
+button,
+[role="button"],
+.redesign-desktop-nav a,
+.redesign-bottom-nav a,
+.br-push-drawer a,
+.br-search-results a,
+.br-shortcuts-popover a {
+  min-height: var(--br-hit-target);
+}
+.icon-action,
+.radio-mini-player button,
+.br-drawer-head button,
+.br-search-title button,
+.br-shortcuts-popover button {
+  min-width: var(--br-hit-target);
+  min-height: var(--br-hit-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Snappy button feedback: anticipation, squash and stretch, then clean recovery. */
+button,
+[role="button"],
+.primary-pill,
+.br-more-card,
+.redesign-desktop-nav a,
+.redesign-bottom-nav a {
+  transform-origin: center;
+  transition:
+    transform var(--br-motion-feedback) var(--br-ease-standard),
+    color var(--br-motion-feedback) ease,
+    background-color var(--br-motion-feedback) ease,
+    border-color var(--br-motion-feedback) ease,
+    box-shadow var(--br-motion-feedback) ease;
+}
+button:active,
+[role="button"]:active,
+.primary-pill:active,
+.player-big-button:active,
+.radio-mini-play:active {
+  transform: scale(.965, .94);
+  transition-duration: var(--br-motion-press);
+}
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+  transform: none !important;
+  filter: saturate(.35);
+}
+
+/* Staging and appeal: focus the user's next action, not every element at once. */
+:where(a,button,input,textarea,select,[tabindex]):focus-visible {
+  outline: 2px solid var(--br-accent) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--br-accent) 16%, transparent);
+  border-radius: 8px;
+}
+.br-more-card:focus-visible,
+.br-content-card:focus-visible {
+  outline-offset: 5px !important;
+}
+
+/* Tab indicator: a restrained moving underline makes the active destination obvious. */
+.redesign-desktop-nav a,
+.redesign-bottom-nav a {
+  position: relative;
+  isolation: isolate;
+}
+.redesign-desktop-nav a::after,
+.redesign-bottom-nav a::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(.35);
+  transition: transform var(--br-motion-enter) var(--br-ease-out), opacity var(--br-motion-feedback) ease;
+}
+.redesign-desktop-nav a::after {
+  height: 2px;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  transform-origin: center;
+}
+.redesign-bottom-nav a::after {
+  width: 22px;
+  height: 3px;
+  border-radius: 99px;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%) scaleX(.35);
+}
+.redesign-desktop-nav a.active::after,
+.redesign-bottom-nav a.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.redesign-bottom-nav a.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Expanding surfaces: one clear layer, with follow-through kept short. */
+.br-more-card {
+  overflow: clip;
+  will-change: transform;
+}
+.br-more-card:hover,
+.br-more-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--br-line-strong) !important;
+  box-shadow: var(--br-shadow-soft);
+}
+.br-more-card .br-more-icon {
+  transition: transform var(--br-motion-enter) var(--br-ease-spring), background-color var(--br-motion-feedback) ease;
+}
+.br-more-card:hover .br-more-icon,
+.br-more-card:focus-visible .br-more-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+/* Magnetic-like attraction is limited to hover-capable pointers; touch stays stable. */
+@media (hover: hover) and (pointer: fine) {
+  .primary-pill:hover,
+  .br-auth-submit:hover,
+  .player-big-button:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  .icon-action:hover,
+  .radio-mini-player button:hover {
+    transform: translateY(-1px) scale(1.035);
+  }
+}
+
+/* Directional entrance and secondary actions stay subordinate to page content. */
+.br-push-drawer,
+.br-bottom-search,
+.br-shortcuts-popover {
+  animation: br-surface-enter var(--br-motion-expand) var(--br-ease-out) both;
+}
+.br-drawer-backdrop,
+.br-search-scrim,
+.br-shortcuts-scrim {
+  animation: br-scrim-enter var(--br-motion-feedback) ease-out both;
+}
+@keyframes br-surface-enter {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes br-scrim-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Interruptible, state-driven transitions: never lock controls during motion. */
+.br-app-shell a,
+.br-app-shell button {
+  touch-action: manipulation;
+}
+.br-app-shell button:focus-visible,
+.br-app-shell a:focus-visible {
+  scroll-margin-block: 16px;
+}
+
+/* Respect reduced-motion preferences and avoid decorative motion on constrained devices. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
