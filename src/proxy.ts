@@ -5,7 +5,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !publishableKey) return response;
+  if (!url || !publishableKey || process.env.E2E_TEST_MODE === 'true') return response;
 
   const supabase = createServerClient(url, publishableKey, {
     cookies: {
@@ -18,7 +18,7 @@ export async function proxy(request: NextRequest) {
     },
   });
   // Refreshes the user's session cookie. Do not remove this call.
-  await supabase.auth.getUser();
+  try { await supabase.auth.getUser(); } catch { /* Public routes remain available; protected routes verify auth on the server. */ }
   return response;
 }
 
