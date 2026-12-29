@@ -27,6 +27,7 @@ assert.match(appShell, /radio-mini-visualizer/, 'the floating player must includ
 assert.match(listenPage, /player-wave active/, 'the In His Presence player must expose its active visualiser state');
 assert.match(css, /grid-template-columns:\s*repeat\(12/, 'the design system must define a 12-column grid');
 assert.match(css, /animation-timeline:view\(\)/, 'scroll-linked motion must be progressively enhanced');
+assert.match(webgl, /const started=performance\\.now\\(\\)/, 'WebGL animation start time must be immutable');
 assert.match(webgl, /getContext\('webgl'/, 'the hero must include the lightweight WebGL ambience');
 assert.match(webgl, /prefers-reduced-motion/, 'WebGL ambience must respect reduced motion');
 for (const path of legacyCssPaths) {
