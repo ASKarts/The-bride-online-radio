@@ -153,3 +153,37 @@ test('desktop homepage hero spans the viewport and images use cover sizing', asy
   const imageFits = await page.locator('img').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).objectFit));
   expect(imageFits.every(fit => fit === 'cover')).toBeTruthy();
 });
+
+test('mobile navigation replaces desktop navigation and stays within the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const mobileNav = page.locator('.redesign-bottom-nav');
+  await expect(mobileNav).toBeVisible();
+  await expect(page.locator('.redesign-desktop-nav')).toBeHidden();
+  const bounds = await mobileNav.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(390);
+  await expect(page.getByRole('button', { name: 'Open navigation drawer' })).toBeVisible();
+});
+
+test('mobile navigation drawer opens, navigates, and closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open navigation drawer' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Navigation menu' });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('link', { name: /Programme schedule/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await page.getByRole('button', { name: 'Open navigation drawer' }).click();
+  await drawer.getByRole('link', { name: /Programme schedule/ }).click();
+  await expect(page).toHaveURL(/\\/schedule$/);
+});
+
+test('shortcut routes retain the parent navigation active state', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/announcements');
+  await expect(page.locator('.redesign-bottom-nav a[href="/"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.redesign-bottom-nav a[href="/listen"]')).not.toHaveAttribute('aria-current', 'page');
+});
