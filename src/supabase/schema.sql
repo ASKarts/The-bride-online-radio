@@ -85,7 +85,7 @@ create policy "Administrators can update broadcast settings" on public.broadcast
 grant select on public.broadcast_settings to anon, authenticated;
 grant insert, update on public.broadcast_settings to authenticated;
 
--- Phase 5: ministry content, personal Bible library, moderation and storage.
+-- Phase 5: ministry content, moderation and storage.
 -- No church content is seeded; the ministry team must publish verified information.
 
 create schema if not exists private;
@@ -138,7 +138,6 @@ create table if not exists public.sermons (
   description text check (description is null or char_length(description) <= 3000),
   speaker text check (speaker is null or char_length(speaker) <= 120),
   series text check (series is null or char_length(series) <= 160),
-  scripture_reference text check (scripture_reference is null or char_length(scripture_reference) <= 120),
   audio_url text check (audio_url is null or (audio_url like 'https://%' and char_length(audio_url) <= 2000)),
   image_url text check (image_url is null or (image_url like 'https://%' and char_length(image_url) <= 2000)),
   duration_seconds integer check (duration_seconds is null or duration_seconds > 0),
@@ -197,19 +196,6 @@ create table if not exists public.announcements (
   updated_at timestamptz not null default now()
 );
 
-create table if not exists public.daily_verses (
-  id uuid primary key default gen_random_uuid(),
-  verse_date date not null unique,
-  reference text not null check (char_length(reference) between 1 and 120),
-  translation text not null check (char_length(translation) between 2 and 24),
-  verse_text text not null check (char_length(verse_text) between 1 and 2500),
-  attribution text not null check (char_length(attribution) between 1 and 500),
-  is_published boolean not null default false,
-  created_by uuid references auth.users(id) on delete set null,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
 create table if not exists public.prayer_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references auth.users(id) on delete set null,
@@ -237,36 +223,6 @@ create table if not exists public.community_posts (
   updated_at timestamptz not null default now()
 );
 
-create table if not exists public.bible_bookmarks (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  verse_ref text not null check (char_length(verse_ref) <= 80),
-  translation text not null check (char_length(translation) <= 24),
-  created_at timestamptz not null default now(),
-  unique (user_id, verse_ref, translation)
-);
-
-create table if not exists public.bible_notes (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  verse_ref text not null check (char_length(verse_ref) <= 80),
-  translation text not null check (char_length(translation) <= 24),
-  note_text text not null check (char_length(note_text) between 1 and 3000),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  unique (user_id, verse_ref, translation)
-);
-
-create table if not exists public.bible_highlights (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  verse_ref text not null check (char_length(verse_ref) <= 80),
-  translation text not null check (char_length(translation) <= 24),
-  highlight_color text not null default 'gold' check (highlight_color in ('gold','sage','rose','blue')),
-  created_at timestamptz not null default now(),
-  unique (user_id, verse_ref, translation)
-);
-
 create table if not exists public.audit_logs (
   id bigint generated always as identity primary key,
   actor_id uuid references auth.users(id) on delete set null,
@@ -289,7 +245,7 @@ as $$ begin new.updated_at = now(); return new; end; $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['sermons','programme_schedule','ministry_events','announcements','daily_verses','prayer_requests','community_posts','bible_notes'] loop
+  foreach t in array array['sermons','programme_schedule','ministry_events','announcements','prayer_requests','community_posts'] loop
     execute format('drop trigger if exists touch_updated_at on public.%I', t);
     execute format('create trigger touch_updated_at before update on public.%I for each row execute function private.touch_updated_at()', t);
   end loop;
@@ -299,19 +255,14 @@ alter table public.sermons enable row level security;
 alter table public.programme_schedule enable row level security;
 alter table public.ministry_events enable row level security;
 alter table public.announcements enable row level security;
-alter table public.daily_verses enable row level security;
 alter table public.prayer_requests enable row level security;
 alter table public.community_posts enable row level security;
-alter table public.bible_bookmarks enable row level security;
-alter table public.bible_notes enable row level security;
-alter table public.bible_highlights enable row level security;
 alter table public.audit_logs enable row level security;
 
-grant select on public.sermons, public.programme_schedule, public.ministry_events, public.announcements, public.daily_verses to anon, authenticated;
-grant insert, update, delete on public.sermons, public.programme_schedule, public.ministry_events, public.announcements, public.daily_verses to authenticated;
+grant select on public.sermons, public.programme_schedule, public.ministry_events, public.announcements to anon, authenticated;
+grant insert, update, delete on public.sermons, public.programme_schedule, public.ministry_events, public.announcements to authenticated;
 grant select, insert, update, delete on public.prayer_requests, public.community_posts to authenticated;
 grant insert on public.prayer_requests, public.community_posts to anon;
-grant select, insert, update, delete on public.bible_bookmarks, public.bible_notes, public.bible_highlights to authenticated;
 grant select on public.audit_logs to authenticated;
 
 drop policy if exists "Published sermons are public" on public.sermons;
@@ -333,11 +284,6 @@ drop policy if exists "Published announcements are public" on public.announcemen
 create policy "Published announcements are public" on public.announcements for select to anon, authenticated using (is_published = true);
 drop policy if exists "Editors manage announcements" on public.announcements;
 create policy "Editors manage announcements" on public.announcements for all to authenticated using (private.has_staff_role(array['admin','editor'])) with check (private.has_staff_role(array['admin','editor']));
-
-drop policy if exists "Published daily verses are public" on public.daily_verses;
-create policy "Published daily verses are public" on public.daily_verses for select to anon, authenticated using (is_published = true);
-drop policy if exists "Editors manage daily verses" on public.daily_verses;
-create policy "Editors manage daily verses" on public.daily_verses for all to authenticated using (private.has_staff_role(array['admin','editor'])) with check (private.has_staff_role(array['admin','editor']));
 
 drop policy if exists "Prayer requests are private to their owner and prayer team" on public.prayer_requests;
 create policy "Prayer requests are private to their owner and prayer team" on public.prayer_requests for select to authenticated
@@ -369,16 +315,6 @@ with check (private.has_staff_role(array['admin','moderator']));
 drop policy if exists "Admins can delete community posts" on public.community_posts;
 create policy "Admins can delete community posts" on public.community_posts for delete to authenticated using (private.has_staff_role(array['admin']));
 
-drop policy if exists "Users manage their own Bible bookmarks" on public.bible_bookmarks;
-create policy "Users manage their own Bible bookmarks" on public.bible_bookmarks for all to authenticated
-using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
-drop policy if exists "Users manage their own Bible notes" on public.bible_notes;
-create policy "Users manage their own Bible notes" on public.bible_notes for all to authenticated
-using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
-drop policy if exists "Users manage their own Bible highlights" on public.bible_highlights;
-create policy "Users manage their own Bible highlights" on public.bible_highlights for all to authenticated
-using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
-
 drop policy if exists "Admins can read audit logs" on public.audit_logs;
 create policy "Admins can read audit logs" on public.audit_logs for select to authenticated using (private.has_staff_role(array['admin']));
 
@@ -399,7 +335,7 @@ revoke all on function private.log_content_change() from public, anon, authentic
 do $$
 declare t text;
 begin
-  foreach t in array array['sermons','programme_schedule','ministry_events','announcements','daily_verses','community_posts'] loop
+  foreach t in array array['sermons','programme_schedule','ministry_events','announcements','community_posts'] loop
     execute format('drop trigger if exists content_audit on public.%I', t);
     execute format('create trigger content_audit after insert or update or delete on public.%I for each row execute function private.log_content_change()', t);
   end loop;

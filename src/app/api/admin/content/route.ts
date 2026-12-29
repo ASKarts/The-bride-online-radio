@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {createClient} from '@/lib/supabase/server';
 export const dynamic='force-dynamic';
 const config={
- sermons:{table:'sermons',roles:['admin','editor'],fields:['title','description','speaker','series','scripture_reference','audio_url','image_url','duration_seconds','is_published']},
+ sermons:{table:'sermons',roles:['admin','editor'],fields:['title','description','speaker','series','audio_url','image_url','duration_seconds','is_published']},
  schedule:{table:'programme_schedule',roles:['admin','editor'],fields:['title','description','day_of_week','start_time','end_time','timezone','host','is_published']},
  events:{table:'ministry_events',roles:['admin','editor'],fields:['title','description','starts_at','ends_at','location','image_url','registration_url','is_published']},
  announcements:{table:'announcements',roles:['admin','editor'],fields:['title','body','image_url','is_published']},
