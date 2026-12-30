@@ -28,7 +28,7 @@ assert.match(listen, /OFF AIR/, 'the player must clearly communicate the off-air
 for (const selector of ['.br-eyebrow-dark', '.br-form-page', '.br-gold-btn', '.br-form-status', '.br-more-page']) {
   assert.ok(css.includes(selector), 'missing public route styling: ' + selector);
 }
-for (const selector of ['.admin-shell', '.admin-container', '.magnetic-label', '.admin-undo-toast', '.admin-toast-stack', '.admin-toast', '.admin-toast-check', '.admin-list-tools', '.admin-odometer', '.admin-search-toggle', '.admin-skeleton-list', '.admin-reorder-controls']) {
+for (const selector of ['.admin-dashboard', '.admin-workspace-v2', '.admin-v2-hero', '.admin-v2-role', '.admin-v2-quick', '.admin-v2-community', '.admin-v2-broadcast', '.admin-v2-account', '.admin-tool-grid', '.admin-tool-card', '.admin-tool-icon', '.admin-tool-copy', '.admin-v2-section-head', '.admin-v2-section-note', '.admin-v2-live-chip', '.admin-v2-account-icon', '.admin-shell', '.admin-container', '.magnetic-label', '.admin-undo-toast', '.admin-toast-stack', '.admin-toast', '.admin-toast-check', '.admin-list-tools', '.admin-odometer', '.admin-search-toggle', '.admin-skeleton-list', '.admin-reorder-controls']) {
   assert.ok(adminCss.includes(selector), 'missing admin interaction styling: ' + selector);
 }
 assert.doesNotMatch(css, /#a855f7|#8b5cf6|#7c3aed|#9333ea|#c084fc|#d8b4fe|#d7b77a|#e6cf9e|#bd965c/i, 'purple and gold brand accents are forbidden');
