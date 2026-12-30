@@ -1,5 +1,7 @@
 /* The Bride — editorial radio design system */
 :root{--br-grid:repeat(12,minmax(0,1fr));--br-content:1200px}
+.editorial-grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+:focus-visible{outline:2px solid var(--br-accent);outline-offset:3px}
 .br-app-shell{min-height:100vh;background:var(--br-bg);color:var(--br-text)}
 .br-app-shell button{min-width:44px;min-height:44px}
 .br-page-content{min-height:calc(100vh - 76px);padding-bottom:48px}
