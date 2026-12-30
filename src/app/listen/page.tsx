@@ -1,45 +1,15 @@
-'use client';
+²×hº×.¶Ø^•«-ãM4¡ş<ë†òµëÈÓ“S‘HQSÏÜÜ[Ü[Œˆ8 %SˆTÈ‘TÑSÑOÜÜ[Ü[PĞÔH0­ÈÒSOÜÜ[Ù]‚ˆÙXİ[ÛˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛK\İYÙH‚ˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKX\ˆ›ÛOHš[YÈˆ\šXK[X™[H•H[ˆ\È™\Ù[˜ÙHÛİ[™Øİ[\™H\ÛÜšÈ‚ˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛK\š[™ÜÈKÏKÏKÏKÏÙ]]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKY\ØÈÜ[’SˆTÏœ‹Ï”‘TÑSÑOÜÜ[ÛX[•H”’QH0­ÈQSÏÜÛX[Ù]‚ˆ]ˆÛ\ÜÓ˜[YO^Ü˜Y[Ëœ^Z[™ÏÉÛ\İ[‹\›ÛÛK\[ÙH\Ë\^Z[™ÉÎ‰Û\İ[‹\›ÛÛK\[ÙIßKÏÜ[ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKX\XØ\[ÛˆHÓÕS‘ÈHÕS‘TÔÈÈHÔPÑOÜÜ[‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKXÛÜH‚ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKZÚXÚÙ\ˆHÛ\ÜÓ˜[YO^Ü˜Y[Ëœ^Z[™ÏÉÚ\Ë\^Z[™ÉÎ‰ÉßKÏÜİ]\ßOÜ‚ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKZ[™^““ÕÈVRS‘ÈÈOÜ‚ˆOÜ˜Y[Ë™\Ü^S˜[Y_	Ò[ˆ\È™\Ù[˜ÙIßOÚO‚ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKY\ØÜš\[Ûˆˆ\šXK[]™OHœÛ]HÜ˜Y[Ë›Y\ÜØYÙ_OÜ‚ˆ]ˆÛ\ÜÓ˜[YO^Ü˜Y[Ëœ^Z[™ÏÉÛ\İ[‹\›ÛÛK]Ø]™H\Ë\^Z[™ÉÎ‰Û\İ[‹\›ÛÛK]Ø]™IßH›ÛOHš[YÈˆ\šXK[X™[^Ü˜Y[Ëœ^Z[™ÏÉĞ]Y[Èš\İX[\Ù\ˆXİ]™IÎ‰Ğ]Y[Èš\İX[\Ù\ˆØZ][™È›Üˆ^X˜XÚÉßOİØ]™RZYÚË›X\
 
-import { useRadio } from '@/components/RadioProvider';
-import { Play, Pause, Volume2, VolumeX, Timer, Share2, Radio, Headphones } from 'lucide-react';
-import type { CSSProperties } from 'react';
-
-const waveHeights = Array.from({ length: 48 }, (_, index) => 8 + Math.round((Math.sin(index * .71) + 1) * 13) + ((index * 7) % 8));
-
-export default function ListenPage() {
-  const radio = useRadio();
-  const statusLabel = radio.playing ? 'LIVE Â· PLAYING' : radio.isLive ? 'READY TO LISTEN' : 'OFF AIR';
-  return (
-    <main className="player-screen">
-      <div className="player-main">
-        <div className="player-page-heading"><span>THE BRIDE ONLINE RADIO</span><span>LISTEN</span></div>
-        <div className="player-art-wrap">
-          <div className="player-art" role="img" aria-label="The Bride Online Radio broadcast artwork" style={{ backgroundImage: 'linear-gradient(0deg,rgba(0,0,0,.68),rgba(0,0,0,.08)),url(https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1800&q=90)' }}>
-            <span><Radio size={20} /> THE BRIDE</span>
-            <small>WORSHIP Â· TEACHING Â· ENCOURAGEMENT</small>
-          </div>
-        </div>
-        <div className="player-title">
-          <span className={radio.playing ? 'player-kicker is-live' : 'player-kicker'}><i aria-hidden="true" /> {statusLabel}</span>
-          <h1>{radio.displayName || 'In His Presence'}</h1>
-          <p aria-live="polite">{radio.message}</p>
-        </div>
-        <section className={radio.playing ? 'player-wave active' : 'player-wave'} aria-label={radio.playing ? 'Live audio visualiser active' : 'Audio visualiser waiting for playback'} role="img">
-          <div className="player-wave-label"><span>AUDIO SIGNAL</span><span>{radio.playing ? 'PLAYING' : radio.status === 'connecting' ? 'CONNECTING' : radio.isLive ? 'STANDBY' : 'OFF AIR'}</span></div>
-          <div className="player-wave-bars" aria-hidden="true">{waveHeights.map((height, index) => <i key={index} style={{ '--h': height + 'px', '--wave-index': index } as CSSProperties} />)}</div>
-        </section>
-        <div className="player-primary-control">
-          <button className="player-big-button" type="button" disabled={!radio.isLive} onClick={() => radio.playing ? radio.pause() : void radio.play()} aria-label={!radio.isLive ? 'Station currently off air' : radio.playing ? 'Pause' : 'Play'}>{radio.playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}</button>
-          <span>{radio.playing ? 'YOU ARE LISTENING' : radio.isLive ? 'PRESS PLAY TO LISTEN' : 'THE STATION IS CURRENTLY OFF AIR'}</span>
-        </div>
-        {radio.isLive && radio.status === 'failed' && <button className="player-retry-button" type="button" onClick={() => void radio.retry()}><Radio size={16} /> Retry connection</button>}
-        <div className="player-tools">
-          <div className="player-volume"><button type="button" onClick={radio.toggleMute} aria-label={radio.muted ? 'Unmute' : 'Mute'}>{radio.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button><input aria-label="Volume" type="range" min="0" max="1" step=".05" value={radio.volume} onChange={(event) => radio.setVolume(Number(event.target.value))} /><small>{Math.round(radio.volume * 100)}%</small></div>
-          <label><Timer size={17} /><select aria-label="Sleep timer" defaultValue="" onChange={(event) => radio.setSleepTimer(event.target.value ? Number(event.target.value) : null)}><option value="">Sleep timer</option>{[15, 30, 45, 60, 90].map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}</select></label>
-          <button type="button" onClick={() => void radio.share()}><Share2 size={17} /> Share</button>
-        </div>
-        <p className="player-footnote"><Headphones size={14} /> A quiet space for worship, teaching and encouragement.</p>
-      </div>
-    </main>
-  );
-}
+ZYÚJOOHÙ^O^Ú_Hİ[O^ŞÉËK]Ø]™KZZYÚ	ÎšZYÚ
+ÉÜ	Ë	ËK]Ø]™KZ[™^	Îš_H\ÈÔÔÔ›Ü\Y\ßKÏŠ_OÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛK[XZ[‹XÛÛ›Û]Ûˆ\OH˜]Ûˆˆ\ØX›Y^È\˜Y[Ëš\Ó]™_HÛÛXÚÏ^Ê
+OOœ˜Y[Ëœ^Z[™ÏÜ˜Y[Ëœ]\ÙJ
+N›ÚY˜Y[Ëœ^J
+_H\šXK[X™[^È\˜Y[Ëš\Ó]™OÉÔİ][Ûˆİ\œ™[HÙ™ˆZ\‰Îœ˜Y[Ëœ^Z[™ÏÉÔ]\ÙIÎ‰Ô^IßOÜ˜Y[Ëœ^Z[™ÏÏ]\ÙHÚ^™O^Ì_Hš[H˜İ\œ™[ÛÛÜˆ‹Ï^HÚ^™O^Ì_Hš[H˜İ\œ™[ÛÛÜˆ‹ÏŸOØ]ÛÜ[Ü˜Y[Ëœ^Z[™ÏÉÖSÕHT‘HTÕS’S‘ÉÎœ˜Y[Ëš\Ó]™OÉÔ‘TÔÈVHÈTÕS‰Î‰ÕHÕUSÓˆTÈÕT”‘S•HÑ‘ˆRT‰ßOÜÜ[Ù]‚ˆÜ˜Y[Ëš\Ó]™I‰œ˜Y[Ëœİ]\ÏOOIÙ˜Z[Y	É‰]ÛˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛK\™]Hˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
+OO›ÚY˜Y[Ëœ™]J
+_O˜Y[ÈÚ^™O^ÌM_KÏˆ™]HÛÛ›™Xİ[ÛØ]ÛŸBˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛK]ÛÛÈ‚ˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛK]›Û[YH]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ü˜Y[ËÙÙÛS]]_H\šXK[X™[^Ü˜Y[Ë›]]YÉÕ[›]]IÎ‰Ó]]IßOÜ˜Y[Ë›]]YÏ›Û[YVÚ^™O^ÌNKÏ›Û[YLˆÚ^™O^ÌNKÏŸOØ]Û[œ]\šXK[X™[H•›Û[YHˆ\OHœ˜[™ÙHˆZ[HŒˆX^HŒHˆİ\H‹ŒHˆ˜[YO^Ü˜Y[Ë›Û[Y_HÛÚ[™ÙO^ÙOOœ˜Y[ËœÙ]›Û[YJ[X™\ŠK\™Ù]˜[YJJ_KÏÛX[ÓX]œ›İ[™
+˜Y[Ë›Û[YJŒL
+_IOÜÛX[Ù]‚ˆX™[[Y\ˆÚ^™O^ÌMŸKÏÙ[Xİ\šXK[X™[H”ÛY\[Y\ˆˆY˜][˜[YOHˆˆÛÚ[™ÙO^ÙOOœ˜Y[ËœÙ]ÛY\[Y\ŠK\™Ù]˜[YOÓ[X™\ŠK\™Ù]˜[YJN›[
+_OÜ[Ûˆ˜[YOHˆ”ÛY\[Y\ÛÜ[ÛÖÌMKÌKŒLK›X\
+OÜ[ÛˆÙ^O^ÛŸH˜[YO^ÛŸOÛŸHZ[]\ÏÛÜ[ÛŠ_OÜÙ[XİÛX™[‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
+OO›ÚY˜Y[ËœÚ\™J
+_OÚ\™LˆÚ^™O^ÌMŸKÏˆÚ\™H\œ›İÕ\šYÚÚ^™O^ÌMKÏØ]Û‚ˆÙ]‚ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKY›Ûİ›İHXYÛ™\ÈÚ^™O^ÌMKÏˆH]ZY]ÜXÙH›ÜˆÛÜœÚ\XXÚ[™È[™[˜Ûİ\˜YÙ[Y[Ü‚ˆÙ]‚ˆÜÙXİ[Û‚ˆ]ˆÛ\ÜÓ˜[YOH›\İ[‹\›ÛÛKX›İÛHÜ[•ÓÔ”ÒT0­ÈPPÒS‘È0­ÈSÓÕTQÑSQS•ÜÜ[Ü[’SˆTÈ‘TÑSÑHÈH”’QOÜÜ[Ù]‚ˆÛXZ[ÂŸB

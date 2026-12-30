@@ -3,6 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import './account.css';
 import './editorial-system.css';
+import './artwork-experience.css';
 import { AppShell } from '@/components/AppShell';
 import { RadioProvider } from '@/components/RadioProvider';
 
