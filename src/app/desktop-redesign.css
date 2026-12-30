@@ -526,31 +526,6 @@ html[data-theme="light"] .redesign-header-actions .icon-action{background:rgba(2
   }
   .redesign-page-content{padding-bottom:112px!important}
 }
-/* Search is a top-origin dropdown, aligned beneath the header. */
-.br-search-scrim{z-index:190!important;background:rgba(3,6,7,.32)!important;backdrop-filter:blur(8px)!important}
-.br-top-search{
-  position:fixed!important;left:50%!important;right:auto!important;
-  top:calc(env(safe-area-inset-top) + 76px)!important;bottom:auto!important;
-  transform:translateX(-50%)!important;
-  width:min(680px,calc(100vw - 28px))!important;
-  max-height:min(72svh,620px)!important;overflow:auto!important;
-  padding:20px!important;border:1px solid var(--glass-stroke)!important;
-  border-radius:24px!important;background:rgba(23,27,28,.76)!important;
-  box-shadow:0 28px 90px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.14)!important;
-  backdrop-filter:blur(34px) saturate(175%)!important;
-  -webkit-backdrop-filter:blur(34px) saturate(175%)!important;
-  animation:br-search-drop .34s cubic-bezier(.18,.78,.22,1) both!important;
-}
-html[data-theme="light"] .br-top-search{background:rgba(255,255,255,.82)!important;box-shadow:0 28px 80px rgba(25,30,27,.16),inset 0 1px white!important}
-.br-top-search .br-search-grabber{display:none}
-.br-top-search .br-search-field{background:rgba(255,255,255,.07)!important;border-radius:16px!important}
-html[data-theme="light"] .br-top-search .br-search-field{background:rgba(245,244,239,.86)!important}
-.br-top-search .br-search-results a{min-height:46px;border-radius:12px;padding:10px 12px;transition:background .2s ease,transform .2s ease}
-.br-top-search .br-search-results a:hover{background:rgba(255,255,255,.09);transform:translateX(3px)}
-@keyframes br-search-drop{from{opacity:0;transform:translate(-50%,-18px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@media(min-width:1024px){.br-top-search{top:calc(84px + 12px)!important}}
-@media(max-width:1023px){.br-top-search{top:calc(env(safe-area-inset-top) + 76px)!important}}
-
 /* Only an actively playing stream gets a persistent floating transport. */
 .radio-mini-player{
   background:rgba(22,26,27,.68)!important;border:1px solid rgba(255,255,255,.2)!important;
@@ -588,7 +563,7 @@ html[data-theme="light"] .radio-mini-player{background:rgba(255,255,255,.76)!imp
 .daily-verse-feature{box-shadow:0 24px 70px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.16)!important}
 @media(prefers-reduced-motion:reduce){
   .home-hero h1,.br-page-heading h1,.player-title h1,.section-top h2{animation:none!important}
-  .br-top-search{animation:none!important}
+  .br-bottom-search{animation:none!important}
 }
 
 
@@ -613,7 +588,7 @@ html[data-theme="light"] .radio-mini-player{background:rgba(255,255,255,.76)!imp
   .redesign-bottom-nav .nav-search-button,.redesign-bottom-nav .nav-expand-button{display:none!important}
   .redesign-header-actions .header-search-action{display:grid!important}
 }
-.redesign-header,.redesign-bottom-nav,.radio-mini-player,.br-top-search{
+.redesign-header,.redesign-bottom-nav,.radio-mini-player,.br-bottom-search{
   border-color:rgba(255,255,255,.2)!important;
   box-shadow:0 18px 54px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.18)!important;
 }
@@ -672,7 +647,7 @@ html[data-theme="light"] .home-redesign .daily-verse-feature .verse-foot span{
   --br-glass-edge:rgba(255,255,255,.22);
   --br-glass-highlight:rgba(255,255,255,.16);
 }
-.redesign-header,.redesign-bottom-nav,.radio-mini-player,.br-top-search,.br-push-drawer,.br-shortcuts-popover{
+.redesign-header,.redesign-bottom-nav,.radio-mini-player,.br-bottom-search,.br-push-drawer,.br-shortcuts-popover{
   background:var(--br-glass-dark)!important;
   border:1px solid var(--br-glass-edge)!important;
   box-shadow:0 18px 56px rgba(0,0,0,.26),inset 0 1px 0 var(--br-glass-highlight)!important;
@@ -682,7 +657,7 @@ html[data-theme="light"] .home-redesign .daily-verse-feature .verse-foot span{
 html[data-theme="light"] .redesign-header,
 html[data-theme="light"] .redesign-bottom-nav,
 html[data-theme="light"] .radio-mini-player,
-html[data-theme="light"] .br-top-search,
+html[data-theme="light"] .br-bottom-search,
 html[data-theme="light"] .br-push-drawer,
 html[data-theme="light"] .br-shortcuts-popover{
   background:var(--br-glass-light)!important;
@@ -737,7 +712,7 @@ html[data-theme="light"] .br-shortcuts-popover{
 }
 /* Search panel drops from the header, not from the bottom edge. */
 .br-search-scrim{position:fixed!important;inset:0!important;z-index:190!important;background:rgba(2,5,6,.34)!important;backdrop-filter:blur(7px)!important}
-.br-top-search{
+.br-bottom-search{
   position:fixed!important;left:50%!important;right:auto!important;
   top:calc(env(safe-area-inset-top) + 74px)!important;bottom:auto!important;
   transform:translateX(-50%)!important;width:min(700px,calc(100vw - 24px))!important;
@@ -746,7 +721,7 @@ html[data-theme="light"] .br-shortcuts-popover{
   animation:br-search-drop-final .38s cubic-bezier(.16,.82,.22,1) both!important;
 }
 @keyframes br-search-drop-final{0%{opacity:0;transform:translate(-50%,-24px) scale(.975);filter:blur(8px)}100%{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}}
-@media(min-width:1024px){.br-top-search{top:96px!important}}
+@media(min-width:1024px){.br-bottom-search{top:96px!important}}
 /* The mini transport exists only while the live stream is actually playing. */
 .radio-mini-player{z-index:175!important;max-width:min(620px,calc(100vw - 24px))!important}
 @media(max-width:1023px){.radio-mini-player{bottom:calc(88px + env(safe-area-inset-bottom))!important}}
@@ -778,7 +753,7 @@ html[data-theme="light"] .br-shortcuts-popover{
 .home-redesign .daily-verse-feature .verse-foot{animation:br-scripture-rise .8s .12s ease both!important}
 @keyframes br-scripture-rise{from{opacity:0;transform:translateY(26px);filter:blur(8px);clip-path:inset(0 0 28% 0)}to{opacity:1;transform:translateY(0);filter:blur(0);clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){
- .br-top-search,.home-redesign .daily-verse-feature blockquote strong,.home-redesign .daily-verse-feature .section-kicker,.home-redesign .daily-verse-feature .verse-foot{animation:none!important}
+ .br-bottom-search,.home-redesign .daily-verse-feature blockquote strong,.home-redesign .daily-verse-feature .section-kicker,.home-redesign .daily-verse-feature .verse-foot{animation:none!important}
 }
 
 
