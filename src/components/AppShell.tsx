@@ -2,16 +2,20 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   Home, Headphones, Compass, HeartHandshake, Menu, X, Sun, Moon,
   UserRound, Search, Radio, Play, Pause, Volume2, VolumeX, ChevronRight,
   CalendarDays, MessageCircle, Megaphone, Info, HandHeart, Mic2,
+  type LucideIcon,
 } from 'lucide-react';
 import { useRadio } from '@/components/RadioProvider';
 import { createClient } from '@/lib/supabase/client';
 
-const groups = [
+type NavChild = { href: string; label: string; detail: string; icon: LucideIcon };
+type NavItem = { href: string; label: string; icon: LucideIcon; paths: string[]; items?: NavChild[] };
+
+const groups: NavItem[] = [
   { href: '/', label: 'Home', icon: Home, paths: ['/'] },
   { href: '/listen', label: 'Listen', icon: Headphones, paths: ['/listen'] },
   {
@@ -67,7 +71,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const hideNav = pathname.startsWith('/admin') || pathname.startsWith('/login') || pathname.startsWith('/phos');
   const results = searchable.filter((item) => item.label.toLowerCase().includes(searchQuery.trim().toLowerCase()));
 
-  const isActive = (item: typeof groups[number]) =>
+  const isActive = (item: NavItem) =>
     item.paths.some((path) => path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/'));
 
   useEffect(() => {
@@ -172,6 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="br-app-shell">
+      <a className="br-skip-link" href="#main-content">Skip to content</a>
       {!hideNav && (
         <header className="redesign-header">
           <div className="redesign-header-inner">
@@ -212,7 +217,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
       )}
 
-      <div className={hideNav ? 'br-page-content is-standalone' : 'br-page-content'}>
+      <div id="main-content" tabIndex={-1} className={hideNav ? 'br-page-content is-standalone' : 'br-page-content'}>
         {children}
       </div>
 
@@ -221,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/listen" className="radio-mini-open" aria-label="Open full radio player">
             <span className="radio-mini-mark"><Radio size={18} /></span>
             <span className="radio-mini-copy"><strong>IN HIS PRESENCE</strong><small>{radio.message}</small></span>
-            <span className="radio-mini-visualizer" aria-hidden="true">{[7, 12, 17, 10, 15, 8, 13].map((height, index) => <i key={index} style={{ '--bar-height': height + 'px' } as React.CSSProperties} />)}</span>
+            <span className="radio-mini-visualizer" aria-hidden="true">{[7, 12, 17, 10, 15, 8, 13].map((height, index) => <i key={index} style={{ '--bar-height': height + 'px' } as CSSProperties} />)}</span>
           </Link>
           <button className="radio-mini-play" type="button" onClick={() => radio.playing ? radio.pause() : radio.status === 'failed' ? void radio.retry() : void radio.play()} aria-label={radio.playing ? 'Pause radio' : 'Play live radio'}>{radio.playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}</button>
           <button className="radio-mini-volume" type="button" onClick={radio.toggleMute} aria-label={radio.muted ? 'Unmute radio' : 'Mute radio'}>{radio.muted ? <VolumeX size={17} /> : <Volume2 size={17} />}</button>
