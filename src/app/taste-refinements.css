@@ -144,7 +144,7 @@ body{font-feature-settings:"ss01" on,"cv11" on}
   box-shadow:none!important;
   animation:none!important;
 }
-.br-top-search,.br-push-drawer,.br-shortcuts-popover{
+.br-bottom-search,.br-push-drawer,.br-shortcuts-popover{
   box-shadow:0 18px 48px rgba(0,0,0,.22)!important;
 }
 @media(max-width:1023px){
@@ -286,30 +286,29 @@ html[data-theme="light"] .redesign-desktop-nav a.active{
 }
 
 
-/* Search dropdown interaction fix: keep the dimming layer behind the panel.
-   The previous scrim z-index sat above the dialog and intercepted every tap. */
+/* Bottom-sheet search layering: the scrim stays behind the interactive panel. */
 .br-search-scrim{
-  z-index:180!important;
+  z-index:190!important;
   pointer-events:auto!important;
 }
-.br-top-search{
+.br-bottom-search{
   z-index:200!important;
   pointer-events:auto!important;
   isolation:isolate;
 }
-.br-top-search .br-search-field,
-.br-top-search .br-search-field input,
-.br-top-search .br-search-field button,
-.br-top-search .br-search-results,
-.br-top-search .br-search-results a,
-.br-top-search .br-search-title button{
+.br-bottom-search .br-search-field,
+.br-bottom-search .br-search-field input,
+.br-bottom-search .br-search-field button,
+.br-bottom-search .br-search-results,
+.br-bottom-search .br-search-results a,
+.br-bottom-search .br-search-title button{
   pointer-events:auto!important;
 }
-.br-top-search .br-search-field input{
+.br-bottom-search .br-search-field input{
   color:var(--text)!important;
   caret-color:var(--text)!important;
 }
-.br-top-search .br-search-results a:focus-visible{
+.br-bottom-search .br-search-results a:focus-visible{
   outline:2px solid var(--accent)!important;
   outline-offset:2px!important;
 }
