@@ -2680,3 +2680,97 @@ button[aria-disabled="true"] {
 .br-app-shell button.radio-mini-open {
   min-height:44px !important;
 }
+
+
+/* Final brand lock: monochrome only. Legacy token names resolve to neutral values. */
+:root,
+html[data-theme="dark"] {
+  --accent: #f5f5f5 !important;
+  --accent-strong: #ffffff !important;
+  --gold: #f5f5f5 !important;
+  --gold-light: #ffffff !important;
+  --gold-text: #f5f5f5 !important;
+  --purple: #f5f5f5 !important;
+  --purple-deep: #ffffff !important;
+  --br-gold: #f5f5f5 !important;
+  --br-purple: #f5f5f5 !important;
+  --br-accent: #f5f5f5 !important;
+  --br-accent-contrast: #080808 !important;
+}
+html[data-theme="light"] {
+  --accent: #111111 !important;
+  --accent-strong: #000000 !important;
+  --gold: #111111 !important;
+  --gold-light: #000000 !important;
+  --gold-text: #111111 !important;
+  --purple: #111111 !important;
+  --purple-deep: #000000 !important;
+  --br-gold: #111111 !important;
+  --br-purple: #111111 !important;
+  --br-accent: #111111 !important;
+  --br-accent-contrast: #ffffff !important;
+}
+
+/* The current homepage and player use these shared action states. */
+.br-app-shell .home-redesign .primary-pill,
+.br-app-shell .home-redesign .sermon-card-play,
+.br-app-shell .player-big-button,
+.br-app-shell .br-form-card button,
+.br-app-shell .br-gold-btn,
+.br-app-shell .br-form-submit,
+.br-app-shell .br-auth-submit,
+.br-app-shell .admin-primary-button {
+  background: var(--br-accent) !important;
+  color: var(--br-accent-contrast) !important;
+  border-color: var(--br-accent) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16) !important;
+}
+.br-app-shell .home-redesign .quick-action > span,
+.br-app-shell .home-redesign .bottom-feature > span,
+.br-app-shell .br-data-icon,
+.br-app-shell .br-form-icon,
+.br-app-shell .br-more-icon {
+  color: var(--br-accent) !important;
+}
+.br-app-shell .home-redesign .section-top > a,
+.br-app-shell .home-redesign .sermon-card > div > span,
+.br-app-shell .br-page-heading .br-eyebrow,
+.br-app-shell .br-data-card small,
+.br-app-shell .br-event-card small,
+.br-app-shell .br-form-status {
+  color: var(--br-accent) !important;
+}
+.br-app-shell .home-redesign .live-label i,
+.br-app-shell .home-redesign .schedule-row.current .schedule-track i {
+  background: var(--br-accent) !important;
+}
+.br-app-shell .home-redesign .schedule-row.current {
+  border-color: var(--br-line-strong) !important;
+}
+.br-app-shell .home-redesign .schedule-live {
+  background: var(--br-accent) !important;
+  color: var(--br-accent-contrast) !important;
+}
+.br-app-shell .home-redesign .player-wave i {
+  background: linear-gradient(180deg,var(--br-accent),var(--br-accent)) !important;
+}
+html[data-theme="light"] .br-app-shell .home-redesign .primary-pill,
+html[data-theme="light"] .br-app-shell .home-redesign .sermon-card-play,
+html[data-theme="light"] .br-app-shell .player-big-button {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+html[data-theme="dark"] .br-app-shell .home-redesign .primary-pill,
+html[data-theme="dark"] .br-app-shell .home-redesign .sermon-card-play,
+html[data-theme="dark"] .br-app-shell .player-big-button {
+  background: #f5f5f5 !important;
+  color: #080808 !important;
+  border-color: #f5f5f5 !important;
+}
+
+/* Every button has a reliable minimum target; text actions may grow naturally. */
+.br-app-shell button {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
