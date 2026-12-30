@@ -1,26 +1,40 @@
-²×hº×.¶Ø^•«-ãM4¡şt×fòµëY	Ë	ËKXœ‹[[™IË	ËKXœ‹[[İ[Û‹Y˜\İ	×JHÂˆ\ÜÙ\›ÚÊÜÜËš[˜ÛY\ÊÚÙ[ŠK	ÛZ\ÜÚ[™È\ÚYÛˆÚÙ[ˆ	È
-ÈÚÙ[ŠNÂŸB˜\ÜÙ\›X]Ú
-ÜÜËÙÜšY][\]KXÛÛ[[œÎ—Êœ™\X]
-L‹Ë	ÌL‹XÛÛ[[ˆÜšY]\İ™HYš[™Y	ÊNÂ˜\ÜÙ\›X]Ú
-ÜÜËÜ™Y™\œË\™YXÙY[[İ[Û‹Ë	Ü™YXÙY[İ[Ûˆ]\İ™Hİ\ÜY	ÊNÂ˜\ÜÙ\›X]Ú
-ÜÜËÎ™›Øİ\Ë]š\ÚX›KË	ÚÙ^X›Ø\™›Øİ\È]\İ™Hš\ÚX›IÊNÂ˜\ÜÙ\›X]Ú
-ÜÜË×˜œ‹X\\Ú[]Û—ÛZ[‹]ÚYÛZ[‹ZZYÚKË	ÜÚ\™Y]ÛœÈ]\İYY]\™Ù]Ú^™IÊNÂ˜\ÜÙ\›X]Ú
-^[İ]ÙY]ÜšX[\Ş\İ[W˜ÜÜËË	Ø˜\ÙH\ÚYÛˆÚÙ[œÈ]\İ™[XZ[ˆØYY	ÊNÂ˜\ÜÙ\›X]Ú
-^[İ]Ø\ÛÜšËY^\šY[˜ÙW˜ÜÜËË	İH™]È\ÛÜšÈ\ÚYÛˆŞ\İ[H]\İ™HØYY	ÊNÂ˜\ÜÙ\™Ù\Ó›İX]Ú
-^[İ]ØÛÛ\]K\™Y\ÚYÛŸÜ˜Y\™Yš[™[Y[ß\İK\™Yš[™[Y[ß\ÚİÜ\™Y\ÚYÛŸ[Ù\›‹\Ş\İ[_œ˜[™[İ™\œšY\ß™Y\ÚYÛ—˜ÜÜËË	ÛYØXŞH^Y\™Yİ[\ÚY]È]\İ›İ™HØYY	ÊNÂ˜\ÜÙ\›X]Ú
-Ú[Ü˜Y[Ë[Z[šK\^Y\‹Ë	Ü\œÚ\İ[^Y\ˆ]\İ™[XZ[ˆ[ˆH\Ú[	ÊNÂ˜\ÜÙ\›X]Ú
-Ú[ÔÙX\˜ÚH\Ë	ØXØÙ\ÜÚX›HÚ]HÙX\˜Ú]\İ™[XZ[ˆ]˜Z[X›IÊNÂ˜\ÜÙ\›X]Ú
-Ú[ÔİÚ]ÚÈYÚ[YKË	İ[YHÛÛ›Û]\İ™[XZ[ˆ]˜Z[X›IÊNÂ˜\ÜÙ\›X]Ú
-ÛYKÙ]KY^\šY[˜ÙOW›\İ[š[™Ë\›ÛÛW‹Ë	ÚÛYH]\İXÛ\™HH™]È\İ[š[™È›ÛÛH^\šY[˜ÙIÊNÂ˜\ÜÙ\›X]Ú
-ÛYKØ\\Ûİ[™\Øİ[\™KË	ÚÛYH]\İ\ÙHHÜšYÚ[˜[ÛÛšXÈ\ÛÜšÈÛÛ\ÜÚ][Û‰ÊNÂ˜\ÜÙ\™Ù\Ó›İX]Ú
-ÛYKÙY]ÜšX[Z\›ßY]ÜšX[\ÚÜİ]ËË	ÛYØXŞHÛY\YÙHİXİ\™H]\İ™H™[[İ™Y	ÊNÂ˜\ÜÙ\™Ù\Ó›İX]Ú
-ÛYKĞ[XšY[ÙX‘ÓXÛÙRXY[™KË	ÚÛYH]\İ›İ\[™ÛˆXÛÜ˜]]™HÙX‘ÓÜˆXÛÙH[š[X][Û‰ÊNÂ˜\ÜÙ\›X]Ú
-\İ[‹Ü˜Y[×™\Ü^S˜[YKË	İH^Y\ˆ]\İ\ÙHHÛÛ™šYİ\™Yİ][Ûˆ˜[YIÊNÂ˜\ÜÙ\›X]Ú
-\İ[‹Û\İ[š[™Ë\›ÛÛK\YÙKË	İH^Y\ˆ]\İ\ÙHH™]È\İ[š[™È›ÛÛH^[İ]	ÊNÂ˜\ÜÙ\›X]Ú
-\İ[‹ÓÑ‘ˆRT‹Ë	İH^Y\ˆ]\İÛX\›HÛÛ[][šXØ]HHÙ™‹XZ\ˆİ]IÊNÂ™›Üˆ
-ÛÛœİÙ[XİÜˆÙˆÉË˜œ‹Y^YXœ›İËY\šÉË	Ë˜œ‹Y›Ü›K\YÙIË	Ë˜œ‹YÛÛX‰Ë	Ë˜œ‹Y›Ü›K\İ]\ÉË	Ë˜œ‹[[Ü™K\YÙI×JHÂˆ\ÜÙ\›ÚÊÜÜËš[˜ÛY\ÊÙ[XİÜŠK	ÛZ\ÜÚ[™ÈX›XÈ›İ]Hİ[[™Îˆ	È
-ÈÙ[XİÜŠNÂŸB™›Üˆ
-ÛÛœİÙ[XİÜˆÙˆÉË˜YZ[‹Y\Ú›Ø\™	Ë	Ë˜YZ[‹]ÛÜšÜÜXÙK]Œ‰Ë	Ë˜YZ[‹]Œ‹Z\›ÉË	Ë˜YZ[‹]Œ‹\›ÛIË	Ë˜YZ[‹]Œ‹\]ZXÚÉË	Ë˜YZ[‹]Œ‹XÛÛ[][š]IË	Ë˜YZ[‹]Œ‹Xœ›ØYØ\İ	Ë	Ë˜YZ[‹]Œ‹XXØÛİ[	Ë	Ë˜YZ[‹]ÛÛYÜšY	Ë	Ë˜YZ[‹]ÛÛXØ\™	Ë	Ë˜YZ[‹]ÛÛZXÛÛ‰Ë	Ë˜YZ[‹]ÛÛXÛÜIË	Ë˜YZ[‹]Œ‹\ÙXİ[Û‹ZXY	Ë	Ë˜YZ[‹]Œ‹\ÙXİ[Û‹[›İIË	Ë˜YZ[‹]Œ‹[]™KXÚ\	Ë	Ë˜YZ[‹]Œ‹XXØÛİ[ZXÛÛ‰Ë	Ë˜YZ[‹\Ú[	Ë	Ë˜YZ[‹XÛÛZ[™\‰Ë	Ë›XYÛ™]XË[X™[	Ë	Ë˜YZ[‹][™Ë]Ø\İ	Ë	Ë˜YZ[‹]Ø\İ\İXÚÉË	Ë˜YZ[‹]Ø\İ	Ë	Ë˜YZ[‹]Ø\İXÚXÚÉË	Ë˜YZ[‹[\İ]ÛÛÉË	Ë˜YZ[‹[ÙÛY]\‰Ë	Ë˜YZ[‹\ÙX\˜Ú]ÙÙÛIË	Ë˜YZ[‹\ÚÙ[]Û‹[\İ	Ë	Ë˜YZ[‹\™[Ü™\‹XÛÛ›ÛÉ×JHÂˆ\ÜÙ\›ÚÊYZ[ÜÜËš[˜ÛY\ÊÙ[XİÜŠK	ÛZ\ÜÚ[™ÈYZ[ˆ[\˜Xİ[Ûˆİ[[™Îˆ	È
-ÈÙ[XİÜŠNÂŸB˜\ÜÙ\™Ù\Ó›İX]Ú
-ÜÜÈ
-È\ÛÜšĞÜÜËÈØNMYßÎXÙŸÍØÌØYYÎLÌÌÙX_ØÌ˜ßÙ™_ÙØÍØ_ÙM˜ÙY_Ø™MXËÚK	Ü\œH[™ÛÛœ˜[™XØÙ[È\™H›Ü˜šY[‰ÊNÂ˜ÛÛœÛÛK›ÙÊ	Ğ\ÛÜšË[Y˜Y[È™Y\ÚYÛˆÛÛ˜XİÚXÚÜÈ\ÜÙY‰ÊNÂ
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const app = new URL('../app/', import.meta.url);
+const css = fs.readFileSync(new URL('editorial-system.css', app), 'utf8');
+const artworkCss = fs.readFileSync(new URL('artwork-experience.css', app), 'utf8');
+const layout = fs.readFileSync(new URL('layout.tsx', app), 'utf8');
+const shell = fs.readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
+const home = fs.readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+const listen = fs.readFileSync(new URL('../app/listen/page.tsx', import.meta.url), 'utf8');
+const adminCss = fs.readFileSync(new URL('admin/admin.css', app), 'utf8');
+
+for (const token of ['--br-bg', '--br-surface', '--br-text', '--br-muted', '--br-line', '--br-motion-fast']) {
+  assert.ok(css.includes(token), 'missing design token: ' + token);
+}
+assert.match(css, /grid-template-columns:\s*repeat\(12/, '12-column grid must be defined');
+assert.match(css, /prefers-reduced-motion/, 'reduced motion must be supported');
+assert.match(css, /:focus-visible/, 'keyboard focus must be visible');
+assert.match(css, /\.br-app-shell button\{min-width:44px;min-height:44px\}/, 'shared buttons must meet 44px target size');
+assert.match(layout, /editorial-system\.css/, 'base design tokens must remain loaded');
+assert.match(layout, /artwork-experience\.css/, 'the new artwork design system must be loaded');
+assert.doesNotMatch(layout, /complete-redesign|craft-refinements|taste-refinements|desktop-redesign|modern-system|brand-overrides|redesign\.css/, 'legacy layered stylesheets must not be loaded');
+assert.match(shell, /radio-mini-player/, 'persistent player must remain in the app shell');
+assert.match(shell, /Search the app/, 'accessible site search must remain available');
+assert.match(shell, /Switch to light theme/, 'theme control must remain available');
+assert.match(home, /data-experience=\"listening-room\"/, 'home must declare the new Listening Room experience');
+assert.match(home, /art-sound-sculpture/, 'home must use the original sonic artwork composition');
+assert.doesNotMatch(home, /editorial-hero|editorial-shortcuts/, 'legacy homepage structure must be removed');
+assert.doesNotMatch(home, /AmbientWebGL|DecodeHeadline/, 'home must not depend on decorative WebGL or decode animation');
+assert.match(listen, /radio\.displayName/, 'the player must use the configured station name');
+assert.match(listen, /listening-room-page/, 'the player must use the new Listening Room layout');
+assert.match(listen, /OFF AIR/, 'the player must clearly communicate the off-air state');
+for (const selector of ['.br-eyebrow-dark', '.br-form-page', '.br-gold-btn', '.br-form-status', '.br-more-page']) {
+  assert.ok(css.includes(selector), 'missing public route styling: ' + selector);
+}
+for (const selector of ['.admin-dashboard', '.admin-workspace-v2', '.admin-v2-hero', '.admin-v2-role', '.admin-v2-quick', '.admin-v2-community', '.admin-v2-broadcast', '.admin-v2-account', '.admin-tool-grid', '.admin-tool-card', '.admin-tool-icon', '.admin-tool-copy', '.admin-v2-section-head', '.admin-v2-section-note', '.admin-v2-live-chip', '.admin-v2-account-icon', '.admin-shell', '.admin-container', '.magnetic-label', '.admin-undo-toast', '.admin-toast-stack', '.admin-toast', '.admin-toast-check', '.admin-list-tools', '.admin-odometer', '.admin-search-toggle', '.admin-skeleton-list', '.admin-reorder-controls']) {
+  assert.ok(adminCss.includes(selector), 'missing admin interaction styling: ' + selector);
+}
+assert.doesNotMatch(css + artworkCss, /#a855f7|#8b5cf6|#7c3aed|#9333ea|#c084fc|#d8b4fe|#d7b77a|#e6cf9e|#bd965c/i, 'purple and gold brand accents are forbidden');
+console.log('Artwork-led radio redesign contract checks passed.');

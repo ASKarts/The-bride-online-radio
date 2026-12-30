@@ -1,4 +1,9 @@
-²×hº×.¶Ø^•«-ãM4¡ýuï¯Ê×¬me="art-programme-list">{today.length?today.slice(0,3).map((p,i)=><div className="art-programme-row" key={p.id}><span>0{i+1}</span><time>{formatTime(p.start_time)}</time><strong>{p.title}</strong><small>{p.host||p.description||'The Bride Online Radio'}</small></div>):<p className="art-empty-note">No programmes have been published for today. Check the full timetable for updates.</p>}</div>
+[stdout cut: the last 4000 of 8826 bytes]
+art-section-index"><span>02 / THE FREQUENCY</span><span>LIVE FROM GHANA</span></div>
+   <div className="art-frequency-main"><div><p className="art-eyebrow">A MOMENT TO TUNE IN</p><h2 id="frequency-title">The frequency<br/><em>today.</em></h2><p className="art-frequency-copy">Make space for the word, for worship, and for a quieter moment in your day.</p><Link href="/schedule" className="art-underlined-link">Explore the programme <ArrowRight size={16}/></Link></div>
+    <div className="art-programme-panel"><div className="art-programme-status"><span><i className={live?'is-live':''}/>{live?'ON AIR':'STATION STATUS'}</span><span>GHANA Â· GMT</span></div>
+     <div className="art-current-programme"><small>NOW / CURRENT PROGRAMME</small><strong>{current?.title||'In His Presence'}</strong><span>{current?`${formatTime(current.start_time)} â€” ${formatTime(current.end_time)}${current.host?' Â· '+current.host:''}`:'A space for worship, teaching and encouragement.'}</span></div>
+     <div className="art-programme-list">{today.length?today.slice(0,3).map((p,i)=><div className="art-programme-row" key={p.id}><span>0{i+1}</span><time>{formatTime(p.start_time)}</time><strong>{p.title}</strong><small>{p.host||p.description||'The Bride Online Radio'}</small></div>):<p className="art-empty-note">No programmes have been published for today. Check the full timetable for updates.</p>}</div>
      <Link href="/listen" className="art-panel-action"><Headphones size={16}/> Listen to In His Presence <ArrowUpRight size={16}/></Link>
     </div></div>
   </section>

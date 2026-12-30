@@ -1,15 +1,34 @@
-²×hº×.¶Ø^•«-ãM4¡þ<ë†òµëÈÓ“S‘HQSÏÜÜ[Ü[Œˆ8 %SˆTÈ‘TÑSÑOÜÜ[Ü[PÐÔH0­ÈÒSOÜÜ[Ù]‚ˆÙXÝ[ÛˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛK\ÝYÙH‚ˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKX\ˆ›ÛOHš[YÈˆ\šXK[X™[H•H[ˆ\È™\Ù[˜ÙHÛÝ[™ØÝ[\™H\ÛÜšÈ‚ˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛK\š[™ÜÈKÏKÏKÏKÏÙ]]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKY\ØÈÜ[’SˆTÏœ‹Ï”‘TÑSÑOÜÜ[ÛX[•H”’QH0­ÈQSÏÜÛX[Ù]‚ˆ]ˆÛ\ÜÓ˜[YO^Ü˜Y[Ëœ^Z[™ÏÉÛ\Ý[‹\›ÛÛK\[ÙH\Ë\^Z[™ÉÎ‰Û\Ý[‹\›ÛÛK\[ÙIßKÏÜ[ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKX\XØ\[ÛˆHÓÕS‘ÈHÕS‘TÔÈÈHÔPÑOÜÜ[‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKXÛÜH‚ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKZÚXÚÙ\ˆHÛ\ÜÓ˜[YO^Ü˜Y[Ëœ^Z[™ÏÉÚ\Ë\^Z[™ÉÎ‰ÉßKÏžÜÝ]\ßOÜ‚ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKZ[™^““ÕÈVRS‘ÈÈOÜ‚ˆOžÜ˜Y[Ë™\Ü^S˜[Y_	Ò[ˆ\È™\Ù[˜ÙIßOÚO‚ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKY\ØÜš\[Ûˆˆ\šXK[]™OHœÛ]HžÜ˜Y[Ë›Y\ÜØYÙ_OÜ‚ˆ]ˆÛ\ÜÓ˜[YO^Ü˜Y[Ëœ^Z[™ÏÉÛ\Ý[‹\›ÛÛK]Ø]™H\Ë\^Z[™ÉÎ‰Û\Ý[‹\›ÛÛK]Ø]™IßH›ÛOHš[YÈˆ\šXK[X™[^Ü˜Y[Ëœ^Z[™ÏÉÐ]Y[Èš\ÝX[\Ù\ˆXÝ]™IÎ‰Ð]Y[Èš\ÝX[\Ù\ˆØZ][™È›Üˆ^X˜XÚÉßOžÝØ]™RZYÚË›X\
-
-ZYÚJOOHÙ^O^Ú_HÝ[O^ÞÉËK]Ø]™KZZYÚ	ÎšZYÚ
-ÉÜ	Ë	ËK]Ø]™KZ[™^	Îš_H\ÈÔÔÔ›Ü\Y\ßKÏŠ_OÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛK[XZ[‹XÛÛ›Û]Ûˆ\OH˜]Ûˆˆ\ØX›Y^È\˜Y[Ëš\Ó]™_HÛÛXÚÏ^Ê
-OOœ˜Y[Ëœ^Z[™ÏÜ˜Y[Ëœ]\ÙJ
-N›ÚY˜Y[Ëœ^J
-_H\šXK[X™[^È\˜Y[Ëš\Ó]™OÉÔÝ][ÛˆÝ\œ™[HÙ™ˆZ\‰Îœ˜Y[Ëœ^Z[™ÏÉÔ]\ÙIÎ‰Ô^IßOžÜ˜Y[Ëœ^Z[™ÏÏ]\ÙHÚ^™O^Ì_Hš[H˜Ý\œ™[ÛÛÜˆ‹ÏŽ^HÚ^™O^Ì_Hš[H˜Ý\œ™[ÛÛÜˆ‹ÏŸOØ]ÛÜ[žÜ˜Y[Ëœ^Z[™ÏÉÖSÕHT‘HTÕS’S‘ÉÎœ˜Y[Ëš\Ó]™OÉÔ‘TÔÈVHÈTÕS‰Î‰ÕHÕUSÓˆTÈÕT”‘S•HÑ‘ˆRT‰ßOÜÜ[Ù]‚ˆÜ˜Y[Ëš\Ó]™I‰œ˜Y[ËœÝ]\ÏOOIÙ˜Z[Y	É‰]ÛˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛK\™]žHˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-OO›ÚY˜Y[Ëœ™]žJ
-_O˜Y[ÈÚ^™O^ÌM_KÏˆ™]žHÛÛ›™XÝ[ÛØ]ÛŸBˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛK]ÛÛÈ‚ˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛK]›Û[YH]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ü˜Y[ËÙÙÛS]]_H\šXK[X™[^Ü˜Y[Ë›]]YÉÕ[›]]IÎ‰Ó]]IßOžÜ˜Y[Ë›]]YÏ›Û[YVÚ^™O^ÌNKÏŽ›Û[YLˆÚ^™O^ÌNKÏŸOØ]Û[œ]\šXK[X™[H•›Û[YHˆ\OHœ˜[™ÙHˆZ[HŒˆX^HŒHˆÝ\H‹ŒHˆ˜[YO^Ü˜Y[Ë›Û[Y_HÛÚ[™ÙO^ÙOOœ˜Y[ËœÙ]›Û[YJ[X™\ŠK\™Ù]˜[YJJ_KÏÛX[žÓX]œ›Ý[™
-˜Y[Ë›Û[YJŒL
-_IOÜÛX[Ù]‚ˆX™[[Y\ˆÚ^™O^ÌMŸKÏÙ[XÝ\šXK[X™[H”ÛY\[Y\ˆˆY˜][˜[YOHˆˆÛÚ[™ÙO^ÙOOœ˜Y[ËœÙ]ÛY\[Y\ŠK\™Ù]˜[YOÓ[X™\ŠK\™Ù]˜[YJN›[
-_OÜ[Ûˆ˜[YOHˆ”ÛY\[Y\ÛÜ[ÛžÖÌMKÌKŒLK›X\
-OÜ[ÛˆÙ^O^ÛŸH˜[YO^ÛŸOžÛŸHZ[]\ÏÛÜ[ÛŠ_OÜÙ[XÝÛX™[‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-OO›ÚY˜Y[ËœÚ\™J
-_OÚ\™LˆÚ^™O^ÌMŸKÏˆÚ\™H\œ›ÝÕ\šYÚÚ^™O^ÌMKÏØ]Û‚ˆÙ]‚ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKY›ÛÝ›ÝHXYÛ™\ÈÚ^™O^ÌMKÏˆH]ZY]ÜXÙH›ÜˆÛÜœÚ\XXÚ[™È[™[˜ÛÝ\˜YÙ[Y[Ü‚ˆÙ]‚ˆÜÙXÝ[Û‚ˆ]ˆÛ\ÜÓ˜[YOH›\Ý[‹\›ÛÛKX›ÝÛHÜ[•ÓÔ”ÒT0­ÈPPÒS‘È0­ÈSÓÕTQÑSQS•ÜÜ[Ü[’SˆTÈ‘TÑSÑHÈH”’QOÜÜ[Ù]‚ˆÛXZ[ŽÂŸB
+'use client';
+import { useRadio } from '@/components/RadioProvider';
+import { Play, Pause, Volume2, VolumeX, Timer, Share2, Radio, Headphones, ArrowUpRight } from 'lucide-react';
+import type { CSSProperties } from 'react';
+const waveHeights = Array.from({ length: 64 }, (_, i) => 8 + Math.round((Math.sin(i * .71) + 1) * 18) + ((i * 7) % 9));
+export default function ListenPage() {
+ const radio = useRadio();
+ const status = radio.playing ? 'LIVE Â· PLAYING' : radio.isLive ? 'READY TO LISTEN' : 'OFF AIR';
+ return <main className="listening-room-page" data-experience="listening-room-player">
+  <div className="listen-room-topline"><span>THE BRIDE / ONLINE RADIO</span><span>02 â€” IN HIS PRESENCE</span><span>ACCRA Â· GHANA</span></div>
+  <section className="listen-room-stage">
+   <div className="listen-room-art" role="img" aria-label="The In His Presence sound sculpture artwork">
+    <div className="listen-room-rings"><i/><i/><i/><i/></div><div className="listen-room-disc"><span>IN HIS<br/>PRESENCE</span><small>THE BRIDE Â· RADIO</small></div>
+    <div className={radio.playing?'listen-room-pulse is-playing':'listen-room-pulse'}/><span className="listen-room-art-caption">A SOUND / A STILLNESS / A SPACE</span>
+   </div>
+   <div className="listen-room-copy">
+    <p className="listen-room-kicker"><i className={radio.playing?'is-playing':''}/>{status}</p>
+    <p className="listen-room-index">NOW PLAYING / 001</p>
+    <h1>{radio.displayName||'In His Presence'}</h1>
+    <p className="listen-room-description" aria-live="polite">{radio.message}</p>
+    <div className={radio.playing?'listen-room-wave is-playing':'listen-room-wave'} role="img" aria-label={radio.playing?'Audio visualiser active':'Audio visualiser waiting for playback'}>{waveHeights.map((height,i)=><i key={i} style={{'--wave-height':height+'px','--wave-index':i} as CSSProperties}/>)}</div>
+    <div className="listen-room-main-control"><button type="button" disabled={!radio.isLive} onClick={()=>radio.playing?radio.pause():void radio.play()} aria-label={!radio.isLive?'Station currently off air':radio.playing?'Pause':'Play'}>{radio.playing?<Pause size={25} fill="currentColor"/>:<Play size={25} fill="currentColor"/>}</button><span>{radio.playing?'YOU ARE LISTENING':radio.isLive?'PRESS PLAY TO LISTEN':'THE STATION IS CURRENTLY OFF AIR'}</span></div>
+    {radio.isLive&&radio.status==='failed'&&<button className="listen-room-retry" type="button" onClick={()=>void radio.retry()}><Radio size={15}/> Retry connection</button>}
+    <div className="listen-room-tools">
+     <div className="listen-room-volume"><button type="button" onClick={radio.toggleMute} aria-label={radio.muted?'Unmute':'Mute'}>{radio.muted?<VolumeX size={18}/>:<Volume2 size={18}/>}</button><input aria-label="Volume" type="range" min="0" max="1" step=".05" value={radio.volume} onChange={e=>radio.setVolume(Number(e.target.value))}/><small>{Math.round(radio.volume*100)}%</small></div>
+     <label><Timer size={16}/><select aria-label="Sleep timer" defaultValue="" onChange={e=>radio.setSleepTimer(e.target.value?Number(e.target.value):null)}><option value="">Sleep timer</option>{[15,30,45,60,90].map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>
+     <button type="button" onClick={()=>void radio.share()}><Share2 size={16}/> Share <ArrowUpRight size={14}/></button>
+    </div>
+    <p className="listen-room-footnote"><Headphones size={14}/> A quiet space for worship, teaching and encouragement.</p>
+   </div>
+  </section>
+  <div className="listen-room-bottom"><span>WORSHIP Â· TEACHING Â· ENCOURAGEMENT</span><span>IN HIS PRESENCE / THE BRIDE</span></div>
+ </main>;
+}

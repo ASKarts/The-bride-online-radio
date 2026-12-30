@@ -1,1 +1,54 @@
-²×hº×.¶Ø^•«-ãM4¡þ8÷¦òµëÝ]\‹Ý\X˜\ÙH]Y\šY\Ë˜Y[Ô›ÝšY\‹]][™›Ý]H[™\œËˆ™\XÙHHÛY\YÙHÛÛ\ÜÚ][Ûˆ[™\\Ú[™\Ù[][Û‹[ˆ[›ÙXÙHHYXØ]Yš\ÝX[Þ\Ý[HØYYY\ˆ^\Ý[™ÈÝ[\ÈÛÈYØXÞHÝ[\È›ÈÛ™Ù\ˆXÝ]HH^\šY[˜ÙKˆ™\Ý[H^\Ý[™È™X]\™H›Ý]\È›ÝYÚÚ\™YÚÙ[œÈ[™YÙK\ÜXÚYšXÈ^[Ý][\Ë‚‚ŠŠ•XÚÝXÚÎŠŠˆ™^šœÈM‹™XXÝNK\TØÜš\ÔÔËXÚYHXÛÛœË^\Ý[™ÈÝ\X˜\ÙH[YÜ˜][Ûˆ[™^]ÜšYÚ‚‚ŠŠ”ÜXÎŠŠˆØÜËÜÝ\\œÝÙ\œËÜÜXÜËÌŒ‹LL‹LÌX\ÛÜšË\˜Y[ËY^\šY[˜ÙK›Y‚ˆÈÈÛØ˜[ÛÛœÝ˜Z[Â‹H™\Ù\™HÝ\œ™[›Ý]\Ë]]]X˜\ÙHXØÙ\ÜËÝ™X[Z[™È[™YZ[ˆ™Z]š[Ü‹‚‹H›ÈšX›H[YÜ˜][ÛˆÚ[™Ù\ÎÈ›È›ÙXÝ[Ûˆ›Û[Ý[Û‹‚‹H™\ÜXÝ™YXÙY[Ý[Ûˆ[™ÝXÚ\™Ù]Ë‚‹H›È˜XœšXØ]YZ[š\ÝžHÛÛ[‚‚ˆÈÈ™]šY]È›ØÝ\Â‹H]Y[È™[XZ[œÈ^XX›HÚ[H˜]šYØ][™È™]ÙY[ˆYÙ\Ë‚‹HZ\ÜÚ[™ÈÜ[Û˜[Ý\X˜\ÙHÛÛ[›ÙXÙ\È[[[Û˜[[\HÝ]\Ë‚‹H[Øš[H^[Ý]ÈÈ›ÝÛ\H\›ËÛÛ›ÛÈÜˆ˜]šYØ][Û‹‚‹H^\Ý[™È]][XØ]Y[™YZ[‹[Û›H›Ý]\È™]Z[ˆZ\ˆXØÙ\ÜÈ[\Ë‚‹H[Ý[ÛˆÙ\È›Ý›ØÚÈ›ØÝ\Ë[œ]^X˜XÚÈÜˆYÙH˜[œÚ][ÛœË‚‚ˆÈÈ\ÚÜÂ‚ˆÈÈÈ\ÚÈH8 %\ÝX›\ÚH™\šYšXX›Hš\ÝX[ÛÛ˜XÝ‹HY^]ÜšYÚ\ÜÙ\[ÛœÈ›Üˆ\ÛÜšË[YÛYH[™X\šÜËYXØ]Y\Ý[š[™È›ÛÛK˜]šYØ][ÛˆXØÙ\ÜÚXš[]H[™™YXÙY[[Ý[Ûˆ™Z]š[Ü‹‚‹H[ˆH›ØÝ\ÙY\Ý[™ÛÛ™š\›H^XÝY˜Z[\™\ÈYØZ[œÝHÝ\œ™[RK‚‚ˆÈÈÈ\ÚÈˆ8 %™XÛÛ\ÜÙHHÛY\YÙB‹H™\XÙHH^\Ý[™ÈY]ÜšX[\›ËÜÚÜÝ]ÜÙXÝ[ÛˆÙ\]Y[˜ÙHÚ]H\Ý[š[™È›ÛÛHÛÛ\ÜÚ][Û‹‚‹H™]Z[ˆ^\Ý[™ÈÙ\™\‹\ÚYHÝ\X˜\ÙH]Y\šY\È[™Û™\Ý[\HÝ]\Ë‚‹HY[ˆÜšYÚ[˜[Õ‘ËÐÔÔÈÛÛšXÈ\ÛÜšÈ[ÝY‹™\ÜÛœÚ]™H[XYÙHÛÛ\ÜÚ][Û‹[™HÛX\ˆ]™KÛ\Ý[ˆÛÛ›Û‚‚ˆÈÈÈ\ÚÈÈ8 %™\XÙHH\\Ú[™\Ù[][Û‚‹H™XÛÛ\ÜÙHHXY\‹˜]šYØ][Û‹˜]Ù\‹ÙX\˜ÚÝ™\›^K[™\œÚ\Ý[Z[šK\^Y\ˆ[ÈHÛÚ\™[\Y\™XÝYÚ[‚‹H™\Ù\™H]]ÛÚÝ\›Ý]HX\[™ËÙX\˜Ú\Ý[˜][ÛœË›ØÝ\È˜\[YH\œÚ\Ý[˜ÙH[™^Y\ˆXÝ[ÛœË‚‹HY™\Ý˜Z[™Y[\˜XÝ[ÛˆÝ]\È[™™YXÙY[[Ý[Ûˆ˜[˜XÚÜË‚‚ˆÈÈÈ\ÚÈ8 %™Y\ÚYÛˆH\Ý[š[™È›ÛÛB‹HÚ]™HÛ\Ý[ˆH\Ý[˜Ý[[Y\œÚ]™HÛÛ\ÜÚ][ÛˆÚ[H™\Ù\š[™È[^\Ý[™È^X˜XÚË™]žK›Û[YKÛY\[Y\ˆ[™Ú\™H™Z]š[Ü‹‚‹HÙY\^X˜XÚÈÛÛ›ÛÈ[[YYX][H]˜Z[X›H[™Ù^X›Ø\™[Ü\˜X›K‚‚ˆÈÈÈ\ÚÈH8 %[šYžH™[XZ[š[™È›Ý]HÝ\™˜XÙ\Â‹H\HÚ\™Y\ÙÜ˜\KÜXÚ[™ËÝ\™˜XÙ\Ë›Ü›K]Û‹\Ý[™YYXH™X]Y[ÈÈÙ\›[ÛœËØÚY[K]™[Ë˜^Y\‹ÛÛ[][š]K›Ùš[K[››Ý[˜Ù[Y[ËX›Ý][™Ú]š[™Ë‚‹HÙY\YZ[ˆ[™ÔÈ[˜Ý[Û˜[HÝX›NÈÈ›ÝÙXZÙ[ˆ\›Z\ÜÚ[ÛœË‚‚ˆÈÈÈ\ÚÈˆ8 %™\šYžH[™™]šY]Â‹H[ˆ[\ÚYÛˆÛÛ˜XÝ\XÚXÚËØZ[›ØÝ\ÙY^]ÜšYÚ[ˆH[]˜Z[X›HÛ[ÚÙHÝZ]K‚‹H\Ý\šËÛYÚ[Y\Ë[Øš[KÝX›]Ù\ÚÝÜ™YXÙY[Ý[Û‹Ù^X›Ø\™Ü\˜][Û‹[\HÝ]\È[™\œÚ\Ý[^X˜XÚË‚‹H[œÜXÝØÜ™Y[œÚÝÈ[™™\Z\ˆš\ÝX[Y™XÝÈ™Y›Ü™HÛÛ[Z][™Ë‚‹H\ÞHH›ÝXÝY™]šY]ÈÛ›NÈ›È›ÙXÝ[Ûˆ›Û[Ý[Û‹‚
+# Artwork-Led Radio Experience Implementation Plan
+
+> For agentic workers: use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax.
+
+**Goal:** Replace the current visual structure with a distinctive artwork-led radio experience while preserving all existing app services and routes.
+
+**Architecture:** Keep the existing Next.js App Router, Supabase queries, RadioProvider, auth and route handlers. Replace the homepage composition and app-shell presentation, then introduce a dedicated visual system loaded after existing styles so legacy styles no longer dictate the experience. Restyle existing feature routes through shared tokens and page-specific layout rules.
+
+**Tech Stack:** Next.js 16, React 19, TypeScript, CSS, Lucide icons, existing Supabase integration and Playwright.
+
+**Spec:** docs/superpowers/specs/2026-12-30-artwork-radio-experience.md
+
+## Global Constraints
+- Preserve current routes, auth, database access, streaming and admin behavior.
+- No Bible integration changes; no production promotion.
+- Respect reduced motion and 44px touch targets.
+- No fabricated ministry content.
+
+## Review Focus
+- Audio remains playable while navigating between pages.
+- Missing optional Supabase content produces intentional empty states.
+- Mobile layouts do not clip the hero, controls or navigation.
+- Existing authenticated and admin-only routes retain their access rules.
+- Motion does not block focus, input, playback or page transitions.
+
+## Tasks
+
+### Task 1 â€” Establish a verifiable visual contract
+- Add Playwright assertions for artwork-led home landmarks, dedicated listening room, navigation accessibility and reduced-motion behavior.
+- Run the focused test and confirm expected failures against the current UI.
+
+### Task 2 â€” Recompose the homepage
+- Replace the existing editorial hero/shortcut/section sequence with the Listening Room composition.
+- Retain existing server-side Supabase queries and honest empty states.
+- Add an original SVG/CSS sonic artwork motif, responsive image composition, and a clear live/listen control.
+
+### Task 3 â€” Replace the app-shell presentation
+- Recompose the header, navigation, drawer, search overlay, and persistent mini-player into a coherent art-directed shell.
+- Preserve auth lookup, route mapping, search destinations, focus trap, theme persistence and player actions.
+- Add restrained interaction states and reduced-motion fallbacks.
+
+### Task 4 â€” Redesign the listening room
+- Give /listen a distinct immersive composition while preserving all existing playback, retry, volume, sleep timer and share behavior.
+- Keep playback controls immediately available and keyboard-operable.
+
+### Task 5 â€” Unify remaining route surfaces
+- Apply shared typography, spacing, surfaces, form, button, list and media treatments to sermons, schedule, events, prayer, community, profile, announcements, about and giving.
+- Keep admin and PHOS functionally stable; do not weaken permissions.
+
+### Task 6 â€” Verify and review
+- Run lint, design contract, typecheck/build, focused Playwright, then the full available smoke suite.
+- Test dark/light themes, mobile/tablet/desktop, reduced motion, keyboard operation, empty states and persistent playback.
+- Inspect screenshots and repair visual defects before committing.
+- Deploy a protected preview only; no production promotion.
