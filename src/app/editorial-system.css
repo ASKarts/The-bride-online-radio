@@ -392,7 +392,7 @@
  .brand-wordmark strong{font-size:10px}
  .brand-wordmark small{font-size:7px}
  .redesign-header-actions{gap:0}
- .redesign-header-actions .icon-action{width:42px;height:42px}
+ .redesign-header-actions .icon-action{width:44px;height:44px;min-width:44px;min-height:44px}
  .editorial-hero{min-height:720px;align-items:flex-start}
  .editorial-hero-inner{padding:72px 22px 100px;gap:32px}
  .editorial-hero h1{font-size:clamp(52px,13vw,72px);margin:22px 0 18px}
