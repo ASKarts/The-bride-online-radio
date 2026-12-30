@@ -2673,3 +2673,10 @@ button[aria-disabled="true"] {
   min-height:44px !important;
   flex-basis:44px !important;
 }
+
+.br-app-shell button {
+  min-height:44px !important;
+}
+.br-app-shell button.radio-mini-open {
+  min-height:44px !important;
+}
