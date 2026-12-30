@@ -2637,3 +2637,39 @@ button[aria-disabled="true"] {
     transition: none !important;
   }
 }
+
+
+/* Final accessibility correction: 44px minimum hit areas for compact controls. */
+.br-app-shell :is(
+  .icon-action,.theme-toggle,.mobile-menu,.br-control-icon,
+  .br-auth-input button,.br-search-title button,.br-search-field button,
+  .br-drawer-head button,.br-shortcuts-popover button,
+  .br-sermon-controls button:not(.br-big-play),.br-sermon-thumb button,
+  .player-tools .player-volume button
+) {
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+}
+.br-app-shell :is(.br-auth-tabs button,.admin-content-tabs button) {
+  min-height:44px !important;
+}
+.br-app-shell .admin-reorder-controls button {
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+}
+.br-app-shell .admin-undo-toast button,
+.br-app-shell .player-tools > button {
+  min-height:44px !important;
+}
+.br-app-shell .radio-mini-player .radio-mini-play,
+.br-app-shell .radio-mini-player .radio-mini-volume {
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  flex-basis:44px !important;
+}
