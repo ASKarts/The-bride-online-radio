@@ -155,6 +155,7 @@ test('search dialog traps keyboard focus and restores it on close', async ({ pag
 });
 
 test('navigation drawer traps keyboard focus and restores it on close', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'The mobile navigation drawer is replaced by desktop navigation at this width');
   await waitForInteractiveShell(page, '/');
   const trigger = page.getByRole('button', { name: 'Open navigation drawer' });
   await trigger.click();
