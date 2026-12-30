@@ -7,6 +7,7 @@ const layout = fs.readFileSync(new URL('layout.tsx', app), 'utf8');
 const shell = fs.readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
 const home = fs.readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
 const listen = fs.readFileSync(new URL('../app/listen/page.tsx', import.meta.url), 'utf8');
+const adminCss = fs.readFileSync(new URL('admin/admin.css', app), 'utf8');
 
 for (const token of ['--br-bg', '--br-surface', '--br-text', '--br-muted', '--br-line', '--br-motion-fast']) {
   assert.ok(css.includes(token), 'missing design token: ' + token);
@@ -24,5 +25,11 @@ assert.match(home, /editorial-hero/, 'home must use the editorial hero');
 assert.doesNotMatch(home, /AmbientWebGL|DecodeHeadline/, 'home must not depend on decorative WebGL or decode animation');
 assert.match(listen, /radio\.displayName/, 'the player must use the configured station name');
 assert.match(listen, /OFF AIR/, 'the player must clearly communicate the off-air state');
+for (const selector of ['.br-eyebrow-dark', '.br-form-page', '.br-gold-btn', '.br-form-status', '.br-more-page']) {
+  assert.ok(css.includes(selector), 'missing public route styling: ' + selector);
+}
+for (const selector of ['.admin-shell', '.admin-container', '.magnetic-label', '.admin-undo-toast', '.admin-toast-stack', '.admin-toast', '.admin-toast-check', '.admin-list-tools', '.admin-odometer', '.admin-search-toggle', '.admin-skeleton-list', '.admin-reorder-controls']) {
+  assert.ok(adminCss.includes(selector), 'missing admin interaction styling: ' + selector);
+}
 assert.doesNotMatch(css, /#a855f7|#8b5cf6|#7c3aed|#9333ea|#c084fc|#d8b4fe|#d7b77a|#e6cf9e|#bd965c/i, 'purple and gold brand accents are forbidden');
 console.log('Editorial redesign contract checks passed.');
