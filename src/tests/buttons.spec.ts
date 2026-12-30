@@ -144,7 +144,6 @@ test('search dialog traps keyboard focus and restores it on close', async ({ pag
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Search the app' });
   const close = dialog.getByRole('button', { name: 'Close search' });
-  const clear = dialog.getByRole('button', { name: 'Clear search' });
   await expect(dialog).toBeVisible();
   const lastResult = dialog.locator('.br-search-results a').last();
   await lastResult.focus();
