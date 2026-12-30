@@ -21,7 +21,32 @@ export function AppShell({children}:{children:React.ReactNode}){
  const isNavActive=(item:typeof primary[number])=>(item.href==='/'?pathname==='/':pathname===item.href||pathname.startsWith(item.href+'/'))||item.shortcuts.some(link=>link.href!=='/'&&(pathname===link.href||pathname.startsWith(link.href+'/')));
  useEffect(()=>{let alive=true;try{const supabase=createClient();void supabase.auth.getUser().then(({data})=>{if(alive)setAccountEmail(data.user?.email??null)}).catch(()=>{if(alive)setAccountEmail(null)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{if(alive)setAccountEmail(session?.user?.email??null)});return()=>{alive=false;subscription.unsubscribe()}}catch{setAccountEmail(null);return()=>{alive=false}}},[]);
  useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>48);onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
- useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenuOpen(false);setPlayerExpanded(false);setSearchOpen(false);setShortcuts(null);}};window.addEventListener('keydown',onKey);return()=>{window.removeEventListener('keydown',onKey)}},[]);\n useEffect(()=>{\n  const selector=searchOpen?'.br-bottom-search':menuOpen?'.br-push-drawer':shortcuts!==null?'.br-shortcuts-popover':null;\n  if(!selector)return;\n  const overlay=document.querySelector<HTMLElement>(selector);\n  if(!overlay)return;\n  const focusSelector='a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';\n  const getFocusable=()=>Array.from(overlay.querySelectorAll<HTMLElement>(focusSelector)).filter(node=>node.getClientRects().length>0&&!node.hasAttribute('hidden'));\n  const initial=overlay.querySelector<HTMLElement>('[data-overlay-initial-focus]')||getFocusable()[0];\n  initial?.focus();\n  const trapFocus=(event:KeyboardEvent)=>{\n   if(event.key!=='Tab')return;\n   const items=getFocusable();\n   if(!items.length){event.preventDefault();return;}\n   const first=items[0],last=items[items.length-1],active=document.activeElement;\n   if(event.shiftKey&&(active===first||!overlay.contains(active))){event.preventDefault();last.focus();}\n   else if(!event.shiftKey&&(active===last||!overlay.contains(active))){event.preventDefault();first.focus();}\n  };\n  document.addEventListener('keydown',trapFocus);\n  return()=>{\n   document.removeEventListener('keydown',trapFocus);\n   const trigger=overlayTriggerRef.current;\n   if(trigger?.isConnected)trigger.focus();\n   overlayTriggerRef.current=null;\n  };\n },[menuOpen,searchOpen,shortcuts]);
+ useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenuOpen(false);setPlayerExpanded(false);setSearchOpen(false);setShortcuts(null);}};window.addEventListener('keydown',onKey);return()=>{window.removeEventListener('keydown',onKey)}},[]);
+ useEffect(()=>{
+  const selector=searchOpen?'.br-bottom-search':menuOpen?'.br-push-drawer':shortcuts!==null?'.br-shortcuts-popover':null;
+  if(!selector)return;
+  const overlay=document.querySelector<HTMLElement>(selector);
+  if(!overlay)return;
+  const focusSelector='a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const getFocusable=()=>Array.from(overlay.querySelectorAll<HTMLElement>(focusSelector)).filter(node=>node.getClientRects().length>0&&!node.hasAttribute('hidden'));
+  const initial=overlay.querySelector<HTMLElement>('[data-overlay-initial-focus]')||getFocusable()[0];
+  initial?.focus();
+  const trapFocus=(event:KeyboardEvent)=>{
+   if(event.key!=='Tab')return;
+   const items=getFocusable();
+   if(!items.length){event.preventDefault();return;}
+   const first=items[0],last=items[items.length-1],active=document.activeElement;
+   if(event.shiftKey&&(active===first||!overlay.contains(active))){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&(active===last||!overlay.contains(active))){event.preventDefault();first.focus();}
+  };
+  document.addEventListener('keydown',trapFocus);
+  return()=>{
+   document.removeEventListener('keydown',trapFocus);
+   const trigger=overlayTriggerRef.current;
+   if(trigger?.isConnected)trigger.focus();
+   overlayTriggerRef.current=null;
+  };
+ },[menuOpen,searchOpen,shortcuts]);
  useEffect(()=>{try{const next=localStorage.getItem('bride-theme')==='light'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;document.documentElement.style.colorScheme=next;document.querySelector('meta[name=\"theme-color\"]')?.setAttribute('content',next==='light'?'#ffffff':'#000000')}catch{document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark'}},[]);
 
  useEffect(()=>{setMenuOpen(false);setPlayerExpanded(false);setSearchOpen(false);setShortcuts(null)},[pathname]);
