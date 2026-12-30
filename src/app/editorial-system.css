@@ -3,6 +3,8 @@
 .editorial-grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 :focus-visible{outline:2px solid var(--br-accent);outline-offset:3px}
 .br-app-shell{min-height:100vh;background:var(--br-bg);color:var(--br-text)}
+.br-skip-link{position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-160%);padding:11px 15px;border:1px solid var(--br-line);border-radius:8px;background:var(--br-text);color:var(--br-bg);font-size:12px;font-weight:700}
+.br-skip-link:focus{transform:translateY(0)}
 .br-app-shell button{min-width:44px;min-height:44px}
 .br-page-content{min-height:calc(100vh - 76px);padding-bottom:48px}
 .br-page-content.is-standalone{min-height:100vh;padding:0}
@@ -21,7 +23,7 @@
 .redesign-nav-group>button{cursor:pointer}
 .nav-chevron{transition:transform var(--br-motion-fast)}
 .redesign-nav-group>button[aria-expanded="true"] .nav-chevron{transform:rotate(90deg)}
-.redesign-nav-popover{position:absolute;top:calc(100% - 4px);left:50%;width:270px;padding:8px;border:1px solid var(--br-line);border-radius:14px;background:var(--br-surface);box-shadow:var(--br-shadow);transform:translateX(-50%);animation:br-pop-in 180ms ease both}
+.redesign-nav-popover{position:absolute;top:calc(100% - 4px);left:50%;width:270px;padding:8px;border:1px solid var(--br-line);border-radius:14px;background:var(--br-surface);box-shadow:var(--br-shadow);transform:translateX(-50%);animation:br-dropdown-in 160ms ease both}
 .redesign-nav-popover>a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:var(--br-muted);font-size:12px}
 .redesign-nav-popover>a:hover{background:var(--br-surface-raised);color:var(--br-text)}
 .redesign-nav-popover>a>span{display:grid;gap:2px;flex:1}
@@ -65,6 +67,7 @@
 .br-search-results>p{padding:14px;color:var(--br-muted);font-size:12px}
 @keyframes br-wave{from{transform:scaleY(.45);opacity:.35}to{transform:scaleY(1);opacity:.9}}
 @keyframes br-pop-in{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes br-dropdown-in{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes br-drawer-in{from{transform:translateX(24px);opacity:.7}to{transform:translateX(0);opacity:1}}
 
 /* Home — one editorial lead, one obvious listening action, grounded content. */
