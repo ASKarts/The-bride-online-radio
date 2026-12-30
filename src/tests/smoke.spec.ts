@@ -36,6 +36,15 @@ test('dark and light themes retain neutral page canvases', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible();
 });
 
+test('skip link moves keyboard users to the main content', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main-content')).toBeInViewport();
+});
+
 test('editorial home has a clear listening action and no decorative WebGL canvas', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.editorial-hero')).toBeVisible();
