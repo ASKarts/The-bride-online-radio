@@ -237,8 +237,10 @@ test('live player mute, volume and sleep timer controls respond', async ({ page 
   await expect(mute).toHaveAttribute('aria-label', initialMuteLabel === 'Mute' ? 'Unmute' : 'Mute');
 
   const volume = page.getByRole('slider', { name: 'Volume' });
-  await volume.fill('0.35');
-  await expect(volume).toHaveValue('0.35');
+  await volume.focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  await expect(volume).toHaveValue('0.05');
 
   const timer = page.getByRole('combobox', { name: 'Sleep timer' });
   await timer.selectOption('30');
