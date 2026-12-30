@@ -189,7 +189,7 @@ test('authentication tabs and password visibility controls are usable', async ({
   await page.getByRole('button', { name: 'Hide password' }).click();
   await expect(password).toHaveAttribute('type', 'password');
 
-  await tabs.getByRole('tab', { name: 'Create account' }).click();
+  await tablist.getByRole('tab', { name: 'Create account' }).click();
   await expect(page.locator('input[autocomplete="name"]')).toBeVisible();
 });
 
