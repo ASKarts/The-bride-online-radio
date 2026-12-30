@@ -106,3 +106,66 @@ test('More page options navigate to the selected destination', async ({ page }) 
     await expect(page.locator('.br-page-content main').first()).toBeVisible();
   }
 });
+
+
+test('icon and inline controls preserve 44px touch targets', async ({ page }) => {
+  await waitForInteractiveShell(page, '/');
+  const searchTrigger = page.getByRole('button', { name: 'Search the site' });
+  const headerIconButtons = await page.locator('.br-app-shell .icon-action:visible').evaluateAll(nodes =>
+    nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      return { label: node.getAttribute('aria-label') || '', width: rect.width, height: rect.height };
+    }),
+  );
+  expect(headerIconButtons.length).toBeGreaterThan(0);
+  for (const control of headerIconButtons) {
+    expect(control.width, control.label).toBeGreaterThanOrEqual(44);
+    expect(control.height, control.label).toBeGreaterThanOrEqual(44);
+  }
+
+  await searchTrigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Search the app' });
+  await expect(dialog).toBeVisible();
+  const dialogButtons = await dialog.locator('button:visible').evaluateAll(nodes =>
+    nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      return { label: node.getAttribute('aria-label') || '', width: rect.width, height: rect.height };
+    }),
+  );
+  for (const control of dialogButtons) {
+    expect(control.width, control.label).toBeGreaterThanOrEqual(44);
+    expect(control.height, control.label).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('search dialog traps keyboard focus and restores it on close', async ({ page }) => {
+  await waitForInteractiveShell(page, '/');
+  const trigger = page.getByRole('button', { name: 'Search the site' });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Search the app' });
+  const close = dialog.getByRole('button', { name: 'Close search' });
+  const clear = dialog.getByRole('button', { name: 'Clear search' });
+  await expect(dialog).toBeVisible();
+  await close.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(clear).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('navigation drawer traps keyboard focus and restores it on close', async ({ page }) => {
+  await waitForInteractiveShell(page, '/');
+  const trigger = page.getByRole('button', { name: 'Open navigation drawer' });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Navigation menu' });
+  const close = dialog.getByRole('button', { name: 'Close menu' });
+  const lastLink = dialog.getByRole('link').last();
+  await expect(dialog).toBeVisible();
+  await close.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(lastLink).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
