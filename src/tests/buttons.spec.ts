@@ -146,9 +146,10 @@ test('search dialog traps keyboard focus and restores it on close', async ({ pag
   const close = dialog.getByRole('button', { name: 'Close search' });
   const clear = dialog.getByRole('button', { name: 'Clear search' });
   await expect(dialog).toBeVisible();
-  await close.focus();
-  await page.keyboard.press('Shift+Tab');
-  await expect(clear).toBeFocused();
+  const lastResult = dialog.locator('.br-search-results a').last();
+  await lastResult.focus();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
