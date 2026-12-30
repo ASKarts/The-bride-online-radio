@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { createClient } from '@/lib/supabase/server';
-import { ArrowRight, CalendarDays, Clock3, Headphones, HeartHandshake, Mic2, Play, Radio, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Clock3, HeartHandshake, Mic2, Play, Radio, Users } from 'lucide-react';
 
 type HomeSermonRow = { id: string; title: string; speaker: string | null; series: string | null; image_url: string | null };
 type HomeScheduleRow = { id: string; title: string; description: string | null; day_of_week: number; start_time: string; end_time: string; host: string | null };

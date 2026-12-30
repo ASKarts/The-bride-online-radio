@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   Home, Headphones, Compass, HeartHandshake, Menu, X, Sun, Moon,
   UserRound, Search, Radio, Play, Pause, Volume2, VolumeX, ChevronRight,
-  CalendarDays, MessageCircle, Megaphone, Info, HandHeart, Mic2,
+  CalendarDays, MessageCircle, Mic2,
   type LucideIcon,
 } from 'lucide-react';
 import { useRadio } from '@/components/RadioProvider';

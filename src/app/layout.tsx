@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: '#090909',
 };
-const themeInit = \`try{var t=localStorage.getItem('bride-theme')==='light'?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='light'?'#f7f7f4':'#090909');}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark';}\`;
+const themeInit = `try{var t=localStorage.getItem('bride-theme')==='light'?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='light'?'#f7f7f4':'#090909');}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark';}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><head><Script id="bride-theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInit }} /></head><body><RadioProvider><AppShell>{children}</AppShell></RadioProvider></body></html>;
 }

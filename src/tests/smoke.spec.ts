@@ -6,13 +6,13 @@ test.beforeEach(async ({ page }) => {
   const oidcToken = process.env.VERCEL_OIDC_TOKEN;
   if (!oidcToken) return;
   const origin = new URL(process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000').origin;
-  await page.route(\`\${origin}/**\`, route => route.continue({
+  await page.route(`${origin}/**`, route => route.continue({
     headers: { ...route.request().headers(), 'x-vercel-trusted-oidc-idp-token': oidcToken },
   }));
 });
 
 for (const route of publicRoutes) {
-  test(\`loads \${route} without a server error\`, async ({ page }) => {
+  test(`loads ${route} without a server error`, async ({ page }) => {
     const response = await page.goto(route);
     expect(response).not.toBeNull();
     expect(response!.status()).toBeLessThan(500);
@@ -20,7 +20,7 @@ for (const route of publicRoutes) {
     await expect(page.locator('body')).not.toContainText('Authentication Required');
   });
 
-  test(\`has no horizontal overflow on \${route}\`, async ({ page }) => {
+  test(`has no horizontal overflow on ${route}`, async ({ page }) => {
     await page.goto(route);
     const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
