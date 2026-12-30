@@ -100,3 +100,36 @@ html[data-theme="light"] .admin-section-link{background:#fff;color:#111111}
 html[data-theme="light"] .admin-section-link:hover{background:var(--br-surface-raised)}
 html[data-theme="light"] .admin-section-copy small{color:var(--br-muted)}
 @media(max-width:760px){.admin-workspace-section{margin-top:25px}.admin-section-link{min-height:68px;padding:12px}.admin-access-note{margin-top:27px}}
+
+
+/* Admin content studio — accessible controls and clear state feedback. */
+.admin-shell{min-height:100vh;background:var(--br-bg);color:var(--br-text)}
+.admin-container{width:min(1180px,100%);margin:0 auto;padding:28px clamp(16px,3vw,36px) 100px}
+.magnetic-label{display:inline-block;transform:translate(var(--label-x,0px),var(--label-y,0px));transition:transform 140ms ease}
+.admin-undo-toast{position:fixed;z-index:160;left:50%;bottom:24px;width:min(460px,calc(100vw - 32px));min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 12px 9px 18px;border:1px solid var(--br-line);border-radius:12px;background:var(--br-surface);box-shadow:var(--br-shadow);color:var(--br-text);font-size:11px;transform:translateX(-50%)}
+.admin-undo-toast button{min-width:64px;min-height:40px;border:1px solid var(--br-line);border-radius:99px;background:var(--br-text);color:var(--br-bg);font-size:10px;font-weight:750}
+.admin-toast-stack{position:fixed;z-index:150;top:20px;right:20px;width:min(360px,calc(100vw - 40px));display:grid;gap:8px;pointer-events:none}
+.admin-toast{min-height:52px;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--br-line);border-radius:11px;background:var(--br-surface);box-shadow:var(--br-shadow);color:var(--br-text);font-size:11px;line-height:1.5;animation:admin-toast-in 180ms ease both}
+.admin-toast-check{width:23px;height:23px;flex:0 0 23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.admin-list-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.admin-odometer{display:inline-block;min-width:1.5em;color:var(--br-text);font-variant-numeric:tabular-nums;font-weight:750;text-align:center}
+.admin-search-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--br-line);border-radius:50%;background:transparent;color:var(--br-text);cursor:pointer}
+.admin-skeleton-list{display:grid;gap:10px;padding:14px 0}
+.admin-skeleton-list i{height:82px;display:block;border:1px solid var(--br-line);background:linear-gradient(100deg,var(--br-surface) 20%,var(--br-surface-raised) 45%,var(--br-surface) 70%);background-size:220% 100%;animation:admin-skeleton 1.35s ease-in-out infinite}
+.admin-reorder-controls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.admin-reorder-controls button{width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--br-line);border-radius:50%;background:transparent;color:var(--br-muted);cursor:pointer}
+.admin-reorder-controls button:hover:not(:disabled){background:var(--br-surface-raised);color:var(--br-text)}
+.admin-reorder-controls button:disabled{opacity:.3;cursor:not-allowed}
+@keyframes admin-toast-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes admin-skeleton{from{background-position:100% 0}to{background-position:-120% 0}}
+@media(max-width:680px){
+ .admin-container{padding:18px 14px 100px}
+ .admin-list-tools{justify-content:flex-start}
+ .admin-undo-toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+ .admin-toast-stack{top:12px;right:12px;width:calc(100vw - 24px)}
+ .admin-reorder-controls{flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){
+ .magnetic-label{transition:none}
+ .admin-toast,.admin-skeleton-list i{animation:none}
+}

@@ -468,3 +468,22 @@
  .editorial-sermon-image img,.editorial-button,.editorial-text-link svg,.editorial-section-link svg,.radio-mini-visualizer i{transition:none;animation:none}
  .editorial-sermon:hover .editorial-sermon-image img,.editorial-button:hover{transform:none}
 }
+
+
+/* Secondary public routes retain their semantic classes, now on the same system. */
+.br-eyebrow-dark{color:var(--br-muted)}
+.br-inner-page.br-form-page{max-width:900px}
+.br-inner-page.br-more-page{max-width:840px}
+.br-form-card .br-gold-btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;padding:0 20px;border:0;border-radius:99px;background:var(--br-text);color:var(--br-bg);font-size:11px;font-weight:750;cursor:pointer}
+.br-form-card .br-gold-btn:disabled{opacity:.48;cursor:not-allowed}
+.br-form-status{margin:5px 0 0;padding:12px 14px;border-left:2px solid var(--br-text);background:var(--br-surface-raised);color:var(--br-muted);font-size:11px;line-height:1.65}
+@media(max-width:900px){.editorial-sermon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.editorial-sermon-grid{grid-template-columns:1fr}}
+@media(max-width:360px){
+ .redesign-header-inner{padding:0 10px}
+ .account-action{display:none}
+ .brand-wordmark strong{font-size:9px}
+ .brand-wordmark small{font-size:6px}
+ .redesign-bottom-nav>a{gap:3px;font-size:8px}
+ .redesign-bottom-nav>a svg{width:17px;height:17px}
+}
