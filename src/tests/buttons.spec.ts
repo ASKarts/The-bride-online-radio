@@ -49,12 +49,12 @@ for (const route of routes) {
     expect(controls.length, `Expected visible controls on ${route}`).toBeGreaterThan(0);
     for (const control of controls) {
       expect(control.width, control.label).toBeGreaterThanOrEqual(30);
-      expect(control.height, control.label).toBeGreaterThanOrEqual(30);
+      expect(control.height, control.label).toBeGreaterThanOrEqual(44);
       expect(control.left, control.label).toBeGreaterThanOrEqual(-1);
       expect(control.right, control.label).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
       expect(control.color, control.label).not.toBe('rgba(0, 0, 0, 0)');
       if (control.label && !control.className.includes('radio-mini-open')) {
-        expect(control.height, control.label).toBeGreaterThanOrEqual(36);
+        expect(control.height, control.label).toBeGreaterThanOrEqual(44);
         expect(control.fontSize, control.label).toBeGreaterThanOrEqual(9);
       }
     }
@@ -155,7 +155,7 @@ test('search dialog traps keyboard focus and restores it on close', async ({ pag
 });
 
 test('navigation drawer traps keyboard focus and restores it on close', async ({ page }) => {
-  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'The mobile navigation drawer is replaced by desktop navigation at this width');
+  test.skip((page.viewportSize()?.width ?? 0) >= 1120, 'The mobile navigation drawer is replaced by desktop navigation at this width');
   await waitForInteractiveShell(page, '/');
   const trigger = page.getByRole('button', { name: 'Open navigation drawer' });
   await trigger.click();
@@ -169,4 +169,61 @@ test('navigation drawer traps keyboard focus and restores it on close', async ({
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+});
+
+
+test('authentication tabs and password visibility controls are usable', async ({ page }) => {
+  await waitForInteractiveShell(page, '/login');
+  const tablist = page.getByRole('tablist', { name: 'Account access' });
+  const tabs = tablist.getByRole('tab');
+  await expect(tabs).toHaveCount(2);
+  for (const tab of await tabs.all()) {
+    const rect = await tab.boundingBox();
+    expect(rect?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+
+  const password = page.locator('input[autocomplete="current-password"]');
+  await expect(password).toHaveAttribute('type', 'password');
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await expect(password).toHaveAttribute('type', 'text');
+  await page.getByRole('button', { name: 'Hide password' }).click();
+  await expect(password).toHaveAttribute('type', 'password');
+
+  await tabs.getByRole('tab', { name: 'Create account' }).click();
+  await expect(page.locator('input[autocomplete="name"]')).toBeVisible();
+});
+
+test('site search filters results, reports empty matches and clears', async ({ page }) => {
+  await waitForInteractiveShell(page, '/');
+  await page.getByRole('button', { name: 'Search the site' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Search the app' });
+  const input = dialog.getByPlaceholder('Search sermons, pages, prayer...');
+  await expect(input).toBeFocused();
+  await input.fill('prayer');
+  await expect(dialog.getByRole('link', { name: 'Prayer requests' })).toBeVisible();
+  await input.fill('no-such-page');
+  await expect(dialog.getByText('No matching pages. Try another search.')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Clear search' }).click();
+  await expect(dialog.getByRole('link', { name: 'Prayer requests' })).toBeVisible();
+});
+
+test('theme toggle persists the selected appearance', async ({ page }) => {
+  await waitForInteractiveShell(page, '/');
+  const root = page.locator('html');
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect.poll(() => root.getAttribute('data-theme')).toBe('light');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect.poll(() => root.getAttribute('data-theme')).toBe('dark');
+});
+
+test('capture home and listening layouts in both themes for visual review', async ({ page }, testInfo) => {
+  await waitForInteractiveShell(page, '/');
+  await page.screenshot({ path: testInfo.outputPath('home-dark.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect.poll(() => page.locator('html').getAttribute('data-theme')).toBe('light');
+  await page.screenshot({ path: testInfo.outputPath('home-light.png'), fullPage: true });
+  await waitForInteractiveShell(page, '/listen');
+  await page.screenshot({ path: testInfo.outputPath('listen-light.png'), fullPage: true });
 });
