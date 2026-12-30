@@ -48,7 +48,7 @@ for (const route of routes) {
     );
     expect(controls.length, `Expected visible controls on ${route}`).toBeGreaterThan(0);
     for (const control of controls) {
-      expect(control.width, control.label).toBeGreaterThanOrEqual(30);
+      expect(control.width, control.label).toBeGreaterThanOrEqual(44);
       expect(control.height, control.label).toBeGreaterThanOrEqual(44);
       expect(control.left, control.label).toBeGreaterThanOrEqual(-1);
       expect(control.right, control.label).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
