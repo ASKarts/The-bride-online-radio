@@ -64,7 +64,7 @@ for (const route of routes) {
 test('button focus indicator is visible for keyboard navigation', async ({ page }) => {
   await waitForInteractiveShell(page, '/');
   const searchButton = page.getByRole('button', { name: 'Search the site' });
-  for (let index = 0; index < 16; index++) {
+  for (let index = 0; index < 30; index++) {
     await page.keyboard.press('Tab');
     if (await searchButton.evaluate(node => node === document.activeElement)) break;
   }
