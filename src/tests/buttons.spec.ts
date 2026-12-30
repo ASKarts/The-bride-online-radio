@@ -228,3 +228,22 @@ test('capture home and listening layouts in both themes for visual review', asyn
   await waitForInteractiveShell(page, '/listen');
   await page.screenshot({ path: testInfo.outputPath('listen-light.png'), fullPage: true });
 });
+
+
+test('live player mute, volume and sleep timer controls respond', async ({ page }) => {
+  await waitForInteractiveShell(page, '/listen');
+  const mute = page.getByRole('button', { name: /^(Mute|Unmute)$/ });
+  const initialMuteLabel = await mute.getAttribute('aria-label');
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-label', initialMuteLabel === 'Mute' ? 'Unmute' : 'Mute');
+
+  const volume = page.getByRole('slider', { name: 'Volume' });
+  await volume.fill('0.35');
+  await expect(volume).toHaveValue('0.35');
+
+  const timer = page.getByRole('combobox', { name: 'Sleep timer' });
+  await timer.selectOption('30');
+  await expect(timer).toHaveValue('30');
+  await timer.selectOption('');
+  await expect(timer).toHaveValue('');
+});
