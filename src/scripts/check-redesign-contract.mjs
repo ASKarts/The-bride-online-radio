@@ -24,9 +24,11 @@ assert.match(shell, /radio-mini-player/, 'persistent player must remain in the a
 assert.match(shell, /Search the app/, 'accessible site search must remain available');
 assert.match(shell, /Switch to light theme/, 'theme control must remain available');
 assert.match(home, /data-experience=\"listening-room\"/, 'home must declare the new Listening Room experience');
-assert.match(home, /art-sound-sculpture/, 'home must use the original sonic artwork composition');
+assert.match(home, /cathedral-hero/, 'home must use the new cathedral editorial hero');
+assert.match(home, /cathedral-listen/, 'home must include the listening room');
+assert.match(home, /cathedral-archive/, 'home must include the teaching archive');
 assert.doesNotMatch(home, /editorial-hero|editorial-shortcuts/, 'legacy homepage structure must be removed');
-assert.doesNotMatch(home, /AmbientWebGL|DecodeHeadline/, 'home must not depend on decorative WebGL or decode animation');
+assert.doesNotMatch(home, /art-sound-sculpture|AmbientWebGL|DecodeHeadline/, 'home must not depend on the rejected orb artwork or decorative WebGL');
 assert.match(listen, /radio\.displayName/, 'the player must use the configured station name');
 assert.match(listen, /listening-room-page/, 'the player must use the new Listening Room layout');
 assert.match(listen, /OFF AIR/, 'the player must clearly communicate the off-air state');
